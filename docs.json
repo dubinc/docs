@@ -623,6 +623,13 @@
                       "docs/partner-api-reference/programs/list",
                       "docs/partner-api-reference/programs/list-network"
                     ]
+                  },
+                  {
+                    "group": "Messages",
+                    "pages": [
+                      "docs/partner-api-reference/messages/list",
+                      "docs/partner-api-reference/messages/send"
+                    ]
                   }
                 ]
               }
