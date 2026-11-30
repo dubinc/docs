@@ -59,6 +59,8 @@ Each key is limited to the scopes you select when you create or edit it. You mus
 | `payouts.read`     | Read your payouts.                                                   | [`GET /payouts`](/docs/partner-api-reference/payouts/list)                                                                                 |
 | `customers.read`   | Read the customers you referred.                                     | [`GET /customers`](/docs/partner-api-reference/customers/list)                                                                             |
 | `programs.read`    | Read the programs you're enrolled in and browse the partner network. | [`GET /programs`](/docs/partner-api-reference/programs/list), [`GET /programs/network`](/docs/partner-api-reference/programs/list-network) |
+| `messages.read`    | Read your messages with programs.                                    | [`GET /messages`](/docs/partner-api-reference/messages/list)                                                                               |
+| `messages.write`   | Send messages to programs.                                           | [`POST /messages`](/docs/partner-api-reference/messages/send)                                                                              |
 
 A request with a key that's missing a required scope returns a `403` error that names the scopes it needs.
 
