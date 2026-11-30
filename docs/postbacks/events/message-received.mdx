@@ -1,0 +1,98 @@
+---
+title: message.received
+icon: message
+---
+
+import { WebhookResponseBodyParameters } from "/snippets/webhook-response-body-parameters.mdx";
+
+Event triggered when a program you're enrolled in sends you a direct message, whether from the dashboard, the API or an Intercom reply. Campaign messages don't trigger this event.
+
+<WebhookResponseBodyParameters type="message.received">
+  <ParamField body="id" type="string">
+    Unique identifier for the message.
+  </ParamField>
+  <ParamField body="text" type="string">
+    The text of the message.
+  </ParamField>
+  <ParamField body="readInApp" type="string | null">
+    ISO 8601 timestamp when you read the message in the app, or `null` if you haven't.
+  </ParamField>
+  <ParamField body="readInEmail" type="string | null">
+    ISO 8601 timestamp when you read the message in an email, or `null` if you haven't.
+  </ParamField>
+  <ParamField body="createdAt" type="string">
+    ISO 8601 timestamp when the message was sent.
+  </ParamField>
+  <ParamField body="updatedAt" type="string">
+    ISO 8601 timestamp when the message was last updated.
+  </ParamField>
+  <ParamField body="attachments" type="object[]">
+    The files attached to the message.
+
+    <Expandable title="attachment object">
+      <ParamField body="name" type="string">
+        The file name of the attachment.
+      </ParamField>
+      <ParamField body="size" type="number">
+        The size of the attachment, in bytes.
+      </ParamField>
+      <ParamField body="type" type="string">
+        The MIME type of the attachment.
+      </ParamField>
+      <ParamField body="url" type="string">
+        A download link that expires after 1 hour.
+      </ParamField>
+    </Expandable>
+
+  </ParamField>
+  <ParamField body="sourceType" type="string">
+    Who sent the message. Always <code>program</code> for this event.
+  </ParamField>
+  <ParamField body="program" type="object">
+    The program that sent the message.
+
+    <Expandable title="program object">
+      <ParamField body="id" type="string">
+        Unique identifier for the program.
+      </ParamField>
+      <ParamField body="name" type="string">
+        Name of the program.
+      </ParamField>
+      <ParamField body="slug" type="string">
+        Slug of the program.
+      </ParamField>
+      <ParamField body="logo" type="string | null">
+        URL of the program's logo, if any.
+      </ParamField>
+    </Expandable>
+
+  </ParamField>
+</WebhookResponseBodyParameters>
+
+<ResponseExample>
+
+```json Response
+{
+  "id": "evt_KleiO4HBwZFbO1vZLWIPZ2AtX",
+  "event": "message.received",
+  "createdAt": "2025-07-16T10:48:15.000Z",
+  "data": {
+    "id": "msg_1KAP4CDPBSVMMBMH9XX3YZZ0Z",
+    "text": "Hey! Thanks for joining the program. Let us know if you need any assets.",
+    "readInApp": null,
+    "readInEmail": null,
+    "createdAt": "2025-07-16T10:48:14.722Z",
+    "updatedAt": "2025-07-16T10:48:14.722Z",
+    "attachments": [],
+    "sourceType": "program",
+    "program": {
+      "id": "prog_CYCu7IMAapjkRpTnr8F1azjN",
+      "name": "Acme",
+      "slug": "acme",
+      "logo": "https://assets.dub.co/logo.png"
+    }
+  }
+}
+```
+
+</ResponseExample>

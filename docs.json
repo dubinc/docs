@@ -672,7 +672,8 @@
                 "pages": [
                   "docs/postbacks/events/lead-created",
                   "docs/postbacks/events/sale-created",
-                  "docs/postbacks/events/commission-created"
+                  "docs/postbacks/events/commission-created",
+                  "docs/postbacks/events/message-received"
                 ]
               }
             ]
