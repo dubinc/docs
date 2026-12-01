@@ -1246,6 +1246,42 @@
     {
       "source": "/docs/api-reference/partners/applications/:slug*",
       "destination": "/docs/api-reference/program-applications/:slug*"
+    },
+    {
+      "source": "/docs/quickstart/laravel",
+      "destination": "/docs/sdks/quickstart/laravel"
+    },
+    {
+      "source": "/docs/quickstart/ruby",
+      "destination": "/docs/sdks/quickstart/ruby"
+    },
+    {
+      "source": "/docs/quickstart/python",
+      "destination": "/docs/sdks/quickstart/python"
+    },
+    {
+      "source": "/docs/sdks/python/overview",
+      "destination": "/docs/sdks/python"
+    },
+    {
+      "source": "/docs/sdks/ruby/overview",
+      "destination": "/docs/sdks/ruby"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/retrieve-links-count",
+      "destination": "/docs/api-reference/links/count"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/list-all-partners",
+      "destination": "/docs/api-reference/partners/list"
+    },
+    {
+      "source": "/docs/partners/white-labeling",
+      "destination": "/docs/partners/embedded-referrals"
+    },
+    {
+      "source": "/help/article/migrating-from-lemon-squeezy",
+      "destination": "/help/article/migrating-from-lemonsqueezy"
     }
   ]
 }
