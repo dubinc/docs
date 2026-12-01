@@ -10,6 +10,12 @@ description: "Safeguard your partner program by automatically flagging, reviewin
 
 Dub's Risk Monitoring feature helps you catch and take action on any potentially fraudulent or compliance activity in your program. We give you the details for each event so you can make the best decision for your program and customers.
 
+The Risk Center has three tabs:
+
+- **Pending:** Events that need your review. This is the default tab.
+- **Resolved:** Events you've [resolved](#resolve-risk-event).
+- **Expired:** Events that weren't resolved within 30 days.
+
 <Frame>
   <img src="/images/dub-partners/risk-table.png" alt="Risk table view" />
 </Frame>
@@ -102,7 +108,7 @@ You can also choose to [automatically ban these partners](#automatic-actions) fr
 <Warning>
   We recommended reviewing the risk events thoroughly and potentially reaching out to the partner before making a decision.
 
-All unresolved risk events expire after 30 days, at which point they will be automatically removed from your Risk Center.
+Unresolved risk events expire 30 days after they were last detected. They then move from the **Pending** tab to the [**Expired** tab](#resolved-and-expired-risk-events).
 
 </Warning>
 
@@ -219,19 +225,6 @@ Our fraud team will review your submission, and if deemed fraudulent, will ban t
   />
 </Frame>
 
-## Resolved risk events
-
-To view your resolved events, click the `⋮` dropdown in the top right and select **Resolved events**.
-
-<Frame>
-  <img
-    src="/images/dub-partners/risk-resolved-events.png"
-    alt="Resolved events"
-  />
-</Frame>
-
-Click on any of the resolved items to see the event details, who resolved the event, and any additional notes.
-
 ## Risk rules
 
 We give you the option to customize risk signal detection settings on a program-level, as well as choose which [risk event types](#risk-event-types) you want to receive alerts for.
@@ -327,3 +320,27 @@ To do this, check the box labelled "Mark all pending events for this rule as `Re
     alt="Setting confirmation"
   />
 </Frame>
+
+## Resolved and expired risk events
+
+Events you've reviewed and events that expired each have their own tab in the Risk Center. Click any row to see the full event details.
+
+The **Resolved** tab lists events that were resolved, sorted by the date they were resolved. Each row shows who resolved the event, when, and any notes they added.
+
+<Frame>
+  <img
+    src="/images/dub-partners/riskcenter-resolved.png"
+    alt="Resolved tab in the Risk Center"
+  />
+</Frame>
+
+The **Expired** tab lists events that weren't resolved within 30 days of the last detection, sorted by the date they expired.
+
+<Frame>
+  <img
+    src="/images/dub-partners/riskcenter-expired.png"
+    alt="Expired tab in the Risk Center"
+  />
+</Frame>
+
+The **Risk rule** and **Partner** filters carry over when you switch tabs, so you can see every event for a partner across all three tabs.
