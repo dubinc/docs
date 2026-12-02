@@ -150,13 +150,13 @@ We also have a [native Shopify integration](/docs/integrations/stripe) that you 
 The way the integration works is as follows:
 
 1. Install the [Dub Shopify app](https://dub.co/integrations/shopify) in your Shopify store.
-2. When a sale is made, the integration will automatically detect and track a laed + sale event in Dub.
+2. When a sale is made, the integration will automatically detect and track a lead + sale event in Dub.
 
 **Option 3: Manually sending sale events**
 
 Alternatively, if you prefer to send sale events manually, you can do so using our [server-side SDKs](/docs/sdks/overview).
 
-We expose a `POST /track/sale` [endpoint](/docs/api-reference/endpoint/track-sale) that you can use to send sale events to Dub. Here's an example using the Dub [TypeScript SDK](/docs/sdks/typescript/overview):
+We expose a `POST /track/sale` [endpoint](/docs/api-reference/track/sale) that you can use to send sale events to Dub. Here's an example using the Dub [TypeScript SDK](/docs/sdks/typescript):
 
 ```ts title="/api/billing/upgrade"
 import { Dub } from "dub";
