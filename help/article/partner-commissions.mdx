@@ -56,10 +56,10 @@ When a commission is recorded on Dub, it goes through the following statuses:
 
 If needed, you can also update the status for a given commission accordingly:
 
-- `Refunded`: If the sale for the commission was refunded. This is usually automatically detected via our [Stripe integration](https://dub.co/integrations/stripe), or can also be manually set via the dashboard or the [API](/docs/api-reference/endpoint/update-a-commission).
-- `Fraud`: If a commission event was found to be fraudulent, you can mark them as "Fraud" via the dashboard or the [API](/docs/api-reference/endpoint/update-a-commission). **This action cannot be undone.**
-- `Canceled`: If a commission event was canceled/voided (e.g. in cases of self-referrals where commissions are not eligible for payout), you can mark them as "Canceled" via the dashboard or the [API](/docs/api-reference/endpoint/update-a-commission). **This action cannot be undone.**
-- `Duplicate`: If a commission event was found to be a duplicate, you can mark them as "Duplicate" via the dashboard or the [API](/docs/api-reference/endpoint/update-a-commission). **This action cannot be undone.**
+- `Refunded`: If the sale for the commission was refunded. This is usually automatically detected via our [Stripe integration](https://dub.co/integrations/stripe), or can also be manually set via the dashboard or the [API](/docs/api-reference/commissions/update).
+- `Fraud`: If a commission event was found to be fraudulent, you can mark them as "Fraud" via the dashboard or the [API](/docs/api-reference/commissions/update). **This action cannot be undone.**
+- `Canceled`: If a commission event was canceled/voided (e.g. in cases of self-referrals where commissions are not eligible for payout), you can mark them as "Canceled" via the dashboard or the [API](/docs/api-reference/commissions/update). **This action cannot be undone.**
+- `Duplicate`: If a commission event was found to be a duplicate, you can mark them as "Duplicate" via the dashboard or the [API](/docs/api-reference/commissions/update). **This action cannot be undone.**
 
 When a `Pending` or `Processed` commission is changed to `Canceled`, `Refunded`, `Fraud`, or `Duplicate`, the partner is notified by email. This applies whether the change comes from a single edit, a [bulk edit](#bulk-editing), a full refund in Stripe, or a lost dispute. Partial refunds don't send an email, and neither do other status changes to commissions that were `On Hold`.
 

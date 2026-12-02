@@ -4,7 +4,7 @@ Here are the properties you can include when sending a sale event:
 | :------------------- | :------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `customerExternalId` | **Yes**  | The unique ID of the customer in your system. Will be used to identify and attribute all future events to this customer.                                  |
 | `amount`             | **Yes**  | The amount of the sale in cents.                                                                                                                          |
-| `paymentProcessor`   | No       | The payment processor that processed the sale (e.g. [Stripe](/docs/integrations/stripe), [Shopify](/docs/integrations/stripe)). Defaults to "custom".     |
+| `paymentProcessor`   | No       | The payment processor that processed the sale (e.g. [Stripe](/docs/integrations/stripe), [Shopify](/docs/integrations/shopify)). Defaults to "custom".     |
 | `eventName`          | No       | The name of the event. Defaults to "Purchase".                                                                                                            |
 | `invoiceId`          | No       | The invoice ID of the sale. Can be used as a idempotency key – only one sale event can be recorded for a given invoice ID.                                |
 | `currency`           | No       | The currency of the sale. Defaults to "usd".                                                                                                              |
