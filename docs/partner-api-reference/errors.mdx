@@ -21,44 +21,47 @@ The `request_id` matches the `Dub-Request-Id` response header. Include it when y
 
 ## Error codes
 
-### `bad_request` {#bad-request}
+<AccordionGroup>
+  <Accordion title="bad_request" description="400">
 
-- **Status:** 400
-- **Problem:** The `Authorization` header doesn't start with `Bearer `, the `Dub-Version` header isn't a valid version, or `sortBy=saleAmount` is sent without a `programId` for a program that shares revenue with you.
-- **Solution:** Check that the request is properly formatted.
+    - **Problem:** The `Authorization` header doesn't start with `Bearer `, the `Dub-Version` header isn't a valid version, or `sortBy=saleAmount` is sent without a `programId` for a program that shares revenue with you.
+    - **Solution:** Check that the request is properly formatted.
 
-### `unauthorized` {#unauthorized}
+  </Accordion>
+  <Accordion title="unauthorized" description="401">
 
-- **Status:** 401
-- **Problem:** The API key is missing, invalid, or expired.
-- **Solution:** Make sure you are using a valid partner API key. See [Authentication](/docs/partner-api-reference/authentication).
+    - **Problem:** The API key is missing, invalid, or expired.
+    - **Solution:** Make sure you are using a valid partner API key. See [Authentication](/docs/partner-api-reference/authentication).
 
-### `forbidden` {#forbidden}
+  </Accordion>
+  <Accordion title="forbidden" description="403">
 
-- **Status:** 403
-- **Problem:** The API key is missing a required [scope](/docs/partner-api-reference/authentication#scopes), the partner account isn't approved in the Dub Partner Network, or a large program doesn't list its customers to you yet.
-- **Solution:** Add the scopes named in the error message to your API key, or [apply to the Dub Partner Network](https://dub.co/help/article/program-marketplace#joining-the-dub-partner-network).
+    - **Problem:** The API key is missing a required [scope](/docs/partner-api-reference/authentication#scopes), the partner account isn't approved in the Dub Partner Network, or a large program doesn't list its customers to you yet.
+    - **Solution:** Add the scopes named in the error message to your API key, or [apply to the Dub Partner Network](https://dub.co/help/article/program-marketplace#joining-the-dub-partner-network).
 
-### `not_found` {#not-found}
+  </Accordion>
+  <Accordion title="not_found" description="404">
 
-- **Status:** 404
-- **Problem:** The `programId` you passed is a program you aren't enrolled in, or Dub's network program on `GET /commissions`.
-- **Solution:** Use the ID of a program you're enrolled in. See [List programs](/docs/partner-api-reference/programs/list).
+    - **Problem:** The `programId` you passed is a program you aren't enrolled in, or Dub's network program on `GET /commissions`.
+    - **Solution:** Use the ID of a program you're enrolled in. See [List programs](/docs/partner-api-reference/programs/list).
 
-### `unprocessable_entity` {#unprocessable-entity}
+  </Accordion>
+  <Accordion title="unprocessable_entity" description="422">
 
-- **Status:** 422
-- **Problem:** A query parameter is invalid, `startingAfter` and `endingBefore` were both sent, or a pagination ID doesn't exist, belongs to another partner, or is outside the `programId` you passed.
-- **Solution:** Read the error message, which names the invalid field, and fix that value. See [Pagination](/docs/partner-api-reference/introduction#pagination).
+    - **Problem:** A query parameter is invalid, `startingAfter` and `endingBefore` were both sent, or a pagination ID doesn't exist, belongs to another partner, or is outside the `programId` you passed.
+    - **Solution:** Read the error message, which names the invalid field, and fix that value. See [Pagination](/docs/partner-api-reference/introduction#pagination).
 
-### `rate_limit_exceeded` {#rate-limit-exceeded}
+  </Accordion>
+  <Accordion title="rate_limit_exceeded" description="429">
 
-- **Status:** 429
-- **Problem:** You have sent too many requests in a given amount of time.
-- **Solution:** Wait for the number of seconds in the `Retry-After` header, then try again. See [Rate limits](/docs/partner-api-reference/rate-limits).
+    - **Problem:** You have sent too many requests in a given amount of time.
+    - **Solution:** Wait for the number of seconds in the `Retry-After` header, then try again. See [Rate limits](/docs/partner-api-reference/rate-limits).
 
-### `internal_server_error` {#internal-server-error}
+  </Accordion>
+  <Accordion title="internal_server_error" description="500">
 
-- **Status:** 500
-- **Problem:** Something went wrong on Dub's side.
-- **Solution:** Try again later. If the problem persists, [contact support](https://dub.co/contact/support) with the request ID.
+    - **Problem:** Something went wrong on Dub's side.
+    - **Solution:** Try again later. If the problem persists, [contact support](https://dub.co/contact/support) with the request ID.
+
+  </Accordion>
+</AccordionGroup>
