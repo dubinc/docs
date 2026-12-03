@@ -58,28 +58,7 @@ Every response includes a `Dub-Request-Id` header with a unique ID for the reque
 
 ## Error handling
 
-Errors return a machine readable code, a human readable message, a link to the docs, and the request ID:
-
-```json
-{
-  "error": {
-    "code": "forbidden",
-    "message": "Missing required scopes: payouts.read.",
-    "doc_url": "https://dub.co/docs/api-reference/errors#forbidden",
-    "request_id": "req_1KQ7YX7Z3H5T0A2B4C6D8E9F0G"
-  }
-}
-```
-
-| Code                    | Status | Returned when                                                                                                                                                                                             |
-| :---------------------- | :----- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bad_request`           | 400    | The `Authorization` header doesn't start with `Bearer `, the `Dub-Version` header isn't a valid version, or `sortBy=saleAmount` is sent without a `programId` for a program that shares revenue with you. |
-| `unauthorized`          | 401    | The API key is missing, invalid, or expired.                                                                                                                                                              |
-| `forbidden`             | 403    | The API key is missing a required [scope](/docs/partner-api-reference/authentication#scopes), the partner account doesn't have beta access, or a large program doesn't list its customers to you yet.     |
-| `not_found`             | 404    | The `programId` you passed is a program you aren't enrolled in, or Dub's network program on `GET /commissions`.                                                                                           |
-| `unprocessable_entity`  | 422    | A query parameter is invalid, `startingAfter` and `endingBefore` were both sent, or a pagination ID doesn't exist, belongs to another partner, or is outside the `programId` you passed.                  |
-| `rate_limit_exceeded`   | 429    | You've exceeded a [rate limit](/docs/partner-api-reference/rate-limits).                                                                                                                                  |
-| `internal_server_error` | 500    | Something went wrong on our end. Contact support with the request ID if the problem persists.                                                                                                             |
+Errors return a machine readable code, a human readable message, a link to the docs, and the request ID. See [Errors](/docs/partner-api-reference/errors) for every error code and how to fix it.
 
 ## Pagination
 

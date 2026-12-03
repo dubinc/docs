@@ -610,7 +610,8 @@
                 "pages": [
                   "docs/partner-api-reference/introduction",
                   "docs/partner-api-reference/authentication",
-                  "docs/partner-api-reference/rate-limits"
+                  "docs/partner-api-reference/rate-limits",
+                  "docs/partner-api-reference/errors"
                 ]
               },
               {
