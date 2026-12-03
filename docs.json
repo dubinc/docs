@@ -2,6 +2,18 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "aspen",
   "name": "Dub",
+  "description": "Dub is the link attribution platform for running partner programs, tracking conversions and creating short links. These docs cover conversion tracking, the Dub API and Partner API, SDKs, webhooks and postbacks, and the Help Center.",
+  "markdown": {
+    "instructions": [
+      "Use Dub to run partner and affiliate programs (partners, commissions, payouts, bounties), to track clicks, leads and sales from links, and to create and manage short links with analytics.",
+      "Every page is available as Markdown: add `.md` to its URL, for example https://dub.co/docs/api-reference/introduction.md. Search these docs with the docs MCP server at https://dub.co/docs/mcp.",
+      "To act on a Dub workspace, use the Dub MCP server at https://mcp.dub.sh/mcp/dub-partners (https://dub.co/docs/mcp-server.md) or the Dub API at https://api.dub.co with a workspace API key (https://dub.co/docs/api-reference/authentication.md).",
+      "Partners who want their own commissions, payouts, customers and messages across programs use the Dub Partners MCP server at https://mcp.dub.co/p/mcp (https://dub.co/docs/partner-api-reference/mcp-server.md) or the Partner API.",
+      "OpenAPI specs: the Dub API at https://dub.co/openapi.json and the Partner API at https://dub.co/partner-openapi.json.",
+      "Test conversion tracking, commissions and payouts in test mode: a staging workspace with `dub_test_` API keys and `dub_pk_test_` publishable keys, never production keys (https://dub.co/docs/testing.md).",
+      "Ask the user before any request that creates, updates or deletes data, sends a message, or affects commissions or payouts."
+    ]
+  },
   "colors": {
     "primary": "#155dfc",
     "light": "#155dfc",
