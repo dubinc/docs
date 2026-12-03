@@ -19,7 +19,3 @@ Authenticated responses include the following headers:
 | `X-RateLimit-Remaining` | The number of requests remaining in the current rate limit window.               |
 | `X-RateLimit-Reset`     | The time at which the current rate limit window resets, in UTC epoch seconds.    |
 | `Retry-After`           | The number of seconds to wait before retrying. Only included on `429` responses. |
-
-## API key lookups
-
-Dub also limits failed API key lookups to 60 per minute per IP address. This protects against invalid keys being tried repeatedly, and it returns the same `429` response and headers.
