@@ -195,7 +195,8 @@
                 "pages": [
                   "help/article/program-bounties",
                   "help/article/email-campaigns",
-                  "help/article/messaging-partners"
+                  "help/article/messaging-partners",
+                  "help/article/submitted-leads"
                 ]
               },
               {
@@ -375,6 +376,7 @@
                 "pages": [
                   "help/article/how-to-change-default-workspace",
                   "help/article/how-to-change-default-product",
+                  "help/article/account-security",
                   "help/article/how-to-delete-account"
                 ]
               }
@@ -396,6 +398,7 @@
                   "docs/api-reference/introduction",
                   "docs/api-reference/authentication",
                   "docs/api-reference/rate-limits",
+                  "docs/api-reference/errors",
                   "docs/mcp-server"
                 ]
               },
@@ -429,16 +432,17 @@
                           "docs/sdks/client-side/installation-guides/shopify"
                         ]
                       },
+                      "docs/sdks/client-side/variants",
                       {
                         "group": "Features",
                         "pages": [
                           "docs/sdks/client-side/features/click-tracking",
                           "docs/sdks/client-side/features/conversion-tracking",
                           "docs/sdks/client-side/features/cross-domain-tracking",
-                          "docs/sdks/client-side/features/reverse-proxy-support"
+                          "docs/sdks/client-side/features/reverse-proxy-support",
+                          "docs/sdks/client-side/features/identity-tracking"
                         ]
-                      },
-                      "docs/sdks/client-side/variants"
+                      }
                     ]
                   },
                   {
@@ -464,9 +468,16 @@
                     "pages": [
                       "docs/api-reference/partners/create",
                       "docs/api-reference/partners/list",
+                      "docs/api-reference/partners/update-group",
+                      "docs/api-reference/partners/update-tags",
                       "docs/api-reference/partners/ban",
                       "docs/api-reference/partners/deactivate",
-                      "docs/api-reference/partners/attribute-referring-partner",
+                      "docs/api-reference/partners/attribute-referring-partner"
+                    ]
+                  },
+                  {
+                    "group": "Partner links",
+                    "pages": [
                       "docs/api-reference/partners/create-link",
                       "docs/api-reference/partners/upsert-link",
                       "docs/api-reference/partners/retrieve-links"
@@ -697,7 +708,8 @@
                 "pages": [
                   "docs/postbacks/events/lead-created",
                   "docs/postbacks/events/sale-created",
-                  "docs/postbacks/events/commission-created"
+                  "docs/postbacks/events/commission-created",
+                  "docs/postbacks/events/message-received"
                 ]
               }
             ]
@@ -748,6 +760,10 @@
     {
       "source": "/help/article/fraud-detection",
       "destination": "/help/article/risk-monitoring"
+    },
+    {
+      "source": "/help/article/managing-active-sessions",
+      "destination": "/help/article/account-security"
     },
     {
       "source": "/docs/examples",
@@ -1265,6 +1281,42 @@
     {
       "source": "/docs/api-reference/partners/applications/:slug*",
       "destination": "/docs/api-reference/program-applications/:slug*"
+    },
+    {
+      "source": "/docs/quickstart/laravel",
+      "destination": "/docs/sdks/quickstart/laravel"
+    },
+    {
+      "source": "/docs/quickstart/ruby",
+      "destination": "/docs/sdks/quickstart/ruby"
+    },
+    {
+      "source": "/docs/quickstart/python",
+      "destination": "/docs/sdks/quickstart/python"
+    },
+    {
+      "source": "/docs/sdks/python/overview",
+      "destination": "/docs/sdks/python"
+    },
+    {
+      "source": "/docs/sdks/ruby/overview",
+      "destination": "/docs/sdks/ruby"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/retrieve-links-count",
+      "destination": "/docs/api-reference/links/count"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/list-all-partners",
+      "destination": "/docs/api-reference/partners/list"
+    },
+    {
+      "source": "/docs/partners/white-labeling",
+      "destination": "/docs/partners/embedded-referrals"
+    },
+    {
+      "source": "/help/article/migrating-from-lemon-squeezy",
+      "destination": "/help/article/migrating-from-lemonsqueezy"
     }
   ]
 }
