@@ -726,7 +726,7 @@
     "href": "https://dub.co/home"
   },
   "api": {
-    "openapi": ["https://api.dub.co", "https://api.dub.co/p"]
+    "openapi": ["https://dub.co/openapi.json", "https://dub.co/partner-openapi.json"]
   },
   "navbar": {
     "links": [
