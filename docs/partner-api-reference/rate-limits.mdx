@@ -22,4 +22,4 @@ Authenticated responses include the following headers:
 
 ## API key lookups
 
-Dub also limits how often keys that aren't cached can be looked up, to 60 requests per minute per IP address. This protects against invalid keys being tried repeatedly, and it returns the same `429` response and headers.
+Dub also limits failed API key lookups to 60 per minute per IP address. This protects against invalid keys being tried repeatedly, and it returns the same `429` response and headers.
