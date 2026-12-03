@@ -1,0 +1,13 @@
+---
+openapi: https://api.dub.co/p POST /messages
+sidebarTitle: "Send a message"
+---
+
+<Note>
+  This endpoint requires an API key with the `messages.write`
+  [scope](/docs/partner-api-reference/authentication#scopes).
+</Note>
+
+You can message programs you're enrolled in that have messaging turned on, and programs that have messaged you. Other programs return a `403` error.
+
+Sending a message marks the program's earlier messages to you as read. You can send up to 10 messages a minute to the same program.

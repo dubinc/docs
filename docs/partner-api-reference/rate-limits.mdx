@@ -1,0 +1,21 @@
+---
+title: "Partner API rate limits"
+sidebarTitle: "Rate limits"
+"og:title": "What are Dub's Partner API rate limits?"
+description: "Learn about Dub's Partner API rate limits."
+---
+
+Each partner profile can make 60 read requests (`GET`, `HEAD`, `OPTIONS`) and 60 write requests per minute. Reads and writes are counted separately, and all of your [API keys](/docs/partner-api-reference/authentication) and connected [MCP clients](/docs/partner-api-reference/mcp-server) share the same limits.
+
+You'll receive a `429 Too Many Requests` response with the `rate_limit_exceeded` error code if you exceed a rate limit.
+
+## Rate limit headers
+
+Authenticated responses include the following headers:
+
+| Header Name             | Description                                                                      |
+| :---------------------- | :------------------------------------------------------------------------------- |
+| `X-RateLimit-Limit`     | The maximum number of requests you can make per minute.                          |
+| `X-RateLimit-Remaining` | The number of requests remaining in the current rate limit window.               |
+| `X-RateLimit-Reset`     | The time at which the current rate limit window resets, in UTC epoch seconds.    |
+| `Retry-After`           | The number of seconds to wait before retrying. Only included on `429` responses. |
