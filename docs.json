@@ -156,7 +156,7 @@
                       "help/article/sale-rewards",
                       "help/article/lead-rewards",
                       "help/article/click-rewards",
-                      "help/article/partner-referrals",
+                      "help/article/partner-referral-rewards",
                       "help/article/retainer-rewards"
                     ]
                   },
@@ -1279,6 +1279,10 @@
     {
       "source": "/help/article/submitted-referrals",
       "destination": "/help/article/submitted-leads"
+    },
+    {
+      "source": "/help/article/partner-referrals",
+      "destination": "/help/article/partner-referral-rewards"
     },
     {
       "source": "/docs/api-reference/partners/applications/:slug*",
