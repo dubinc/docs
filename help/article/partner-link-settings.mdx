@@ -1,6 +1,6 @@
 ---
 title: "Configuring referral links for your partner groups"
-description: "Learn how set default referral links, additional links, UTM parameters, and link previews for each partner group in your Dub partner program"
+description: "Learn how to set default referral links, additional links, UTM parameters, link previews, and device targeting for each partner group in your Dub partner program"
 sidebarTitle: "Partner referral link settings"
 ---
 
@@ -77,7 +77,7 @@ For your additional partner links, you can specify the following:
 
 ## Link settings
 
-Define the link structure, UTM parameters, and link preview for all partners in the group.
+Define the link structure, UTM parameters, link preview, and device targeting for all partners in the group.
 
 <Frame>
   <img
@@ -128,7 +128,7 @@ Appends the partner name as a query string on your destination URL. Ideal for us
 
 Query parameter links do not carry UTM parameters. Because the partner key is already appended as a query string on your destination URL, group UTM settings are not applied with this link structure. Use [**Short Links**](/help/article/partner-link-settings#short-link) if you want default UTM tags on partner referral links.
 
-The same applies to [link previews](#link-preview): the **Link preview** section is hidden when **Query Parameter** is selected.
+The same applies to [link previews](#link-preview) and [device targeting](#device-targeting): the **Link preview** and **Device targeting** sections are hidden when **Query Parameter** is selected.
 
 ### UTM parameters
 
@@ -204,6 +204,32 @@ To set a group link preview:
 </Warning>
 
 Like UTM parameters, the group link preview only applies when the group uses the [**Short Links** structure](/help/article/partner-link-settings#short-link).
+
+### Device targeting
+
+Set [device targeting](/help/article/device-targeting) for every partner link in the group, so iOS and Android users are sent to different URLs, such as your App Store and Google Play listings or deep links into your app.
+
+To set group device targeting:
+
+1. In the **Device targeting** section, turn on **Enable device targeting**.
+2. Enter an **iOS URL** and an **Android URL**.
+3. Click **Save changes**.
+
+<Frame>
+  <img
+    src="/images/dub-partners/linksettings-devicetargeting.png"
+    alt="Device targeting section with Enable device targeting turned on, and iOS URL and Android URL fields"
+  />
+</Frame>
+
+Visitors on other devices are sent to the link's destination URL.
+
+<Warning>
+  Group device targeting applies to every partner link in the group and
+  overwrites any iOS and Android URLs set on the individual links.
+</Warning>
+
+Like UTM parameters and link previews, group device targeting only applies when the group uses the [**Short Links** structure](/help/article/partner-link-settings#short-link).
 
 ## Changing your referral link domain
 
