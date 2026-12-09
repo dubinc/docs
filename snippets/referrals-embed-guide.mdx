@@ -3,21 +3,13 @@ With [Dub Partners](https://dub.co/partners), you can build an embedded referral
 This way, your users can automatically enroll in your partner program **without needing to leave your app and sign up on a third-party platform**.
 
 <Frame>
-  <video
-    src="https://assets.dub.co/cms/dub-partners-whitelabeled-embed.mp4"
-    autoPlay
-    loop
-    muted
-    controls
-    playsInline
-  />
+  <video src="https://assets.dub.co/cms/dub-partners-whitelabeled-embed.mp4" autoPlay loop muted controls playsInline />
 </Frame>
 
 In this guide, we'll walk you through the steps to get started with Dub's embedded referral dashboard feature.
 
 <Tip>
-  Looking to set up non-monetary rewards for your user referral partners? [Read
-  the guide](/help/article/non-monetary-rewards) on how to set that up.
+  Looking to set up non-monetary rewards for your user referral partners? [Read the guide](/help/article/non-monetary-rewards) on how to set that up.
 </Tip>
 
 ## Example App
@@ -25,24 +17,12 @@ In this guide, we'll walk you through the steps to get started with Dub's embedd
 Before we dive in, here's an open-source example app showing Dub's embedded referral dashboard in action: [acme.dub.sh](https://acme.dub.sh)
 
 <Frame>
-  <video
-    src="https://github.com/user-attachments/assets/67e7c51c-db5b-4f37-b050-6963957d5315"
-    autoPlay
-    loop
-    muted
-    controls
-    playsInline
-  />
+  <video src="https://github.com/user-attachments/assets/67e7c51c-db5b-4f37-b050-6963957d5315" autoPlay loop muted controls playsInline />
 </Frame>
 
 You can also view the source code for the example app on [GitHub](https://github.com/dubinc/examples/tree/main/embed/referrals):
 
-<Card
-  title="Dub embedded referral dashboard demo app"
-  icon="github"
-  href="https://github.com/dubinc/examples/tree/main/embed/referrals"
-  color="#333333"
->
+<Card title="Dub embedded referral dashboard demo app" color="#333333" icon="github" href="https://github.com/dubinc/examples/tree/main/embed/referrals">
   View the source code for [acme.dub.sh](https://acme.dub.sh) on GitHub.
 </Card>
 
@@ -224,11 +204,7 @@ const { publicToken } = data;
 Refer to the [full API reference](/docs/api-reference/endpoint/create-referrals-embed-token) to learn more about the properties you can pass to the `POST /tokens/embed/referrals` endpoint.
 
 <Note>
-  When you call this endpoint, it first attempts to find an existing enrollment
-  using the provided `tenantId`. If no enrollment is found, it resolves the
-  partner by `email` and creates a new enrollment automatically. This means you
-  don't need to handle enrollment logic separately – the endpoint guarantees a
-  valid enrollment and returns a usable embed token every time.
+  When you call this endpoint, it first attempts to find an existing enrollment using the provided `tenantId`. If no enrollment is found, it resolves the partner by `email` and creates a new enrollment automatically. This means you don't need to handle enrollment logic separately – the endpoint guarantees a valid enrollment and returns a usable embed token every time.
 </Note>
 
 ## Step 2: Install the embed
@@ -330,15 +306,14 @@ The embedded referral dashboard supports the following options for styling and b
   The type of embed to use. In this case, we're using the `referrals` type.
 </ParamField>
 
-<ParamField body="theme" type="light | dark | system" default="light">
+<ParamField body="theme" default="light" type="light | dark | system">
   The theme of the embed.
 </ParamField>
 
 <ParamField body="themeOptions" type="JSON-stringified object">
   Available options:
 
-    - `backgroundColor`: The background color of the embed.
-
+  - `backgroundColor`: The background color of the embed.
 </ParamField>
 
 Depending on the embed type, you can use the following examples to initialize the embed options:
@@ -379,3 +354,51 @@ const iframeParams = new URLSearchParams({
 ```
 
 </CodeGroup>
+
+## Load the embed from your own domain
+
+Some ad blockers, such as uBlock Origin and Brave Shields, block requests to `app.dub.co` from other sites. Users with these blockers see an empty space instead of the referral dashboard. To avoid this, serve the embed from a subdomain of your own domain that forwards requests to Dub.
+
+<Steps>
+  <Step title="Set up a reverse proxy on a subdomain">
+    Create a subdomain, such as `referrals.acme.com`, and forward every request on it to `https://app.dub.co`. The proxy must:
+
+    - Forward all paths, not only `/embed/referrals`. The embed also loads files from `/_next/*` and calls `/api/embed/*`.
+    - Send the `Host: app.dub.co` header with each request. Dub does not route a request with your own host to the embed.
+
+    The embed authenticates with the token in its URL, not with cookies, so the proxy does not need to handle cookies.
+
+    <Warning>
+      Use a separate subdomain. A path on your main domain, such as `acme.com/referrals`, does not work, because the embed loads its files from the root of the host.
+    </Warning>
+  </Step>
+  <Step title="Point the embed to your subdomain">
+    With the React component, pass your subdomain in the `host` option. This option requires `@dub/embed-react` version `0.0.20` or later.
+
+    ```tsx React component
+    import { DubEmbed } from "@dub/embed-react";
+    
+    const publicToken = "...";
+    
+    <DubEmbed
+      data="referrals"
+      token={publicToken}
+      options={{ host: "referrals.acme.com" }}
+    />;
+    ```
+
+    The `host` option accepts a hostname (`referrals.acme.com`) or an origin (`https://referrals.acme.com`). If the value has a path, a query or a hash, or does not use `http` or `https`, the embed logs `[Dub] Invalid host` and does not render.
+
+    With the iframe embed, use your subdomain in the iframe `src`:
+
+    ```tsx iFrame embed
+    const publicToken = "...";
+    
+    <iframe
+      src={`https://referrals.acme.com/embed/referrals?token=${publicToken}`}
+      allow="clipboard-write"
+      class="h-screen w-full"
+    />;
+    ```
+  </Step>
+</Steps>
