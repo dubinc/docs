@@ -310,10 +310,12 @@ The embedded referral dashboard supports the following options for styling and b
   The theme of the embed.
 </ParamField>
 
-<ParamField body="themeOptions" type="JSON-stringified object">
+<ParamField body="themeOptions" type="object">
   Available options:
 
   - `backgroundColor`: The background color of the embed.
+
+  With the iframe embed, pass this object as a JSON string in the `themeOptions` URL parameter.
 </ParamField>
 
 Depending on the embed type, you can use the following examples to initialize the embed options:
