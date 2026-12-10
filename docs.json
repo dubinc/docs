@@ -50,6 +50,7 @@
                   "docs/integrations/google-tag-manager",
                   "docs/integrations/shopify",
                   "docs/integrations/hubspot",
+                  "docs/integrations/appsflyer",
                   "docs/integrations/segment"
                 ]
               },
@@ -728,7 +729,10 @@
     "href": "https://dub.co/home"
   },
   "api": {
-    "openapi": ["https://dub.co/openapi.json", "https://dub.co/partner-openapi.json"]
+    "openapi": [
+      "https://dub.co/openapi.json",
+      "https://dub.co/partner-openapi.json"
+    ]
   },
   "navbar": {
     "links": [
