@@ -419,7 +419,9 @@ The **Access** column shows what each tool does to your data: **read** only look
     | `dub_list_partners` | read | Lists the partners in your program, with filters and sorting by performance |
     | `dub_create_partner` | write | Creates a partner and enrolls them in your program; returns the existing enrollment if the email is already enrolled |
     | `dub_deactivate_partner` | write | Deactivates a partner and disables their links; their commissions and payouts stay intact |
+    | `dub_reactivate_partner` | write | Reactivates a deactivated partner, removes their link expiration, and restores their group rewards and discount |
     | `dub_ban_partner` | write | Bans a partner, disables their links, and cancels their commissions |
+    | `dub_unban_partner` | write | Unbans a partner, re-enables their links, and queues restoration of commissions and payouts canceled by the ban |
     | `dub_attribute_referring_partner` | write | Attributes a partner to the partner who referred them; both must be approved in your program |
   </Accordion>
 
