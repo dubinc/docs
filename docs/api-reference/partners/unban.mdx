@@ -2,11 +2,3 @@
 openapi: post /partners/unban
 sidebarTitle: Unban partner
 ---
-
-Requires a workspace API key with the `partners.write` scope and a Business plan or higher.
-
-Provide either `partnerId` or `tenantId`. If you provide both, `partnerId` takes precedence. The response contains the Dub `partnerId`.
-
-This endpoint changes a banned partner in your program to `approved` and restores their group's rewards and discount. It re-enables their links and queues restoration of the commissions and payouts canceled by the ban.
-
-If the partner has a status other than `banned`, the API returns `400` with their current status. If the partner cannot be found in your program, the API returns `404`.
