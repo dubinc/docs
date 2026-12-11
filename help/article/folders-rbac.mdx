@@ -87,6 +87,12 @@ This will open up the member access control panel, where you can set different r
   correct permissions to be able to perform actions within a folder.
 </Tip>
 
+## Analytics and events
+
+Folder permissions also apply to [analytics](/help/article/dub-analytics) and [events](/help/article/real-time-events-stream), including CSV exports. Members only see data for links in folders they can view – links in folders they have **No access** to are left out.
+
+If you filter by a folder or link you can't view, the request is blocked with a `403` error. When using the [analytics](/docs/api-reference/analytics/retrieve) or [events](/docs/api-reference/events/list) API, you can filter by up to 100 folders or 100 links at a time, and a filter that includes a folder that doesn't exist returns a `404` error.
+
 ## Requesting access to a folder
 
 If you only have read access to a folder, you can request edit access by clicking on the **"Ask to edit"** button:
