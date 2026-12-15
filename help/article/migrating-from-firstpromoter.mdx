@@ -35,11 +35,12 @@ In this article, we'll learn how to import your FirstPromoter affiliate program 
 
 ## How to migrate from FirstPromoter to Dub?
 
-If you're looking to migrate from FirstPromoter to Dub Partners, we've built a custom migration tool that will help you migrate everything over in just 2-3 clicks – without breaking any existing FirstPromoter affiliate links.
+If you're looking to migrate from FirstPromoter to Dub Partners, we've built a custom migration tool that will help you migrate everything over in just a few clicks – without breaking any existing FirstPromoter affiliate links.
 
 <Steps>
-<Step title="Add a custom domain to your Dub workspace">
-Before starting the migration process, you'll need to add a custom domain to Dub. This domain will be used to create short links for each affiliate link that we import from FirstPromoter.
+<Step title="Add a custom domain and default URL to your Dub program">
+
+Before starting the migration process, you'll need to add a custom domain to Dub **and** set a default URL on your program. They are used to create short links for each affiliate link that we import from FirstPromoter, and the import can't start without both.
 
 If you haven't added a custom domain to Dub yet, you can [follow this guide to set that up](/help/article/how-to-add-custom-domain).
 
@@ -56,7 +57,8 @@ You can [follow our guide](/docs/sdks/client-side/features/click-tracking) on ho
 </Step>
 
 <Step title="Get your FirstPromoter API Key and Account ID">
-[Follow this guide](https://docs.firstpromoter.com/api-reference-v1/authentication) to get your FirstPromoter API key – API keys can be created in the [Settings tab of your FirstPromoter dashboard](https://app.firstpromoter.com/settings/integrations).
+
+[Follow this guide](https://docs.firstpromoter.com/api-reference-v1/authentication) to get your FirstPromoter API key – API keys can be created in the [Settings tab of your FirstPromoter dashboard](https://app.firstpromoter.com/settings/integrations).
 
 You will also need to get your FirstPromoter Account ID under your [Settings tab](https://app.firstpromoter.com/settings/integrations) as well.
 
@@ -64,11 +66,29 @@ We will use the API key and Account ID to retrieve and import your existing Firs
 
 </Step>
 
-<Step title="Import your FirstPromoter campaign in the Partners tab">
+<Step title="Open the FirstPromoter importer">
 
-Once you've [set up your Dub partner program](/help/article/setting-up-your-program), go to your [Partners tab](https://app.dub.co/program/partners), click on the `⋮` button and select "Import from FirstPromoter".
+Once you've [set up your Dub partner program](/help/article/setting-up-your-program), go to your [Partners tab](https://app.dub.co/program/partners), click on the `⋮` button and select **Import from FirstPromoter**.
 
-To save you some time, [here's a quicklink](https://app.dub.co/program/partners?import=firstpromoter) that will get you directly to the FirstPromoter import flow.
+<Frame>
+  <img
+    src="/images/dub-partners/import-partners-menu.png"
+    alt="Import from FirstPromoter in the Partners menu"
+  />
+</Frame>
+
+To save you some time, [here's a quicklink](https://app.dub.co/program/partners?import=firstpromoter) that will get you directly to the FirstPromoter import flow. You can also start an import under **Settings → Integrations → FirstPromoter** in your workspace.
+
+<Note>
+  Only workspace [owners and members](/help/article/workspace-roles) can start
+  an import.
+</Note>
+
+</Step>
+
+<Step title="Enter your FirstPromoter API Key and Account ID">
+
+Add your FirstPromoter API key and Account ID, then select **Start Import**.
 
 <Frame>
   <img
@@ -77,11 +97,48 @@ To save you some time, [here's a quicklink](https://app.dub.co/program/partners?
   />
 </Frame>
 
-Then, add your FirstPromoter API key + Account ID and select **Continue.**
+</Step>
+
+<Step title="Track the import">
+
+Once the import starts, the window shows the progress of each step: groups, partners, customers and commissions.
+
+<Frame>
+  <img
+    src="/images/dub-partners/import-firstpromoter-progress.png"
+    alt="FirstPromoter import progress"
+  />
+</Frame>
+
+The import keeps running in the background, so you can close this window. A card in the sidebar shows the progress while it runs, and you can reopen the details from there at any time. You'll receive an email with a summary as soon as the import is completed.
 
 </Step>
 
 </Steps>
+
+## Reviewing the import log
+
+Each import keeps a log of every record it processed. To open it, select **View import log** once the import ends, or go to **Settings → Integrations → FirstPromoter** in your workspace.
+
+<Frame>
+  <img
+    src="/images/dub-partners/import-firstpromoter-log.png"
+    alt="FirstPromoter import log"
+  />
+</Frame>
+
+Every record has a type (group, partner, customer, commission or Stripe customer) and a status:
+
+- **Imported**: the record is now in Dub.
+- **Skipped**: the record was left out. The status shows why, for example `Inactive partner` or `Customer not found`, and you can hover over it for the full reason.
+
+You can filter the log by type or status, search for a specific record, and open **Details** to see who started the import, when it ran, and how many records were imported and skipped. If you've run more than one import, use the date dropdown to switch between them. Logs are kept for one year, and the summary email includes a link to download the full log.
+
+<Note>
+  If an import fails, or stalls with no progress for 30 minutes, select
+  **Restart import** and enter your FirstPromoter API key and Account ID again. Anything that was
+  already imported won't be duplicated.
+</Note>
 
 ## What data is migrated?
 
@@ -89,12 +146,13 @@ Our FirstPromoter migration tool imports the following attributes to Dub Partner
 
 ### Campaigns / Groups
 
-Each of your [campaigns](https://help.firstpromoter.com/en/articles/8971305-what-are-campaigns) on FirstPromoter will be mapped to a [partner group](/help/article/partner-groups) on Dub.
+Each of your [campaigns](https://help.firstpromoter.com/en/articles/8971305-what-are-campaigns) on FirstPromoter will be mapped to a [partner group](/help/article/partner-groups) on Dub with the same name. If your program already has a group with that name, the campaign's promoters are added to it.
 
 <Info>
   Since FirstPromoter doesn't expose a `/rewards` endpoint, your FirstPromoter
-  program terms will not be migrated – all partners will be assigned to your
-  program's default reward and you would need to manually update the reward terms afterwards.
+  program terms will not be migrated – the imported groups start without
+  rewards, and you would need to manually set up the reward terms for each
+  group afterwards.
 
 Learn more about how [Partner
 rewards](/help/article/partner-rewards) work on Dub.
@@ -106,17 +164,26 @@ rewards](/help/article/partner-rewards) work on Dub.
 To ensure the efficiency of your partner program, we automatically filter out dormant promoters and only import the ones that are both:
 
 - In an "accepted" state ([docs](https://docs.firstpromoter.com/api-reference-v2/api-admin/promoters/get-available-promoters#parameter-filters-state))
-- Have at least 1 referral (`referrals_count > 1` → [docs](https://docs.firstpromoter.com/api-reference-v2/api-admin/promoters/get-available-promoters#parameter-filters-referrals-count))
+- Have at least 1 referral (`referrals_count >= 1` → [docs](https://docs.firstpromoter.com/api-reference-v2/api-admin/promoters/get-available-promoters#parameter-filters-referrals-count))
 
-We also automatically import all your promoters' links and recreate them in Dub using your program's domain and default URL.
+Each partner is added to the group of their first campaign, along with their profile details (name, email, avatar, description, country, company, website and social profiles).
+
+We also automatically import your promoters' links – one for each campaign they are part of – and recreate them in Dub using your program's domain and default URL, with the same referral token.
+
+<Note>
+  Partners that you have banned from your Dub program stay banned and are not
+  imported again.
+</Note>
 
 ### Referrals / Customers
 
-By default, we import all referrals that are associated with an affiliate in your FirstPromoter program. This ensures that all subsequent subscription renewal events will continue to be tracked on Dub.
+By default, we import all referrals that are associated with an imported promoter in your FirstPromoter program. This ensures that all subsequent subscription renewal events will continue to be tracked on Dub.
 
 <Warning>
   Some referrals might not have a valid Stripe customer ID. Those referrals will
-  still be imported, with the Stripe customer ID updated afterwards.
+  still be imported. If your [Stripe account is connected to
+  Dub](/docs/integrations/stripe), we look up each customer in Stripe by email
+  afterwards and add the Stripe customer ID.
 </Warning>
 
 ### Commissions
@@ -125,19 +192,22 @@ We also import all commissions associated with any customers that were imported 
 | FirstPromoter | Dub |
 | --- | --- |
 | `Pending` | `Pending` |
-| `Approved` | `Processed` |
+| `Approved` | `Pending` |
 | `Denied` | `Canceled` |
+| Any commission marked as paid | `Paid` |
 
-Dub also supports 4 additional commission states:
+Additionally, Dub also supports 4 additional commission states:
 
-- `Paid`: When the payout containing the commission has been paid.
-- `Refunded`: If the sale for the commission was refunded.
+- `Processed`: When a commission has been added to a [payout](/help/article/partner-payouts) (after any applicable holding period).
+- `Refunded`: When the sale for the commission was refunded. With our [Stripe integration](/docs/integrations/stripe), this is automatically detected and updated.
 - `Fraud`: Useful for marking a sale as fraudulent and excluding it from any future payouts.
-- `Duplicate`: Useful for marketing if a commission was rewarded more than once and needs to be marked as a duplicate event.
+- `Duplicate`: Useful for marking if a commission was rewarded more than once and needs to be marked as a duplicate event.
 
 <Warning>
-  Commissions for a referral that do not have a valid Stripe customer ID or a
-  transaction trace will not be imported.
+  Self-referral commissions, commissions in a non-cash unit (such as credits or
+  points) and commissions whose referral was not imported will not be imported.
+  Sales that Dub has already tracked for the same customer are skipped as well,
+  so nothing is counted twice.
 </Warning>
 
 If there are any other attributes that you'd like to see migrated (or if you would like to customize any of the rules above), please [reach out to us](https://dub.co/contact/support) and let us know!

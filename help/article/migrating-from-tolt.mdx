@@ -31,11 +31,12 @@ In this article, we'll learn how to import your Tolt affiliate program to[ Dub P
 
 ## How to migrate from Tolt to Dub?
 
-If you're looking to migrate from Tolt to Dub Partners, we've built a custom migration tool that will help you migrate everything over in just 2-3 clicks – without breaking any existing Tolt affiliate links.
+If you're looking to migrate from Tolt to Dub Partners, we've built a custom migration tool that will help you migrate everything over in just a few clicks – without breaking any existing Tolt affiliate links.
 
 <Steps>
-<Step title="Add a custom domain to your Dub workspace">
-Before starting the migration process, you'll need to add a custom domain to Dub. This domain will be used to create short links for each affiliate link that we import from Tolt.
+<Step title="Add a custom domain and default URL to your Dub program">
+
+Before starting the migration process, you'll need to add a custom domain to Dub **and** set a default URL on your program. They are used to create short links for each affiliate link that we import from Tolt, and the import can't start without both.
 
 If you haven't added a custom domain to Dub yet, you can [follow this guide to set that up](/help/article/how-to-add-custom-domain).
 
@@ -52,7 +53,8 @@ You can [follow our guide](/docs/sdks/client-side/features/click-tracking) on ho
 </Step>
 
 <Step title="Get your Tolt API Key and Program ID">
-[Follow this guide](https://docs.tolt.com/authentication) to get your Tolt API key – API keys can be created in the [Settings →  Integrations](https://app.tolt.io/settings?tab=integrations) tab of your Tolt dashboard:
+
+[Follow this guide](https://docs.tolt.com/authentication) to get your Tolt API key – API keys can be created in the [Settings →  Integrations](https://app.tolt.io/settings?tab=integrations) tab of your Tolt dashboard:
 
 <Frame>
   <img src="https://assets.dub.co/cms/tolt-api-key.png" alt="Tolt API key" />
@@ -71,11 +73,29 @@ We will use the API key and Program ID to retrieve and import your existing Tolt
 
 </Step>
 
-<Step title="Import your Tolt program in the Partners tab">
+<Step title="Open the Tolt importer">
 
-Once you've [set up your Dub partner program](/help/article/setting-up-your-program), go to your [Partners tab](https://app.dub.co/program/partners), click on the `⋮` button and select "Import from Tolt".
+Once you've [set up your Dub partner program](/help/article/setting-up-your-program), go to your [Partners tab](https://app.dub.co/program/partners), click on the `⋮` button and select **Import from Tolt**.
 
-To save you some time, [here's a quicklink](https://app.dub.co/program/partners?import=tolt) that will get you directly to the Tolt import flow.
+<Frame>
+  <img
+    src="/images/dub-partners/import-partners-menu.png"
+    alt="Import from Tolt in the Partners menu"
+  />
+</Frame>
+
+To save you some time, [here's a quicklink](https://app.dub.co/program/partners?import=tolt) that will get you directly to the Tolt import flow. You can also start an import under **Settings → Integrations → Tolt** in your workspace.
+
+<Note>
+  Only workspace [owners and members](/help/article/workspace-roles) can start
+  an import.
+</Note>
+
+</Step>
+
+<Step title="Enter your Tolt API Key and Program ID">
+
+Add your Tolt API key and Program ID, then select **Fetch program**.
 
 <Frame>
   <img
@@ -84,11 +104,66 @@ To save you some time, [here's a quicklink](https://app.dub.co/program/partners?
   />
 </Frame>
 
-Then, add your Tolt API key + Program ID and select **Continue.**
+<Note>
+  Your Tolt program needs at least one partner. If we can't find any, check
+  the Program ID or add a partner in Tolt first.
+</Note>
+
+</Step>
+
+<Step title="Confirm your Tolt program">
+
+We'll show the details of the program we found: its name, subdomain, payout term and total number of partners. Check that it's the right program, then select **Import program** to kick off the import.
+
+<Frame>
+  <img
+    src="/images/dub-partners/import-tolt-modal-program.png"
+    alt="Tolt program information"
+  />
+</Frame>
+
+</Step>
+
+<Step title="Track the import">
+
+Once the import starts, the window shows the progress of each step: partners, links, customers and commissions.
+
+<Frame>
+  <img
+    src="/images/dub-partners/import-tolt-progress.png"
+    alt="Tolt import progress"
+  />
+</Frame>
+
+The import keeps running in the background, so you can close this window. A card in the sidebar shows the progress while it runs, and you can reopen the details from there at any time. You'll receive an email with a summary as soon as the import is completed.
 
 </Step>
 
 </Steps>
+
+## Reviewing the import log
+
+Each import keeps a log of every record it processed. To open it, select **View import log** once the import ends, or go to **Settings → Integrations → Tolt** in your workspace.
+
+<Frame>
+  <img
+    src="/images/dub-partners/import-tolt-log.png"
+    alt="Tolt import log"
+  />
+</Frame>
+
+Every record has a type (partner, link, customer, commission or Stripe customer) and a status:
+
+- **Imported**: the record is now in Dub.
+- **Skipped**: the record was left out. The status shows why, for example `Inactive partner` or `Customer not found`, and you can hover over it for the full reason.
+
+You can filter the log by type or status, search for a specific record, and open **Details** to see who started the import, when it ran, and how many records were imported and skipped. If you've run more than one import, use the date dropdown to switch between them. Logs are kept for one year, and the summary email includes a link to download the full log.
+
+<Note>
+  If an import fails, or stalls with no progress for 30 minutes, select
+  **Restart import** and enter your Tolt API key and Program ID again. Anything that was
+  already imported won't be duplicated.
+</Note>
 
 ## What data is migrated?
 
@@ -96,27 +171,33 @@ Our Tolt migration tool imports the following attributes to Dub Partners:
 
 ### Affiliates / Partners
 
-To ensure the efficiency of your partner program, we automatically filter out dormant affiliates and only import the ones that are both:
+We import every affiliate in an "active" state from your Tolt program, along with their name, email, company and country. Then, to ensure the efficiency of your partner program, we run a cleanup pass at the end of the import: any affiliate whose links have **zero leads** – meaning they never referred a single customer – is removed along with their links.
 
-- In an "active" state ([docs](https://developers.rewardful.com/rest-api/affiliates/object#state))
-- Have at least 1 lead / referral
+In practice, only active affiliates who have referred at least one customer will be present in Dub after the import completes.
 
-We also automatically import all your affiliates' links and recreate them in Dub using your program's domain and default URL.
+We also automatically import all your affiliates' links and recreate them in Dub using your program's domain and default URL, with the same link value.
 
 <Info>
-Since Tolt doesn't expose a `/rewards` endpoint, your Tolt program terms will not be migrated – all partners will be assigned to your program's default reward.
+Since Tolt doesn't expose a `/rewards` endpoint, your Tolt program terms will not be migrated – all partners will be added to your program's default group, with its rewards.
 
 Learn more about how [Partner rewards](/help/article/partner-rewards) work on Dub.
 
 </Info>
 
+<Note>
+  Partners that you have banned from your Dub program stay banned and are not
+  imported again.
+</Note>
+
 ### Referrals / Customers
 
-By default, we import all referrals that are associated with an affiliate in your Tolt program. This ensures that all subsequent subscription renewal events will continue to be tracked on Dub.
+By default, we import all customers that were referred by an imported affiliate in your Tolt program. This ensures that all subsequent subscription renewal events will continue to be tracked on Dub.
 
 <Warning>
   Some referrals might not have a valid Stripe customer ID. Those referrals will
-  still be imported, with the Stripe customer ID updated afterwards.
+  still be imported. If your [Stripe account is connected to
+  Dub](/docs/integrations/stripe), we look up each customer in Stripe by email
+  afterwards and add the Stripe customer ID.
 </Warning>
 
 ### Commissions
@@ -130,15 +211,18 @@ We also import all commissions associated with any customers that were imported 
 | `Rejected` | `Canceled` |
 | `Refunded` | `Refunded` |
 
+Commissions in other currencies are converted to USD.
+
 Additionally, Dub also supports 3 additional commission states:
 
 - `Fraud`: Useful for marking a sale as fraudulent and excluding it from any future payouts.
-- `Processed`: When a commission has been added to a [payout](/help/article/partner-payouts) (after any applicable holding period).
-- `Duplicate`: Useful for marketing if a commission was rewarded more than once and needs to be marked as a duplicate event.
+- `Processed`: When a commission has been added to a [payout](/help/article/partner-payouts) (after any applicable holding period).
+- `Duplicate`: Useful for marking if a commission was rewarded more than once and needs to be marked as a duplicate event.
 
 <Warning>
-  Commissions for a referral that do not have a valid Stripe customer ID or a
-  transaction trace will not be imported.
+  Commissions that do not have a transaction ID, or whose customer was not
+  imported, will not be imported. Sales that Dub has already tracked for the
+  same customer are skipped as well, so nothing is counted twice.
 </Warning>
 
 If there are any other attributes that you'd like to see migrated (or if you would like to customize any of the rules above), please [reach out to us](https://dub.co/contact/support) and let us know!

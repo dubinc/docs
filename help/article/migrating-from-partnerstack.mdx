@@ -29,11 +29,12 @@ In this article, we'll learn how to import your PartnerStack affiliate program t
 
 ## How to migrate from PartnerStack to Dub?
 
-If you're looking to migrate from PartnerStack to Dub Partners, we've built a custom migration tool that will help you migrate everything over in just 2-3 clicks – without breaking any existing PartnerStack affiliate links.
+If you're looking to migrate from PartnerStack to Dub Partners, we've built a custom migration tool that will help you migrate everything over in just a few clicks – without breaking any existing PartnerStack affiliate links.
 
 <Steps>
-<Step title="Add a custom domain to your Dub workspace">
-Before starting the migration process, you'll need to add a custom domain to Dub. This domain will be used to create short links for each affiliate link that we import from PartnerStack.
+<Step title="Add a custom domain and default URL to your Dub program">
+
+Before starting the migration process, you'll need to add a custom domain to Dub **and** set a default URL on your program. They are used to create short links for each affiliate link that we import from PartnerStack, and the import can't start without both.
 
 If you haven't added a custom domain to Dub yet, you can [follow this guide to set that up](/help/article/how-to-add-custom-domain).
 
@@ -47,7 +48,7 @@ Next, [set up conversion tracking](/docs/quickstart/server) to track signup and 
 
 <Step title="Get your PartnerStack API Keys">
 
-[Follow this guide](https://docs.partnerstack.com/reference/auth) to get your PartnerStack API keys – API keys can be created in the [Settings → API](https://app.partnerstack.com/settings/integrations) tab of your PartnerStack dashboard:
+[Follow this guide](https://docs.partnerstack.com/reference/auth) to get your PartnerStack API keys – API keys can be created in the [Settings → API](https://app.partnerstack.com/settings/integrations) tab of your PartnerStack dashboard:
 
 <Frame>
   <img
@@ -65,11 +66,29 @@ We will use the generated Public and Secret keys to retrieve and import your exi
 
 </Step>
 
-<Step title="Import your PartnerStack program in the Partners tab">
+<Step title="Open the PartnerStack importer">
 
-Once you've [set up your Dub partner program](/help/article/setting-up-your-program), go to your [Partners tab](https://app.dub.co/program/partners), click on the `⋮` button and select "Import from PartnerStack".
+Once you've [set up your Dub partner program](/help/article/setting-up-your-program), go to your [Partners tab](https://app.dub.co/program/partners), click on the `⋮` button and select **Import from PartnerStack**.
 
-To save you some time, [here's a quicklink](https://app.dub.co/program/partners?import=partnerstack) that will get you directly to the PartnerStack import flow.
+<Frame>
+  <img
+    src="/images/dub-partners/import-partners-menu.png"
+    alt="Import from PartnerStack in the Partners menu"
+  />
+</Frame>
+
+To save you some time, [here's a quicklink](https://app.dub.co/program/partners?import=partnerstack) that will get you directly to the PartnerStack import flow. You can also start an import under **Settings → Integrations → PartnerStack** in your workspace.
+
+<Note>
+  Only workspace [owners and members](/help/article/workspace-roles) can start
+  an import.
+</Note>
+
+</Step>
+
+<Step title="Enter your PartnerStack API Keys">
+
+Add your PartnerStack Public and Secret keys, then select **Start Import**.
 
 <Frame>
   <img
@@ -78,64 +97,119 @@ To save you some time, [here's a quicklink](https://app.dub.co/program/partners?
   />
 </Frame>
 
-Then, add your PartnerStack Public and Secret keys and select **Continue.**
+</Step>
+
+<Step title="Track the import">
+
+Once the import starts, the window shows the progress of each step: groups, partners, links, customers and commissions.
+
+<Frame>
+  <img
+    src="/images/dub-partners/import-partnerstack-progress.png"
+    alt="PartnerStack import progress"
+  />
+</Frame>
+
+The import keeps running in the background, so you can close this window. A card in the sidebar shows the progress while it runs, and you can reopen the details from there at any time. You'll receive an email with a summary as soon as the import is completed.
 
 </Step>
 
 </Steps>
 
+## Reviewing the import log
+
+Each import keeps a log of every record it processed. To open it, select **View import log** once the import ends, or go to **Settings → Integrations → PartnerStack** in your workspace.
+
+<Frame>
+  <img
+    src="/images/dub-partners/import-partnerstack-log.png"
+    alt="PartnerStack import log"
+  />
+</Frame>
+
+Every record has a type (group, partner, link, customer, commission or Stripe customer) and a status:
+
+- **Imported**: the record is now in Dub.
+- **Skipped**: the record was left out. The status shows why, for example `Inactive partner` or `Customer not found`, and you can hover over it for the full reason.
+
+You can filter the log by type or status, search for a specific record, and open **Details** to see who started the import, when it ran, and how many records were imported and skipped. If you've run more than one import, use the date dropdown to switch between them. Logs are kept for one year, and the summary email includes a link to download the full log.
+
+<Note>
+  If an import fails, or stalls with no progress for 30 minutes, select
+  **Restart import** and enter your PartnerStack API keys again. Anything that was
+  already imported won't be duplicated.
+</Note>
+
 ## What data is migrated?
 
 Our PartnerStack migration tool imports the following attributes to Dub Partners:
+
+### Groups
+
+Each of your PartnerStack groups is mapped to a [partner group](/help/article/partner-groups) on Dub with the same name, and every imported partner is added to the group they belong to on PartnerStack. Partners without a group are added to your program's default group.
+
+Groups that have no partners at the end of the import are removed.
+
+<Info>
+Since PartnerStack doesn't expose a `/triggers` endpoint, your PartnerStack triggers will not be migrated – the imported groups start without rewards, so you would need to set up the rewards for each group afterwards.
+
+Learn more about how [Partner rewards](/help/article/partner-rewards) work on Dub.
+
+Feel free to [reach out to support](https://dub.co/contact/support) if you need help configuring the rewards for your imported groups.
+
+</Info>
 
 ### Affiliates / Partners
 
 To ensure the efficiency of your partner program, we automatically filter out dormant affiliates and only import the ones that are both:
 
 - In an "approved" state ([docs](https://docs.partnerstack.com/reference/get_v2-partnerships-2#query-params-approved_status))
-- Have at least 1 lead / referral
+- Have at least 1 customer
 
-We also automatically import all your affiliates' links and recreate them in Dub using your program's domain and default URL.
+We also automatically import all your affiliates' links and recreate them in Dub on your program's domain, with the same link key.
 
-<Info>
-Since PartnerStack doesn't expose a `/triggers` endpoint, your PartnerStack triggers will not be migrated – all partners will be assigned to your program's default reward.
-
-Learn more about how [Partner rewards](/help/article/partner-rewards) work on Dub.
-
-Feel free to [reach out to support](https://dub.co/contact/support) if you need help manually configuring specific reward groups for your importer partners.
-
-</Info>
+<Note>
+  Partners that you have banned from your Dub program stay banned and are not
+  imported again.
+</Note>
 
 ### Referrals / Customers
 
-By default, we import all referrals that are associated with an affiliate in your PartnerStack campaign. This ensures that all subsequent subscription renewal events will continue to be tracked on Dub.
+By default, we import all customers that were referred by an imported partner. This ensures that all subsequent subscription renewal events will continue to be tracked on Dub.
 
-Certain customers will not be imported, such as test accounts or any customer that is not associated with an affiliate link.
+Certain customers will not be imported, such as test accounts or any customer whose partner was not imported.
 
 <Warning>
   Some referrals might not have a valid Stripe customer ID. Those referrals will
-  still be imported, with the Stripe customer ID updated afterwards.
+  still be imported. If your [Stripe account is connected to
+  Dub](/docs/integrations/stripe), we look up each customer in Stripe by email
+  afterwards and add the Stripe customer ID.
 </Warning>
 
 ### Commissions
 
-We also import all commissions associated with any customers that were imported above. Depending on the commission state on PartnerStack, they will be marked accordingly on Dub as well:
+We also import all commissions (rewards) associated with any customers that were imported above. Depending on the commission state on PartnerStack, they will be marked accordingly on Dub as well:
 | PartnerStack | Dub |
 | --- | --- |
 | `Pending` | `Pending` |
-| `Approved` | `Processed` |
+| `Approved` | `Pending` |
+| `Scheduled` | `Pending` |
 | `Paid` | `Paid` |
 | `Declined` | `Canceled` |
 | `Hold` | `Fraud` |
 
-Additionally, Dub also supports 2 additional commission states:
+Rewards that are not tied to a customer or a transaction (for example, a bonus) are imported as custom commissions for the partner. Commissions in other currencies are converted to USD.
 
+Additionally, Dub also supports 3 additional commission states:
+
+- `Processed`: When a commission has been added to a [payout](/help/article/partner-payouts) (after any applicable holding period).
 - `Refunded`: When the sale for the commission was refunded. With our [Stripe integration](/docs/integrations/stripe), this is automatically detected and updated.
-- `Duplicate`: Useful for marketing if a commission was rewarded more than once and needs to be marked as a duplicate event.
+- `Duplicate`: Useful for marking if a commission was rewarded more than once and needs to be marked as a duplicate event.
 
 <Warning>
-  Commissions for a referral that do not have a valid Stripe customer ID or a
-  transaction trace will not be imported.
+  Commissions that have a customer but no transaction, or whose customer was
+  not imported, will not be imported. Sales that Dub has already tracked for
+  the same customer are skipped as well, so nothing is counted twice.
 </Warning>
 
 If there are any other attributes that you'd like to see migrated (or if you would like to customize any of the rules above), please [reach out to us](https://dub.co/contact/support) and let us know!

@@ -35,7 +35,7 @@ If you're looking to migrate from Lemon Squeezy to Dub Partners, we have a custo
 
 <Steps>
   <Step title="Add a custom domain and default URL to your Dub program">
-    Before starting the migration process, you'll need to add a custom domain **and** set a default URL on your Dub program. This is used to create short links for each affiliate link that we import from Lemon Squeezy, and the import will fail without both set up.
+    Before starting the migration process, you'll need to add a custom domain to Dub **and** set a default URL on your program. They are used to create short links for each affiliate link that we import from Lemon Squeezy, and the import can't start without both.
 
     If you haven't added a custom domain to Dub yet, you can [follow this guide to set that up](/help/article/how-to-add-custom-domain).
 
@@ -62,25 +62,88 @@ If you're looking to migrate from Lemon Squeezy to Dub Partners, we have a custo
     We will use this API key to retrieve and import your existing Lemon Squeezy store to Dub.
 
   </Step>
-  <Step title="Import your Lemon Squeezy store in the Partners tab">
-    Once you've [set up your Dub partner program](/help/article/setting-up-your-program), go to your [Partners tab](https://app.dub.co/program/partners), click on the `⋮` button and select "Import from Lemon Squeezy".
-
-    To save you some time, [here's a quick link](https://app.dub.co/program/partners?import=lemonsqueezy) that will get you directly to the Lemon Squeezy import flow.
+  <Step title="Open the Lemon Squeezy importer">
+    Once you've [set up your Dub partner program](/help/article/setting-up-your-program), go to your [Partners tab](https://app.dub.co/program/partners), click on the `⋮` button and select **Import from Lemon Squeezy**.
 
     <Frame>
-      ![Import Lemon Squeezy modal](https://assets.dub.co/cms/import-lemonsqueezy-modal.png)
+      <img
+        src="/images/dub-partners/import-partners-menu.png"
+        alt="Import from Lemon Squeezy in the Partners menu"
+      />
     </Frame>
 
-    Paste your Lemon Squeezy API key and click **Fetch stores**. Select the store you want to import and click **Import program** to kick off the import.
+    To save you some time, [here's a quicklink](https://app.dub.co/program/partners?import=lemonsqueezy) that will get you directly to the Lemon Squeezy import flow. You can also start an import under **Settings → Integrations → Lemon Squeezy** in your workspace.
+
+    <Note>
+      Only workspace [owners and members](/help/article/workspace-roles) can start
+      an import.
+    </Note>
+
+  </Step>
+  <Step title="Enter your Lemon Squeezy API key">
+    Paste your Lemon Squeezy API key and click **Fetch stores**.
+
+    <Frame>
+      <img
+        src="/images/dub-partners/import-lemonsqueezy-modal.png"
+        alt="Import Lemon Squeezy modal"
+      />
+    </Frame>
+
+  </Step>
+  <Step title="Choose the store to import">
+    Select the store you want to import and click **Import program** to kick off the import.
+
+    <Frame>
+      <img
+        src="/images/dub-partners/import-lemonsqueezy-modal-store.png"
+        alt="Choose a Lemon Squeezy store to import"
+      />
+    </Frame>
 
     <Tip>
       If you have multiple stores on Lemon Squeezy, you can [import multiple stores](#migrating-multiple-stores) into Dub as well.
     </Tip>
 
-    The import runs in the background, and you'll receive an email once it's complete.
+  </Step>
+  <Step title="Track the import">
+    Once the import starts, the window shows the progress of each step: partners, customers and commissions.
+
+    <Frame>
+      <img
+        src="/images/dub-partners/import-lemonsqueezy-progress.png"
+        alt="Lemon Squeezy import progress"
+      />
+    </Frame>
+
+    The import keeps running in the background, so you can close this window. A card in the sidebar shows the progress while it runs, and you can reopen the details from there at any time. You'll receive an email with a summary as soon as the import is completed.
 
   </Step>
 </Steps>
+
+## Reviewing the import log
+
+Each import keeps a log of every record it processed. To open it, select **View import log** once the import ends, or go to **Settings → Integrations → Lemon Squeezy** in your workspace.
+
+<Frame>
+  <img
+    src="/images/dub-partners/import-lemonsqueezy-log.png"
+    alt="Lemon Squeezy import log"
+  />
+</Frame>
+
+Every record has a type (partner, customer or commission) and a status:
+
+- **Imported**: the record is now in Dub.
+- **Skipped**: the record was left out. The status shows why, for example `Inactive partner` or `Customer not found`, and you can hover over it for the full reason.
+
+You can filter the log by type or status, search for a specific record, and open **Details** to see who started the import, when it ran, and how many records were imported and skipped. If you've run more than one import, use the date dropdown to switch between them. Logs are kept for one year, and the summary email includes a link to download the full log.
+
+<Note>
+  If an import fails, or stalls with no progress for 30 minutes, select
+  **Restart import** and enter your Lemon Squeezy API key again. Anything that was
+  already imported won't be duplicated.
+</Note>
 
 ## What data is migrated?
 
@@ -92,12 +155,16 @@ We only import affiliates with a `status` of `active` on Lemon Squeezy – pendi
 
 Each imported partner gets a Dub partner link, where the link's key is set to their Lemon Squeezy affiliate ID, ensuring future sales are attributed correctly. We also import each partner's `user_email` and `user_name`.
 
+<Note>
+  Partners that you have banned from your Dub program stay banned and are not imported again.
+</Note>
+
 ### Customers
 
 We only import customers who are associated with an affiliate in Lemon Squeezy; customers without an affiliate are excluded. Each customer's `externalId` is set to their Lemon Squeezy customer ID, and the customer is attributed to the first associated affiliate for whom a partner link was successfully imported.
 
 <Warning>
-  Customers that can't be matched to an imported partner link are skipped.
+  Customers that have no email, or that can't be matched to an imported partner link, are skipped.
 </Warning>
 
 ### Commissions
@@ -105,7 +172,7 @@ We only import customers who are associated with an affiliate in Lemon Squeezy; 
 We import commissions from two sources on Lemon Squeezy:
 
 1. **Orders** with a non-null `affiliate_id`
-2. **Subscription invoices** with a non-null `affiliate_id`, excluding those with `billing_reason: "initial"` (to avoid double-counting the first subscription charge, which is already covered by the order)
+2. **Subscription invoices** with a non-null `affiliate_id` and a `billing_reason` of `renewal` or `updated` (the first subscription charge, `billing_reason: "initial"`, is already covered by the order, so it is left out to avoid double-counting)
 
 Lemon Squeezy's order/invoice status maps to Dub commission statuses as follows:
 
@@ -143,11 +210,13 @@ The following Lemon Squeezy data is **not** migrated to Dub:
 
 Lemon Squeezy affiliates are scoped to a single store. If you run multiple stores, you can migrate each of them to Dub – just re-run the import flow and select a different store each time.
 
-To start another import flow, go to your program's **Partners** tab and click on the `⋮` button next to **Invite partner**. From the dropdown, select **Import from Lemon Squeezy**.
+To start another import flow, go to your program's **Partners** tab and click on the `⋮` button next to **Invite partner**. From the dropdown, select **Import from Lemon Squeezy**. You can also select **New import** on the Lemon Squeezy page under **Settings → Integrations**.
 
 <Frame>
-  ![Select a Lemon Squeezy store to
-  import](https://assets.dub.co/cms/select-store-to-import.png)
+  <img
+    src="/images/dub-partners/import-lemonsqueezy-modal-store.png"
+    alt="Choose a Lemon Squeezy store to import"
+  />
 </Frame>
 
 Our importer is built in an idempotent fashion (partners are matched by email, customers by external ID, and commissions by invoice ID), so it will import everything only once – it's always safe to re-run.
