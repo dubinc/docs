@@ -34,8 +34,8 @@ In this article, we'll learn how to import your Tapfiliate affiliate program to 
 If you're looking to migrate from Tapfiliate to Dub Partners, we have a custom migration tool that will help you migrate everything over in just a few clicks – without breaking any existing Tapfiliate affiliate links.
 
 <Steps>
-  <Step title="Add a custom domain to your Dub workspace">
-    Before starting the migration process, you'll need to add a custom domain to Dub. This domain will be used to create short links for each affiliate link that we import from Tapfiliate.
+  <Step title="Add a custom domain and default URL to your Dub program">
+    Before starting the migration process, you'll need to add a custom domain to Dub **and** set a default URL on your program. They are used to create short links for each affiliate link that we import from Tapfiliate, and the import can't start without both.
 
     If you haven't added a custom domain to Dub yet, you can [follow this guide to set that up](/help/article/how-to-add-custom-domain).
 
@@ -58,23 +58,88 @@ If you're looking to migrate from Tapfiliate to Dub Partners, we have a custom m
     We will use this API key to retrieve and import your existing Tapfiliate program to Dub.
 
   </Step>
-  <Step title="Import your Tapfiliate program in the Partners tab">
-    Once you've [set up your Dub partner program](/help/article/setting-up-your-program), go to your [Partners tab](https://app.dub.co/program/partners), click on the `⋮` button and select "Import from Tapfiliate".
-
-    To save you some time, [here's a quicklink](https://app.dub.co/program/partners?import=tapfiliate) that will get you directly to the Tapfiliate import flow.
+  <Step title="Open the Tapfiliate importer">
+    Once you've [set up your Dub partner program](/help/article/setting-up-your-program), go to your [Partners tab](https://app.dub.co/program/partners), click on the `⋮` button and select **Import from Tapfiliate**.
 
     <Frame>
-      ![Import Tapfiliate modal](/images/dub-partners/import-tapfiliate-modal.png)
+      <img
+        src="/images/dub-partners/import-partners-menu.png"
+        alt="Import from Tapfiliate in the Partners menu"
+      />
     </Frame>
 
-    Enter your Tapfiliate API key and click **Continue**. We'll validate your key and automatically fetch the list of programs in your account. Select the program you want to import and click **Continue** to kick off the import.
+    To save you some time, [here's a quicklink](https://app.dub.co/program/partners?import=tapfiliate) that will get you directly to the Tapfiliate import flow. You can also start an import under **Settings → Integrations → Tapfiliate** in your workspace.
+
+    <Note>
+      Only workspace [owners and members](/help/article/workspace-roles) can start
+      an import.
+    </Note>
+
+  </Step>
+  <Step title="Enter your Tapfiliate API Key">
+    Enter your Tapfiliate API key and click **Fetch programs**. We'll validate your key and fetch the list of programs in your account.
+
+    <Frame>
+      <img
+        src="/images/dub-partners/import-tapfiliate-modal.png"
+        alt="Import Tapfiliate modal"
+      />
+    </Frame>
+
+  </Step>
+  <Step title="Choose the program to import">
+    Select the program you want to import and click **Import program** to kick off the import.
+
+    <Frame>
+      <img
+        src="/images/dub-partners/import-tapfiliate-modal-program.png"
+        alt="Choose a Tapfiliate program to import"
+      />
+    </Frame>
 
     <Tip>
       If you have multiple programs on Tapfiliate, you can [import multiple programs](#migrating-multiple-programs) into Dub as well.
     </Tip>
 
   </Step>
+  <Step title="Track the import">
+    Once the import starts, the window shows the progress of each step: groups, partners, customers and commissions.
+
+    <Frame>
+      <img
+        src="/images/dub-partners/import-tapfiliate-progress.png"
+        alt="Tapfiliate import progress"
+      />
+    </Frame>
+
+    The import keeps running in the background, so you can close this window. A card in the sidebar shows the progress while it runs, and you can reopen the details from there at any time. You'll receive an email with a summary as soon as the import is completed.
+
+  </Step>
 </Steps>
+
+## Reviewing the import log
+
+Each import keeps a log of every record it processed. To open it, select **View import log** once the import ends, or go to **Settings → Integrations → Tapfiliate** in your workspace.
+
+<Frame>
+  <img
+    src="/images/dub-partners/import-tapfiliate-log.png"
+    alt="Tapfiliate import log"
+  />
+</Frame>
+
+Every record has a type (group, partner, customer, commission or Stripe customer) and a status:
+
+- **Imported**: the record is now in Dub.
+- **Skipped**: the record was left out. The status shows why, for example `Inactive partner` or `Customer not found`, and you can hover over it for the full reason.
+
+You can filter the log by type or status, search for a specific record, and open **Details** to see who started the import, when it ran, and how many records were imported and skipped. If you've run more than one import, use the date dropdown to switch between them. Logs are kept for one year, and the summary email includes a link to download the full log.
+
+<Note>
+  If an import fails, or stalls with no progress for 30 minutes, select
+  **Restart import** and enter your Tapfiliate API key again. Anything that was
+  already imported won't be duplicated.
+</Note>
 
 ## What data is migrated?
 
@@ -84,19 +149,27 @@ Our Tapfiliate migration tool imports the following attributes to Dub Partners:
 
 Each of your [affiliate groups](https://support.tapfiliate.com/en/articles/13407284-creating-and-managing-affiliate-groups) on Tapfiliate will be mapped to a [partner group](/help/article/partner-groups) on Dub. Groups with no assigned affiliates are automatically removed after the import.
 
+<Info>
+  Your Tapfiliate commission structures are not migrated – the imported groups start without rewards, so you would need to set up the [rewards](/help/article/partner-rewards) for each group afterwards.
+</Info>
+
 ### Affiliates / Partners
 
-We import all affiliates from your Tapfiliate program, then run a cleanup pass at the end. Any affiliate whose link has **zero leads** – meaning they never referred a single customer – is removed along with their enrollment and link. Affiliates without a Dub account who are not enrolled in any other program are deleted entirely.
+We import all affiliates from your Tapfiliate account that have an email address, then run a cleanup pass at the end. Any affiliate whose link has **zero leads** – meaning they never referred a single customer in the program you selected – is removed along with their enrollment and link. Affiliates without a Dub account who are not enrolled in any other program are deleted entirely.
 
 In practice, only affiliates who have referred at least one customer will be present in Dub after the import completes.
 
-We also automatically import all your affiliates' links and recreate them in Dub using your program's domain and default URL.
+Each imported partner gets a Dub partner link on your program's domain and default URL, where the link's key is set to their Tapfiliate affiliate ID.
+
+<Note>
+  Partners that you have banned from your Dub program stay banned and are not imported again.
+</Note>
 
 ### Customers
 
-By default, we import all customers associated with an affiliate in your Tapfiliate program. This ensures that all subsequent subscription renewal events will continue to be tracked on Dub.
+By default, we import all customers associated with an affiliate in the Tapfiliate program you selected. This ensures that all subsequent subscription renewal events will continue to be tracked on Dub.
 
-After partners and customers are imported, we run a separate step to match each customer to their Stripe account, so their future payments are attributed correctly.
+After partners and customers are imported, we run a separate step to match each customer to their Stripe account, so their future payments are attributed correctly. This needs your [Stripe account to be connected to Dub](/docs/integrations/stripe), and uses the customer ID you track in Tapfiliate (an email address or a Stripe customer ID).
 
 ### Commissions
 
@@ -107,7 +180,9 @@ We also import all commissions associated with any customers that were imported 
 | `approved: true`            | `Paid`    |
 | `approved: false` or `null` | `Pending` |
 
-Additionally, Dub also supports 3 extra commission states:
+Commissions in other currencies are converted to USD.
+
+Additionally, Dub also supports 4 additional commission states:
 
 - `Processed`: When a commission has been added to a [payout](/help/article/partner-payouts) (after any applicable holding period).
 - `Refunded`: When the sale for the commission was refunded. With our [Stripe integration](/docs/integrations/stripe), this is automatically detected and updated.
@@ -125,14 +200,16 @@ If there are any other attributes that you'd like to see migrated (or if you wou
 
 If needed, you can migrate multiple Tapfiliate programs to Dub. We recommend starting with the main program, and then restarting the import flow to import the remaining programs. Our importer is built in an idempotent fashion, so it will import everything only once.
 
-To start another import flow, go to your program's **Partners** tab and click on the `⋮` button next to **Invite partner**. From the dropdown, select **Import from Tapfiliate**.
+To start another import flow, go to your program's **Partners** tab and click on the `⋮` button next to **Invite partner**. From the dropdown, select **Import from Tapfiliate**. You can also select **New import** on the Tapfiliate page under **Settings → Integrations**.
+
+This will open up the Tapfiliate importer, where you can enter your API key again and choose another program to import.
 
 <Frame>
-  ![Import from
-  Tapfiliate](https://assets.dub.co/cms/import-tapfiliate-modal.png)
+  <img
+    src="/images/dub-partners/import-tapfiliate-modal-program.png"
+    alt="Choose a Tapfiliate program to import"
+  />
 </Frame>
-
-This will open up the Tapfiliate importer, which you can then use to import more programs to Dub.
 
 <Info>
   Affiliate groups in Tapfiliate are account-level, not program-level. The importer maps your existing Tapfiliate affiliate groups to Dub [partner groups](/help/article/partner-groups) – re-running the import for a second program will reuse those same groups. Affiliates who are not assigned to any Tapfiliate group are placed into your program's default group.
