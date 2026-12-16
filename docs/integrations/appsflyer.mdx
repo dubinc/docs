@@ -73,7 +73,7 @@ Still in the Dub partner integration in AppsFlyer, open the **Integration** tab 
 
 ## Step 4: Set the partner link destination URL in Dub
 
-In your Dub Partners program, add your AppsFlyer OneLink URL (for example `https://yourapp.onelink.me/...`) under [device targeting](/help/article/partner-link-settings#device-targeting) as both the **iOS URL** and the **Android URL**. Mobile users are sent through AppsFlyer, while web users still go to your default link destination.
+In your [Dub program](https://app.dub.co/program), add your AppsFlyer OneLink URL (for example `https://yourapp.onelink.me/...`) under [device targeting](/help/article/partner-link-settings#device-targeting) as both the **iOS URL** and the **Android URL**.
 
 <Frame>
   <img
@@ -82,12 +82,10 @@ In your Dub Partners program, add your AppsFlyer OneLink URL (for example `https
   />
 </Frame>
 
+With this setup, mobile users are sent through AppsFlyer, while web users still go to your default link destination.
+
+<Note>
 If you want to redirect all traffic through AppsFlyer (web included), set your OneLink URL as the default link destination instead (group default links or partner links).
-
-Dub detects `*.onelink.me` destinations and automatically appends AppsFlyer parameters such as:
-
-- `pid=dubinc_int` and `clickid` (added on click)
-- `c` / `af_siteid` (from your integration macros, applied when partner links are created)
 
 <Frame>
   <img
@@ -95,6 +93,12 @@ Dub detects `*.onelink.me` destinations and automatically appends AppsFlyer para
     alt="Dub partner link destination set to an AppsFlyer OneLink URL"
   />
 </Frame>
+</Note>
+
+Dub detects `*.onelink.me` destinations and automatically appends AppsFlyer parameters such as:
+
+- `pid=dubinc_int` and `clickid` (added on click)
+- `c` / `af_siteid` (from your integration macros, applied when partner links are created)
 
 <Tip>
   Lead and sale postbacks require a `customerExternalId`. Set an AppsFlyer
