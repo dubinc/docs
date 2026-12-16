@@ -73,7 +73,16 @@ Still in the Dub partner integration in AppsFlyer, open the **Integration** tab 
 
 ## Step 4: Set the partner link destination URL in Dub
 
-In your Dub Partners program (group default links or partner links), set the destination URL to your AppsFlyer OneLink URL (for example `https://yourapp.onelink.me/...`).
+In your Dub Partners program, add your AppsFlyer OneLink URL (for example `https://yourapp.onelink.me/...`) under [device targeting](/help/article/partner-link-settings#device-targeting) as both the **iOS URL** and the **Android URL**. Mobile users are sent through AppsFlyer, while web users still go to your default link destination.
+
+<Frame>
+  <img
+    src="/images/appsflyer/dub-device-targeting-onelink.png"
+    alt="Device targeting settings in Dub with iOS URL and Android URL fields"
+  />
+</Frame>
+
+If you want to redirect all traffic through AppsFlyer (web included), set your OneLink URL as the default link destination instead (group default links or partner links).
 
 Dub detects `*.onelink.me` destinations and automatically appends AppsFlyer parameters such as:
 
