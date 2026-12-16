@@ -207,7 +207,7 @@ const stripeSession = await stripe.checkout.sessions.create({
 
 ### Option 2: Using Stripe Customers
 
-Alternatively, if you don't use Stripe's [checkout session creation flow](#option-1-using-stripe-checkout-recommended), you can also pass the user ID and the click event ID (`dub_id`) in the [Stripe customer creation flow](https://docs.stripe.com/api/customers/create).
+Alternatively, if you don't use Stripe's [checkout session creation flow](#option-1-using-stripe-checkout-recommended), you can also pass the user ID and the click event ID (`dub_id`) in the [Stripe customer creation flow](https://docs.stripe.com/api/customers/create). Dub then tracks both the signup (as a lead event) and the customer's purchases (as sale events).
 
 First, you'll need to complete the following prerequisites:
 
@@ -259,7 +259,9 @@ await stripe.customers.update(user.id, {
 });
 ```
 
-This way, when the customer makes a purchase, Dub will automatically associate the purchase details (invoice amount, currency, etc.) with the original click event.
+This way, once the Stripe customer has the `dubCustomerExternalId` and `dubClickId` metadata, Dub creates the customer on Dub and records a lead event for them, attributed to the original click event (and the partner who referred them, if any).
+
+Then, when the customer makes a purchase, Dub will automatically associate the purchase details (invoice amount, currency, etc.) with the customer – and by extension, the original click event.
 
 <Note>
   When using Stripe Customers, lead and sale events are tracked but [lead
