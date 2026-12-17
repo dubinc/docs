@@ -44,7 +44,7 @@ console.log(link.shortLink); // e.g. https://dub.sh/abc123
 
 // Get analytics for the link
 const analytics = await dub.analytics.retrieve({
-  link_id: link.id,
+  linkId: link.id,
   groupBy: "timeseries",
   interval: "30d",
 });
