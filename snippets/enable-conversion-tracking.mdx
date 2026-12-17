@@ -54,7 +54,10 @@ To enable conversion tracking for a specific link, open the [Dub Link Builder](/
     ```
 
     ```python Python
-    link = d.links.create(url="https://dub.co", track_conversion=True)
+    link = d.links.create(request={
+      "url": "https://dub.co",
+      "track_conversion": True,
+    })
     ```
 
     ```go Go

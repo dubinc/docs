@@ -55,10 +55,10 @@ const links = await dub.links.list();
 ```python Python
 from dub import Dub
 
-client = Dub(api_key="dub_xxxxxx")
+client = Dub(token="dub_xxxxxx")
 
 # Make API calls
-links = client.links.list()
+links = client.links.list(request={})
 ```
 
 ```go Go
