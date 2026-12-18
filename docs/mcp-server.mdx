@@ -156,9 +156,8 @@ When you connect, your client opens a browser window to log in to Dub and approv
 If your client runs somewhere a browser login isn't possible (a server, CI, or a headless agent), pass a [Dub API key](/docs/api-reference/authentication#api-keys) in the `Mcp-Dub-Token` header instead of using OAuth.
 
 <Note>
-  Tools marked **sign-in only** in the [tools list](#mcp-server-tools) don't
-  work with an API key. To use them, remove the API key from your client and
-  connect with OAuth.
+  Some tools, such as email campaigns and fraud review, work only with OAuth.
+  To use them, remove the API key from your client and connect with OAuth.
 </Note>
 
 <Tabs>
@@ -419,8 +418,6 @@ The Dub [MCP server](https://mcp.dub.co/mcp) gives your AI agent native access t
 
 The **Access** column shows what each tool does to your data: **read** only looks it up, **write** creates or changes it, and **destructive** deletes it. Your AI client may ask you to confirm before it runs a write or destructive tool.
 
-Tools marked **sign-in only** need an OAuth connection and don't work with an API key.
-
 <div className="mcp-tools">
 <AccordionGroup>
   <Accordion title="Links">
@@ -512,44 +509,44 @@ Tools marked **sign-in only** need an OAuth connection and don't work with an AP
   <Accordion title="Groups">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_groups` | read | Lists the partner groups in your program (sign-in only) |
-    | `create_group` | write | Creates a partner group (sign-in only) |
-    | `get_group` | read | Retrieves a partner group with its rewards, discount, move rules, and bounties (sign-in only) |
-    | `update_group` | write | Updates a partner group (sign-in only) |
-    | `delete_group` | destructive | Deletes a partner group that has no partners (sign-in only) |
+    | `list_groups` | read | Lists the partner groups in your program |
+    | `create_group` | write | Creates a partner group |
+    | `get_group` | read | Retrieves a partner group with its rewards, discount, move rules, and bounties |
+    | `update_group` | write | Updates a partner group |
+    | `delete_group` | destructive | Deletes a partner group that has no partners |
   </Accordion>
 
   <Accordion title="Rewards">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_rewards` | read | Lists the rewards in your program (sign-in only) |
-    | `get_reward` | read | Retrieves a reward (sign-in only) |
-    | `create_reward` | write | Creates a reward for a partner group (sign-in only) |
-    | `update_reward` | write | Updates a reward (sign-in only) |
-    | `delete_reward` | destructive | Deletes a reward (sign-in only) |
+    | `list_rewards` | read | Lists the rewards in your program |
+    | `get_reward` | read | Retrieves a reward |
+    | `create_reward` | write | Creates a reward for a partner group |
+    | `update_reward` | write | Updates a reward |
+    | `delete_reward` | destructive | Deletes a reward |
   </Accordion>
 
   <Accordion title="Fraud">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_risk_events` | read | Lists the risk events of your program from the Risk Center (sign-in only) |
-    | `get_risk_events_count` | read | Counts the risk events that match the filters (sign-in only) |
-    | `list_risk_event_occurrences` | read | Lists each occurrence of a risk event, newest first, with the customer and the evidence (sign-in only) |
-    | `resolve_risk_event` | write | Marks a pending risk event as resolved after you confirm it is not fraud (sign-in only) |
-    | `bulk_resolve_risk_events` | write | Marks up to 100 risk events as resolved at once (sign-in only) |
+    | `list_risk_events` | read | Lists the risk events of your program from the Risk Center |
+    | `get_risk_events_count` | read | Counts the risk events that match the filters |
+    | `list_risk_event_occurrences` | read | Lists each occurrence of a risk event, newest first, with the customer and the evidence |
+    | `resolve_risk_event` | write | Marks a pending risk event as resolved after you confirm it is not fraud |
+    | `bulk_resolve_risk_events` | write | Marks up to 100 risk events as resolved at once |
   </Accordion>
 
   <Accordion title="Submitted Leads">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_submitted_leads` | read | Lists the leads that partners submitted to your program, newest first (sign-in only) |
-    | `get_submitted_leads_count` | read | Counts the submitted leads that match the filters (sign-in only) |
-    | `update_submitted_lead` | write | Corrects the details of a submitted lead (sign-in only) |
-    | `update_submitted_lead_status` | write | Moves a submitted lead to another stage of your sales pipeline (sign-in only) |
-    | `list_submitted_lead_comments` | read | Lists the comments on a submitted lead, newest first (sign-in only) |
-    | `create_submitted_lead_comment` | write | Adds a comment to a submitted lead as you (sign-in only) |
-    | `get_submitted_lead_form` | read | Retrieves the lead form partners fill in, and who can submit leads (sign-in only) |
-    | `update_submitted_lead_form` | write | Changes the lead form's custom fields and who can submit leads (sign-in only) |
+    | `list_submitted_leads` | read | Lists the leads that partners submitted to your program, newest first |
+    | `get_submitted_leads_count` | read | Counts the submitted leads that match the filters |
+    | `update_submitted_lead` | write | Corrects the details of a submitted lead |
+    | `update_submitted_lead_status` | write | Moves a submitted lead to another stage of your sales pipeline |
+    | `list_submitted_lead_comments` | read | Lists the comments on a submitted lead, newest first |
+    | `create_submitted_lead_comment` | write | Adds a comment to a submitted lead as you |
+    | `get_submitted_lead_form` | read | Retrieves the lead form partners fill in, and who can submit leads |
+    | `update_submitted_lead_form` | write | Changes the lead form's custom fields and who can submit leads |
   </Accordion>
 
   <Accordion title="Program Applications">
@@ -563,11 +560,11 @@ Tools marked **sign-in only** need an OAuth connection and don't work with an AP
   <Accordion title="Discounts">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_discounts` | read | Lists the discounts in your program (sign-in only) |
-    | `get_discount` | read | Retrieves a discount (sign-in only) |
-    | `create_discount` | write | Creates a discount for a partner group (sign-in only) |
-    | `update_discount` | write | Updates a discount (sign-in only) |
-    | `delete_discount` | destructive | Deletes a discount (sign-in only) |
+    | `list_discounts` | read | Lists the discounts in your program |
+    | `get_discount` | read | Retrieves a discount |
+    | `create_discount` | write | Creates a discount for a partner group |
+    | `update_discount` | write | Updates a discount |
+    | `delete_discount` | destructive | Deletes a discount |
   </Accordion>
 
   <Accordion title="Discount Codes">
@@ -602,11 +599,11 @@ Tools marked **sign-in only** need an OAuth connection and don't work with an AP
   <Accordion title="Bounties">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_bounties` | read | Lists the bounties in your program, archived ones included (sign-in only) |
-    | `create_bounty` | write | Creates a bounty (sign-in only) |
-    | `get_bounty` | read | Retrieves a bounty (sign-in only) |
-    | `update_bounty` | write | Updates, archives, or restores a bounty (sign-in only) |
-    | `delete_bounty` | destructive | Deletes a bounty that has no submissions (sign-in only) |
+    | `list_bounties` | read | Lists the bounties in your program, archived ones included |
+    | `create_bounty` | write | Creates a bounty |
+    | `get_bounty` | read | Retrieves a bounty |
+    | `update_bounty` | write | Updates, archives, or restores a bounty |
+    | `delete_bounty` | destructive | Deletes a bounty that has no submissions |
     | `list_bounty_submissions` | read | Lists the submissions for a bounty |
     | `approve_bounty_submission` | write | Approves a submission, optionally with a custom reward amount |
     | `reject_bounty_submission` | write | Rejects a submission with a reason and an optional note |
@@ -622,20 +619,20 @@ Tools marked **sign-in only** need an OAuth connection and don't work with an AP
   <Accordion title="Campaigns">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_campaigns` | read | Lists the email campaigns in your program (sign-in only) |
-    | `create_campaign` | write | Creates a draft email campaign (sign-in only) |
-    | `get_campaign` | read | Retrieves an email campaign (sign-in only) |
-    | `update_campaign` | write | Changes an email campaign's content, audience, schedule, or status (sign-in only) |
-    | `delete_campaign` | destructive | Deletes an email campaign (sign-in only) |
-    | `list_campaign_events` | read | Lists the partners an email campaign was delivered to, opened by, or bounced for (sign-in only) |
-    | `get_campaign_summary` | read | Counts how many partners an email campaign was sent to, delivered to, opened by, and bounced for (sign-in only) |
+    | `list_campaigns` | read | Lists the email campaigns in your program |
+    | `create_campaign` | write | Creates a draft email campaign |
+    | `get_campaign` | read | Retrieves an email campaign |
+    | `update_campaign` | write | Changes an email campaign's content, audience, schedule, or status |
+    | `delete_campaign` | destructive | Deletes an email campaign |
+    | `list_campaign_events` | read | Lists the partners an email campaign was delivered to, opened by, or bounced for |
+    | `get_campaign_summary` | read | Counts how many partners an email campaign was sent to, delivered to, opened by, and bounced for |
   </Accordion>
 
   <Accordion title="API Logs">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_api_logs` | read | Lists the API requests your workspace received, newest first (sign-in only) |
-    | `get_api_log` | read | Retrieves one API request your workspace received (sign-in only) |
+    | `list_api_logs` | read | Lists the API requests your workspace received, newest first |
+    | `get_api_log` | read | Retrieves one API request your workspace received |
   </Accordion>
 </AccordionGroup>
 </div>
