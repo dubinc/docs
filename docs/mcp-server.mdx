@@ -7,20 +7,22 @@ sidebarTitle: "MCP Server"
 MCP is an open protocol that standardizes how applications provide context to LLMs. Among other benefits, it provides LLMs tools to act on your behalf. Dub offers both a [remote MCP server](#remote-mcp-server-recommended) and a [local MCP server](#local-mcp-server).
 
 <Frame>
-  <img src="/images/mcp-server.png" alt="MCP Server" />
+  <img src="/images/mcp-workspace.jpg" alt="MCP Server" />
 </Frame>
 
-<Tip>
-  Looking for the [Dub Links](https://dub.co/links) MCP server? Check out the
-  [Dub Links MCP server docs](https://mcp.dub.sh/mcp/dub-links).
-</Tip>
+<Note>
+  One server now covers both [Dub Links](https://dub.co/links) and [Dub
+  Partners](https://dub.co/partners). If you connected to
+  `mcp.dub.sh/mcp/dub-links` or `mcp.dub.sh/mcp/dub-partners`, connect to
+  `https://mcp.dub.co/mcp` instead to get every tool below.
+</Note>
 
 ## Remote MCP Server (recommended)
 
 Dub's MCP server is hosted at:
 
 ```
-https://mcp.dub.sh/mcp/dub-partners
+https://mcp.dub.co/mcp
 ```
 
 Connect any MCP client that supports remote servers (Streamable HTTP). There's nothing to install and no local process to run, which makes it the best option for web-based clients like Claude and hosted agent platforms.
@@ -45,7 +47,7 @@ When you connect, your client opens a browser window to log in to Dub and approv
     To install only the MCP server, add it manually in Claude (web or desktop) from **Settings** > **Connectors** > **Add custom connector**:
 
     ```
-    https://mcp.dub.sh/mcp/dub-partners
+    https://mcp.dub.co/mcp
     ```
 
   </Tab>
@@ -74,10 +76,10 @@ When you connect, your client opens a browser window to log in to Dub and approv
     Add the server, then sign in to Dub in the browser window that opens:
 
     ```bash
-    codex mcp add dub-partners --url https://mcp.dub.sh/mcp/dub-partners
+    codex mcp add dub --url https://mcp.dub.co/mcp
     ```
 
-    If you close the window before you sign in, run `codex mcp login dub-partners`.
+    If you close the window before you sign in, run `codex mcp login dub`.
 
   </Tab>
 
@@ -88,7 +90,7 @@ When you connect, your client opens a browser window to log in to Dub and approv
     {
       "mcpServers": {
         "dub": {
-          "url": "https://mcp.dub.sh/mcp/dub-partners"
+          "url": "https://mcp.dub.co/mcp"
         }
       }
     }
@@ -105,7 +107,7 @@ When you connect, your client opens a browser window to log in to Dub and approv
         "servers": {
           "dub": {
             "type": "http",
-            "url": "https://mcp.dub.sh/mcp/dub-partners"
+            "url": "https://mcp.dub.co/mcp"
           }
         }
       }
@@ -124,7 +126,7 @@ When you connect, your client opens a browser window to log in to Dub and approv
         "servers": {
           "dub": {
             "type": "remote",
-            "url": "https://mcp.dub.sh/mcp/dub-partners"
+            "url": "https://mcp.dub.co/mcp"
           }
         }
       }
@@ -141,7 +143,7 @@ When you connect, your client opens a browser window to log in to Dub and approv
     ```json
     {
       "dub": {
-        "serverUrl": "https://mcp.dub.sh/mcp/dub-partners"
+        "serverUrl": "https://mcp.dub.co/mcp"
       }
     }
     ```
@@ -156,8 +158,8 @@ If your client runs somewhere a browser login isn't possible (a server, CI, or a
 <Tabs>
   <Tab title="Claude Code">
     ```bash
-    claude mcp add dub-partners \
-      --transport http https://mcp.dub.sh/mcp/dub-partners \
+    claude mcp add dub \
+      --transport http https://mcp.dub.co/mcp \
       --header "Mcp-Dub-Token: dub_xxxxxx"
     ```
   </Tab>
@@ -169,7 +171,7 @@ If your client runs somewhere a browser login isn't possible (a server, CI, or a
     {
       "mcpServers": {
         "dub": {
-          "url": "https://mcp.dub.sh/mcp/dub-partners",
+          "url": "https://mcp.dub.co/mcp",
           "headers": {
             "Mcp-Dub-Token": "dub_xxxxxx"
           }
@@ -230,17 +232,17 @@ Choose your client below. Replace `dub_xxxxxx` with your API key.
 <Tabs>
   <Tab title="Claude Code">
     ```bash
-    claude mcp add dub-partners \
+    claude mcp add dub \
       --env MCP_DUB_TOKEN=dub_xxxxxx \
-      -- npx -y mcp-remote@0.1.25 https://mcp.dub.sh/mcp/dub-partners \
+      -- npx -y mcp-remote@0.1.25 https://mcp.dub.co/mcp \
       --header "Mcp-Dub-Token:\${MCP_DUB_TOKEN}"
     ```
   </Tab>
   <Tab title="Codex">
     ```bash
-    codex mcp add dub-partners \
+    codex mcp add dub \
       --env MCP_DUB_TOKEN=dub_xxxxxx \
-      -- npx -y mcp-remote@0.1.25 https://mcp.dub.sh/mcp/dub-partners \
+      -- npx -y mcp-remote@0.1.25 https://mcp.dub.co/mcp \
       --header "Mcp-Dub-Token:\${MCP_DUB_TOKEN}"
     ```
   </Tab>
@@ -256,7 +258,7 @@ Choose your client below. Replace `dub_xxxxxx` with your API key.
           "args": [
             "-y",
             "mcp-remote@0.1.25",
-            "https://mcp.dub.sh/mcp/dub-partners",
+            "https://mcp.dub.co/mcp",
             "--header",
             "Mcp-Dub-Token:${MCP_DUB_TOKEN}"
           ],
@@ -281,7 +283,7 @@ Choose your client below. Replace `dub_xxxxxx` with your API key.
           "args": [
             "-y",
             "mcp-remote@0.1.25",
-            "https://mcp.dub.sh/mcp/dub-partners",
+            "https://mcp.dub.co/mcp",
             "--header",
             "Mcp-Dub-Token:${MCP_DUB_TOKEN}"
           ],
@@ -307,7 +309,7 @@ Choose your client below. Replace `dub_xxxxxx` with your API key.
             "args": [
               "-y",
               "mcp-remote@0.1.25",
-              "https://mcp.dub.sh/mcp/dub-partners",
+              "https://mcp.dub.co/mcp",
               "--header",
               "Mcp-Dub-Token:${MCP_DUB_TOKEN}"
             ],
@@ -333,7 +335,7 @@ Choose your client below. Replace `dub_xxxxxx` with your API key.
           "args": [
             "-y",
             "mcp-remote@0.1.25",
-            "https://mcp.dub.sh/mcp/dub-partners",
+            "https://mcp.dub.co/mcp",
             "--header",
             "Mcp-Dub-Token:${MCP_DUB_TOKEN}"
           ],
@@ -360,7 +362,7 @@ Choose your client below. Replace `dub_xxxxxx` with your API key.
               "npx",
               "-y",
               "mcp-remote@0.1.25",
-              "https://mcp.dub.sh/mcp/dub-partners",
+              "https://mcp.dub.co/mcp",
               "--header",
               "Mcp-Dub-Token:${MCP_DUB_TOKEN}"
             ],
@@ -385,7 +387,7 @@ Choose your client below. Replace `dub_xxxxxx` with your API key.
         "args": [
           "-y",
           "mcp-remote@0.1.25",
-          "https://mcp.dub.sh/mcp/dub-partners",
+          "https://mcp.dub.co/mcp",
           "--header",
           "Mcp-Dub-Token:${MCP_DUB_TOKEN}"
         ],
@@ -407,98 +409,225 @@ Choose your client below. Replace `dub_xxxxxx` with your API key.
 
 ## MCP Server tools
 
-The Dub [MCP server](https://mcp.dub.sh/mcp/dub-partners) gives your AI agent native access to the full Dub platform through a single integration. You can manage your partner program, review applications, update commissions, and track attribution using natural language.
+The Dub [MCP server](https://mcp.dub.co/mcp) gives your AI agent native access to the full Dub platform through a single integration. You can manage your links, domains, and analytics, run your partner program, review applications, update commissions, and send email campaigns using natural language.
 
 The **Access** column shows what each tool does to your data: **read** only looks it up, **write** creates or changes it, and **destructive** deletes it. Your AI client may ask you to confirm before it runs a write or destructive tool.
 
 <div className="mcp-tools">
 <AccordionGroup>
-  <Accordion title="Partners">
+  <Accordion title="Links">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `dub_list_partners` | read | Lists the partners in your program, with filters and sorting by performance |
-    | `dub_create_partner` | write | Creates a partner and enrolls them in your program; returns the existing enrollment if the email is already enrolled |
-    | `dub_deactivate_partner` | write | Deactivates a partner and disables their links; their commissions and payouts stay intact |
-    | `dub_reactivate_partner` | write | Reactivates a deactivated partner, removes their link expiration, and restores their group rewards and discount |
-    | `dub_ban_partner` | write | Bans a partner, disables their links, and cancels their commissions |
-    | `dub_unban_partner` | write | Unbans a partner, re-enables their links, and queues restoration of commissions and payouts canceled by the ban |
-    | `dub_attribute_referring_partner` | write | Attributes a partner to the partner who referred them; both must be approved in your program |
+    | `create_link` | write | Creates a short link in your workspace |
+    | `list_links` | read | Lists the links in your workspace, with filters and search |
+    | `count_links` | read | Counts the links in your workspace that match the filters |
+    | `retrieve_link` | read | Retrieves a link by its ID, external ID, or domain and key |
+    | `update_link` | write | Updates a link |
+    | `delete_link` | destructive | Deletes a link |
+    | `bulk_create_links` | write | Creates up to 100 links at once |
+    | `bulk_update_links` | write | Applies the same changes to up to 100 links at once |
+    | `bulk_delete_links` | destructive | Deletes up to 100 links at once |
+    | `upsert_link` | write | Returns the link for a URL, updating it if anything changed, or creates one |
   </Accordion>
 
-  <Accordion title="Partner links">
+  <Accordion title="Analytics">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `dub_create_partner_link` | write | Creates a link for a partner enrolled in your program |
-    | `dub_upsert_partner_link` | write | Returns the partner's link for a URL, updating it if anything changed, or creates one |
+    | `retrieve_analytics` | read | Clicks, leads, and sales for a link, a domain, or your workspace, as totals, a timeseries, or top lists |
   </Accordion>
 
-  <Accordion title="Program applications">
+  <Accordion title="Events">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `dub_list_program_applications` | read | Lists applications to your program, filtered by pending, approved, or rejected |
-    | `dub_approve_program_application` | write | Approves an application, enrolls the partner in a group, and emails them |
-    | `dub_reject_program_application` | write | Rejects an application and emails the partner |
+    | `list_events` | read | Lists individual click, lead, and sale events |
   </Accordion>
 
-  <Accordion title="Analytics and events">
+  <Accordion title="Tags">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `dub_retrieve_analytics` | read | Clicks, leads, and sales for a partner, a [partner group](/help/article/partner-groups), a link, or your workspace, as totals, a timeseries, or top lists |
-    | `dub_list_events` | read | Lists individual click, lead, and sale events |
+    | `create_tag` | write | Creates a tag for organizing links |
+    | `list_tags` | read | Lists the tags in your workspace |
+    | `update_tag` | write | Renames a tag or changes its color |
+    | `delete_tag` | destructive | Deletes a tag |
+  </Accordion>
+
+  <Accordion title="Folders">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `create_folder` | write | Creates a folder for organizing links |
+    | `list_folders` | read | Lists the folders in your workspace |
+    | `update_folder` | write | Updates a folder |
+    | `delete_folder` | destructive | Deletes a folder |
+  </Accordion>
+
+  <Accordion title="Domains">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `create_domain` | write | Adds a custom domain to your workspace |
+    | `list_domains` | read | Lists the domains in your workspace |
+    | `update_domain` | write | Updates a domain's settings |
+    | `delete_domain` | destructive | Removes a domain from your workspace |
+    | `register_domain` | write | Registers a new domain for your workspace |
   </Accordion>
 
   <Accordion title="Customers">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `dub_get_customers` | read | Lists the customers in your workspace |
-    | `dub_get_customer` | read | Retrieves a customer by ID, or by external ID with an `ext_` prefix |
-    | `dub_update_customer` | write | Updates a customer |
-    | `dub_delete_customer` | destructive | Deletes a customer |
+    | `list_customers` | read | Lists the customers in your workspace |
+    | `retrieve_customer` | read | Retrieves a customer by ID, or by external ID with an `ext_` prefix |
+    | `update_customer` | write | Updates a customer |
+    | `delete_customer` | destructive | Deletes a customer |
   </Accordion>
 
-  <Accordion title="Tracking">
+  <Accordion title="Partners">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `dub_track_lead` | write | Tracks a lead for a short link |
-    | `dub_track_sale` | write | Tracks a sale for a short link |
-    | `dub_track_open` | write | Tracks an app open from a Dub deep link on iOS or Android |
+    | `create_partner` | write | Creates a partner and enrolls them in your program. Returns the existing enrollment if the email is already enrolled |
+    | `list_partners` | read | Lists the partners in your program, with filters and sorting by performance |
+    | `create_partner_link` | write | Creates a link for a partner enrolled in your program |
+    | `list_partner_links` | read | Lists a partner's links, by partner ID or tenant ID |
+    | `upsert_partner_link` | write | Returns the partner's link for a URL, updating it if anything changed, or creates one |
+    | `search_network_partners` | read | Searches the [Dub Partner Network](/help/article/program-marketplace) for partners who are not in your program yet |
+    | `retrieve_network_partner` | read | Retrieves a network partner's profile, audience, and rank in the programs where they earn commissions |
+    | `star_network_partner` | write | Stars or unstars a network partner, so your team can review them later in the dashboard |
+    | `invite_network_partner` | write | Invites a network partner to your program |
+    | `retrieve_partner_analytics` | read | Clicks, leads, and sales for a partner in your program |
+    | `ban_partner` | write | Bans a partner, disables their links, and cancels their commissions |
+    | `unban_partner` | write | Unbans a partner, re-enables their links, and restores the commissions and payouts the ban canceled |
+    | `deactivate_partner` | write | Deactivates a partner and disables their links. Their commissions and payouts stay intact |
+    | `reactivate_partner` | write | Reactivates a deactivated partner, re-enables their links, and restores their group's rewards and discount |
+    | `attribute_referring_partner` | write | Attributes a partner to the partner who referred them. Both must be approved in your program |
+    | `update_partner_tags` | write | Adds or removes partner tags on up to 100 partners at once |
+    | `update_partners_group` | write | Moves up to 100 partners into a [partner group](/help/article/partner-groups) |
+  </Accordion>
+
+  <Accordion title="Groups">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `list_groups` | read | Lists the partner groups in your program |
+    | `create_group` | write | Creates a partner group |
+    | `retrieve_group` | read | Retrieves a partner group with its rewards, discount, move rules, and bounties |
+    | `update_group` | write | Updates a partner group |
+    | `delete_group` | destructive | Deletes a partner group that has no partners |
+  </Accordion>
+
+  <Accordion title="Rewards">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `list_rewards` | read | Lists the rewards in your program |
+    | `retrieve_reward` | read | Retrieves a reward |
+    | `create_reward` | write | Creates a reward for a partner group |
+    | `update_reward` | write | Updates a reward |
+    | `delete_reward` | destructive | Deletes a reward |
+  </Accordion>
+
+  <Accordion title="Fraud">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `list_risk_events` | read | Lists the risk events of your program from the Risk Center |
+    | `count_risk_events` | read | Counts the risk events that match the filters |
+    | `list_risk_event_occurrences` | read | Lists each occurrence of a risk event, newest first, with the customer and the evidence |
+    | `resolve_risk_event` | write | Marks a pending risk event as resolved after you confirm it is not fraud |
+    | `bulk_resolve_risk_events` | write | Marks up to 100 risk events as resolved at once |
+  </Accordion>
+
+  <Accordion title="Submitted Leads">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `list_submitted_leads` | read | Lists the leads that partners submitted to your program, newest first |
+    | `count_submitted_leads` | read | Counts the submitted leads that match the filters |
+    | `update_submitted_lead` | write | Corrects the details of a submitted lead |
+    | `update_submitted_lead_status` | write | Moves a submitted lead to another stage of your sales pipeline |
+    | `list_submitted_lead_comments` | read | Lists the comments on a submitted lead, newest first |
+    | `create_submitted_lead_comment` | write | Adds a comment to a submitted lead as you |
+    | `retrieve_submitted_lead_form` | read | Retrieves the lead form partners fill in, and who can submit leads |
+    | `update_submitted_lead_form` | write | Changes the lead form's custom fields and who can submit leads |
+  </Accordion>
+
+  <Accordion title="Program Applications">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `list_program_applications` | read | Lists applications to your program, filtered by pending, approved, or rejected |
+    | `approve_program_application` | write | Approves an application, enrolls the partner in a group, and emails them |
+    | `reject_program_application` | write | Rejects an application and emails the partner |
+  </Accordion>
+
+  <Accordion title="Discounts">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `list_discounts` | read | Lists the discounts in your program |
+    | `retrieve_discount` | read | Retrieves a discount |
+    | `create_discount` | write | Creates a discount for a partner group |
+    | `update_discount` | write | Updates a discount |
+    | `delete_discount` | destructive | Deletes a discount |
+  </Accordion>
+
+  <Accordion title="Discount Codes">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `list_discount_codes` | read | Lists discount codes, filtered by partner, discount, or code |
+    | `create_discount_code` | write | Creates a discount code for a partner whose group has a discount |
+    | `delete_discount_code` | destructive | Deletes a discount code and disables it in your discount provider |
   </Accordion>
 
   <Accordion title="Commissions">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `dub_list_commissions` | read | Lists the commissions in your program |
-    | `dub_create_commission` | write | Creates custom, lead, or sale commissions for a partner; a negative custom `amount` creates a clawback |
-    | `dub_update_commission` | write | Changes a commission's amount or status, for example after a refund or for fraud |
-  </Accordion>
-
-  <Accordion title="Bounties">
-    | Tool | Access | What it does |
-    | --- | --- | --- |
-    | `dub_list_bounty_submissions` | read | Lists the submissions for a bounty |
-    | `dub_approve_bounty_submission` | write | Approves a submission, optionally with a custom reward amount |
-    | `dub_reject_bounty_submission` | write | Rejects a submission with a reason and an optional note |
-  </Accordion>
-
-  <Accordion title="Discount codes">
-    | Tool | Access | What it does |
-    | --- | --- | --- |
-    | `dub_list_discount_codes` | read | Lists discount codes, filtered by partner, discount, or code |
-    | `dub_create_discount_code` | write | Creates a discount code for a partner whose group has a discount |
-    | `dub_delete_discount_code` | destructive | Deletes a discount code and disables it in your discount provider |
+    | `list_commissions` | read | Lists the commissions in your program |
+    | `create_commission` | write | Creates custom, lead, or sale commissions for a partner. A negative custom `amount` creates a clawback |
+    | `update_commission` | write | Changes a commission's amount or status, for example after a refund or for fraud |
+    | `bulk_update_commissions` | write | Sets the same status on up to 100 commissions at once |
   </Accordion>
 
   <Accordion title="Payouts">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `dub_list_payouts` | read | Lists the payouts for your program |
+    | `list_payouts` | read | Lists the payouts for your program |
+  </Accordion>
+
+  <Accordion title="Embed Tokens">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `create_referrals_embed_token` | write | Creates a token for the [referrals embed](/docs/partners/embedded-referrals) of a partner |
+  </Accordion>
+
+  <Accordion title="Bounties">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `list_bounties` | read | Lists the bounties in your program, archived ones included |
+    | `create_bounty` | write | Creates a bounty |
+    | `retrieve_bounty` | read | Retrieves a bounty |
+    | `update_bounty` | write | Updates, archives, or restores a bounty |
+    | `delete_bounty` | destructive | Deletes a bounty that has no submissions |
+    | `list_bounty_submissions` | read | Lists the submissions for a bounty |
+    | `approve_bounty_submission` | write | Approves a submission, optionally with a custom reward amount |
+    | `reject_bounty_submission` | write | Rejects a submission with a reason and an optional note |
   </Accordion>
 
   <Accordion title="Messages">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `dub_list_messages` | read | Lists messages between your program and its partners, newest first |
-    | `dub_create_message` | write | Sends a message to a partner, up to 10 a minute to the same partner |
+    | `list_messages` | read | Lists messages between your program and its partners, newest first |
+    | `create_message` | write | Sends a message to a partner, up to 10 a minute to the same partner |
+  </Accordion>
+
+  <Accordion title="Campaigns">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `list_campaigns` | read | Lists the email campaigns in your program |
+    | `create_campaign` | write | Creates a draft email campaign |
+    | `retrieve_campaign` | read | Retrieves an email campaign |
+    | `update_campaign` | write | Changes an email campaign's content, audience, schedule, or status |
+    | `delete_campaign` | destructive | Deletes an email campaign |
+    | `list_campaign_events` | read | Lists the partners an email campaign was delivered to, opened by, or bounced for |
+    | `retrieve_campaign_summary` | read | Counts how many partners an email campaign was sent to, delivered to, opened by, and bounced for |
+  </Accordion>
+
+  <Accordion title="API Logs">
+    | Tool | Access | What it does |
+    | --- | --- | --- |
+    | `list_api_logs` | read | Lists the API requests your workspace received, newest first |
+    | `retrieve_api_log` | read | Retrieves one API request your workspace received |
   </Accordion>
 </AccordionGroup>
 </div>
