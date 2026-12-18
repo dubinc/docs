@@ -426,216 +426,216 @@ Tools marked **sign-in only** need an OAuth connection and don't work with an AP
   <Accordion title="Links">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `create_link` | write | Create a link |
-    | `get_links` | read | List all links |
-    | `get_links_count` | read | Retrieve links count |
-    | `get_link_info` | read | Retrieve a link |
-    | `update_link` | write | Update a link |
-    | `delete_link` | destructive | Delete a link |
-    | `bulk_create_links` | write | Bulk create links |
-    | `bulk_update_links` | write | Bulk update links |
-    | `bulk_delete_links` | destructive | Bulk delete links |
-    | `upsert_link` | write | Upsert a link |
+    | `create_link` | write | Creates a short link in your workspace |
+    | `get_links` | read | Lists the links in your workspace, with filters and search |
+    | `get_links_count` | read | Counts the links in your workspace that match the filters |
+    | `get_link_info` | read | Retrieves a link by its ID, external ID, or domain and key |
+    | `update_link` | write | Updates a link |
+    | `delete_link` | destructive | Deletes a link |
+    | `bulk_create_links` | write | Creates up to 100 links at once |
+    | `bulk_update_links` | write | Applies the same changes to up to 100 links at once |
+    | `bulk_delete_links` | destructive | Deletes up to 100 links at once |
+    | `upsert_link` | write | Returns the link for a URL, updating it if anything changed, or creates one |
   </Accordion>
 
   <Accordion title="Analytics">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `retrieve_analytics` | read | Retrieve analytics for a link, a domain, or the authenticated workspace |
+    | `retrieve_analytics` | read | Clicks, leads, and sales for a link, a domain, or your workspace, as totals, a timeseries, or top lists |
   </Accordion>
 
   <Accordion title="Events">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_events` | read | List all events |
+    | `list_events` | read | Lists individual click, lead, and sale events |
   </Accordion>
 
   <Accordion title="Tags">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `create_tag` | write | Create a tag |
-    | `get_tags` | read | List all tags |
-    | `update_tag` | write | Update a tag |
-    | `delete_tag` | destructive | Delete a tag |
+    | `create_tag` | write | Creates a tag for organizing links |
+    | `get_tags` | read | Lists the tags in your workspace |
+    | `update_tag` | write | Renames a tag or changes its color |
+    | `delete_tag` | destructive | Deletes a tag |
   </Accordion>
 
   <Accordion title="Folders">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `create_folder` | write | Create a folder |
-    | `list_folders` | read | List all folders |
-    | `update_folder` | write | Update a folder |
-    | `delete_folder` | destructive | Delete a folder |
+    | `create_folder` | write | Creates a folder for organizing links |
+    | `list_folders` | read | Lists the folders in your workspace |
+    | `update_folder` | write | Updates a folder |
+    | `delete_folder` | destructive | Deletes a folder |
   </Accordion>
 
   <Accordion title="Domains">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `create_domain` | write | Create a domain |
-    | `list_domains` | read | List all domains |
-    | `update_domain` | write | Update a domain |
-    | `delete_domain` | destructive | Delete a domain |
-    | `register_domain` | write | Register a domain |
+    | `create_domain` | write | Adds a custom domain to your workspace |
+    | `list_domains` | read | Lists the domains in your workspace |
+    | `update_domain` | write | Updates a domain's settings |
+    | `delete_domain` | destructive | Removes a domain from your workspace |
+    | `register_domain` | write | Registers a new domain for your workspace |
   </Accordion>
 
   <Accordion title="Customers">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `get_customers` | read | List all customers |
-    | `get_customer` | read | Retrieve a customer |
-    | `update_customer` | write | Update a customer |
-    | `delete_customer` | destructive | Delete a customer |
+    | `get_customers` | read | Lists the customers in your workspace |
+    | `get_customer` | read | Retrieves a customer by ID, or by external ID with an `ext_` prefix |
+    | `update_customer` | write | Updates a customer |
+    | `delete_customer` | destructive | Deletes a customer |
   </Accordion>
 
   <Accordion title="Partners">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `create_partner` | write | Create or update a partner |
-    | `list_partners` | read | List all partners |
-    | `create_partner_link` | write | Create a link for a partner |
-    | `retrieve_partner_links` | read | Retrieve a partner's links |
-    | `upsert_partner_link` | write | Upsert a link for a partner |
-    | `search_network_partners` | read | Search the Dub partner network |
-    | `get_network_partner` | read | Retrieve a network partner |
-    | `star_network_partner` | write | Star a network partner |
-    | `invite_network_partner` | write | Invite a network partner |
-    | `retrieve_partner_analytics` | read | Retrieve analytics for a partner |
-    | `ban_partner` | write | Ban a partner |
-    | `unban_partner` | write | Unban a partner |
-    | `deactivate_partner` | write | Deactivate a partner |
-    | `reactivate_partner` | write | Reactivate a partner |
-    | `attribute_referring_partner` | write | Attribute a referring partner |
-    | `update_partner_tags` | write | Update the tags of partners |
-    | `update_partners_group` | write | Update the group of partners |
+    | `create_partner` | write | Creates a partner and enrolls them in your program. Returns the existing enrollment if the email is already enrolled |
+    | `list_partners` | read | Lists the partners in your program, with filters and sorting by performance |
+    | `create_partner_link` | write | Creates a link for a partner enrolled in your program |
+    | `retrieve_partner_links` | read | Lists a partner's links, by partner ID or tenant ID |
+    | `upsert_partner_link` | write | Returns the partner's link for a URL, updating it if anything changed, or creates one |
+    | `search_network_partners` | read | Searches the [Dub Partner Network](/help/article/program-marketplace) for partners who are not in your program yet |
+    | `get_network_partner` | read | Retrieves a network partner's profile, audience, and rank in the programs where they earn commissions |
+    | `star_network_partner` | write | Stars or unstars a network partner, so your team can review them later in the dashboard |
+    | `invite_network_partner` | write | Invites a network partner to your program |
+    | `retrieve_partner_analytics` | read | Clicks, leads, and sales for a partner in your program |
+    | `ban_partner` | write | Bans a partner, disables their links, and cancels their commissions |
+    | `unban_partner` | write | Unbans a partner, re-enables their links, and restores the commissions and payouts the ban canceled |
+    | `deactivate_partner` | write | Deactivates a partner and disables their links. Their commissions and payouts stay intact |
+    | `reactivate_partner` | write | Reactivates a deactivated partner, re-enables their links, and restores their group's rewards and discount |
+    | `attribute_referring_partner` | write | Attributes a partner to the partner who referred them. Both must be approved in your program |
+    | `update_partner_tags` | write | Adds or removes partner tags on up to 100 partners at once |
+    | `update_partners_group` | write | Moves up to 100 partners into a [partner group](/help/article/partner-groups) |
   </Accordion>
 
   <Accordion title="Groups">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_groups` | read | List partner groups (sign-in only) |
-    | `create_group` | write | Create a partner group (sign-in only) |
-    | `get_group` | read | Get a partner group (sign-in only) |
-    | `update_group` | write | Update a partner group (sign-in only) |
-    | `delete_group` | destructive | Delete a partner group (sign-in only) |
+    | `list_groups` | read | Lists the partner groups in your program (sign-in only) |
+    | `create_group` | write | Creates a partner group (sign-in only) |
+    | `get_group` | read | Retrieves a partner group with its rewards, discount, move rules, and bounties (sign-in only) |
+    | `update_group` | write | Updates a partner group (sign-in only) |
+    | `delete_group` | destructive | Deletes a partner group that has no partners (sign-in only) |
   </Accordion>
 
   <Accordion title="Rewards">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_rewards` | read | List rewards (sign-in only) |
-    | `get_reward` | read | Get a reward (sign-in only) |
-    | `create_reward` | write | Create a reward (sign-in only) |
-    | `update_reward` | write | Update a reward (sign-in only) |
-    | `delete_reward` | destructive | Delete a reward (sign-in only) |
+    | `list_rewards` | read | Lists the rewards in your program (sign-in only) |
+    | `get_reward` | read | Retrieves a reward (sign-in only) |
+    | `create_reward` | write | Creates a reward for a partner group (sign-in only) |
+    | `update_reward` | write | Updates a reward (sign-in only) |
+    | `delete_reward` | destructive | Deletes a reward (sign-in only) |
   </Accordion>
 
   <Accordion title="Fraud">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_risk_events` | read | List risk events (sign-in only) |
-    | `get_risk_events_count` | read | Count risk events (sign-in only) |
-    | `list_risk_event_occurrences` | read | List the occurrences of a risk event (sign-in only) |
-    | `resolve_risk_event` | write | Resolve a risk event (sign-in only) |
-    | `bulk_resolve_risk_events` | write | Resolve many risk events (sign-in only) |
+    | `list_risk_events` | read | Lists the risk events of your program from the Risk Center (sign-in only) |
+    | `get_risk_events_count` | read | Counts the risk events that match the filters (sign-in only) |
+    | `list_risk_event_occurrences` | read | Lists each occurrence of a risk event, newest first, with the customer and the evidence (sign-in only) |
+    | `resolve_risk_event` | write | Marks a pending risk event as resolved after you confirm it is not fraud (sign-in only) |
+    | `bulk_resolve_risk_events` | write | Marks up to 100 risk events as resolved at once (sign-in only) |
   </Accordion>
 
   <Accordion title="Submitted Leads">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_submitted_leads` | read | List submitted leads (sign-in only) |
-    | `get_submitted_leads_count` | read | Count submitted leads (sign-in only) |
-    | `update_submitted_lead` | write | Update a submitted lead (sign-in only) |
-    | `update_submitted_lead_status` | write | Update the status of a submitted lead (sign-in only) |
-    | `list_submitted_lead_comments` | read | List the comments on a submitted lead (sign-in only) |
-    | `create_submitted_lead_comment` | write | Add a comment to a submitted lead (sign-in only) |
-    | `get_submitted_lead_form` | read | Get the lead form (sign-in only) |
-    | `update_submitted_lead_form` | write | Update the lead form (sign-in only) |
+    | `list_submitted_leads` | read | Lists the leads that partners submitted to your program, newest first (sign-in only) |
+    | `get_submitted_leads_count` | read | Counts the submitted leads that match the filters (sign-in only) |
+    | `update_submitted_lead` | write | Corrects the details of a submitted lead (sign-in only) |
+    | `update_submitted_lead_status` | write | Moves a submitted lead to another stage of your sales pipeline (sign-in only) |
+    | `list_submitted_lead_comments` | read | Lists the comments on a submitted lead, newest first (sign-in only) |
+    | `create_submitted_lead_comment` | write | Adds a comment to a submitted lead as you (sign-in only) |
+    | `get_submitted_lead_form` | read | Retrieves the lead form partners fill in, and who can submit leads (sign-in only) |
+    | `update_submitted_lead_form` | write | Changes the lead form's custom fields and who can submit leads (sign-in only) |
   </Accordion>
 
   <Accordion title="Program Applications">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_program_applications` | read | List all program applications |
-    | `approve_program_application` | write | Approve a partner application |
-    | `reject_program_application` | write | Reject a partner application |
+    | `list_program_applications` | read | Lists applications to your program, filtered by pending, approved, or rejected |
+    | `approve_program_application` | write | Approves an application, enrolls the partner in a group, and emails them |
+    | `reject_program_application` | write | Rejects an application and emails the partner |
   </Accordion>
 
   <Accordion title="Discounts">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_discounts` | read | List discounts (sign-in only) |
-    | `get_discount` | read | Get a discount (sign-in only) |
-    | `create_discount` | write | Create a discount (sign-in only) |
-    | `update_discount` | write | Update a discount (sign-in only) |
-    | `delete_discount` | destructive | Delete a discount (sign-in only) |
+    | `list_discounts` | read | Lists the discounts in your program (sign-in only) |
+    | `get_discount` | read | Retrieves a discount (sign-in only) |
+    | `create_discount` | write | Creates a discount for a partner group (sign-in only) |
+    | `update_discount` | write | Updates a discount (sign-in only) |
+    | `delete_discount` | destructive | Deletes a discount (sign-in only) |
   </Accordion>
 
   <Accordion title="Discount Codes">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_discount_codes` | read | List discount codes |
-    | `create_discount_code` | write | Create a discount code |
-    | `delete_discount_code` | destructive | Delete a discount code |
+    | `list_discount_codes` | read | Lists discount codes, filtered by partner, discount, or code |
+    | `create_discount_code` | write | Creates a discount code for a partner whose group has a discount |
+    | `delete_discount_code` | destructive | Deletes a discount code and disables it in your discount provider |
   </Accordion>
 
   <Accordion title="Commissions">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_commissions` | read | List all commissions |
-    | `create_commission` | write | Create commission |
-    | `update_commission` | write | Update a commission |
-    | `bulk_update_commissions` | write | Bulk update commissions |
+    | `list_commissions` | read | Lists the commissions in your program |
+    | `create_commission` | write | Creates custom, lead, or sale commissions for a partner. A negative custom `amount` creates a clawback |
+    | `update_commission` | write | Changes a commission's amount or status, for example after a refund or for fraud |
+    | `bulk_update_commissions` | write | Sets the same status on up to 100 commissions at once |
   </Accordion>
 
   <Accordion title="Payouts">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_payouts` | read | List all payouts |
+    | `list_payouts` | read | Lists the payouts for your program |
   </Accordion>
 
   <Accordion title="Embed Tokens">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `create_referrals_embed_token` | write | Create a referrals embed token |
+    | `create_referrals_embed_token` | write | Creates a token for the [referrals embed](/docs/partners/embedded-referrals) of a partner |
   </Accordion>
 
   <Accordion title="Bounties">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_bounties` | read | List bounties (sign-in only) |
-    | `create_bounty` | write | Create a bounty (sign-in only) |
-    | `get_bounty` | read | Get a bounty (sign-in only) |
-    | `update_bounty` | write | Update a bounty (sign-in only) |
-    | `delete_bounty` | destructive | Delete a bounty (sign-in only) |
-    | `list_bounty_submissions` | read | List bounty submissions |
-    | `approve_bounty_submission` | write | Approve a bounty submission |
-    | `reject_bounty_submission` | write | Reject a bounty submission |
+    | `list_bounties` | read | Lists the bounties in your program, archived ones included (sign-in only) |
+    | `create_bounty` | write | Creates a bounty (sign-in only) |
+    | `get_bounty` | read | Retrieves a bounty (sign-in only) |
+    | `update_bounty` | write | Updates, archives, or restores a bounty (sign-in only) |
+    | `delete_bounty` | destructive | Deletes a bounty that has no submissions (sign-in only) |
+    | `list_bounty_submissions` | read | Lists the submissions for a bounty |
+    | `approve_bounty_submission` | write | Approves a submission, optionally with a custom reward amount |
+    | `reject_bounty_submission` | write | Rejects a submission with a reason and an optional note |
   </Accordion>
 
   <Accordion title="Messages">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_messages` | read | List all messages |
-    | `create_message` | write | Send a message to a partner |
+    | `list_messages` | read | Lists messages between your program and its partners, newest first |
+    | `create_message` | write | Sends a message to a partner, up to 10 a minute to the same partner |
   </Accordion>
 
   <Accordion title="Campaigns">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_campaigns` | read | List email campaigns (sign-in only) |
-    | `create_campaign` | write | Create an email campaign (sign-in only) |
-    | `get_campaign` | read | Retrieve an email campaign (sign-in only) |
-    | `update_campaign` | write | Update an email campaign (sign-in only) |
-    | `delete_campaign` | destructive | Delete an email campaign (sign-in only) |
-    | `list_campaign_events` | read | List email campaign events (sign-in only) |
-    | `get_campaign_summary` | read | Retrieve an email campaign summary (sign-in only) |
+    | `list_campaigns` | read | Lists the email campaigns in your program (sign-in only) |
+    | `create_campaign` | write | Creates a draft email campaign (sign-in only) |
+    | `get_campaign` | read | Retrieves an email campaign (sign-in only) |
+    | `update_campaign` | write | Changes an email campaign's content, audience, schedule, or status (sign-in only) |
+    | `delete_campaign` | destructive | Deletes an email campaign (sign-in only) |
+    | `list_campaign_events` | read | Lists the partners an email campaign was delivered to, opened by, or bounced for (sign-in only) |
+    | `get_campaign_summary` | read | Counts how many partners an email campaign was sent to, delivered to, opened by, and bounced for (sign-in only) |
   </Accordion>
 
   <Accordion title="API Logs">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `list_api_logs` | read | List API logs (sign-in only) |
-    | `get_api_log` | read | Retrieve an API log (sign-in only) |
+    | `list_api_logs` | read | Lists the API requests your workspace received, newest first (sign-in only) |
+    | `get_api_log` | read | Retrieves one API request your workspace received (sign-in only) |
   </Accordion>
 </AccordionGroup>
 </div>
