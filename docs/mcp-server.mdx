@@ -419,9 +419,9 @@ The **Access** column shows what each tool does to your data: **read** only look
     | Tool | Access | What it does |
     | --- | --- | --- |
     | `create_link` | write | Creates a short link in your workspace |
-    | `get_links` | read | Lists the links in your workspace, with filters and search |
-    | `get_links_count` | read | Counts the links in your workspace that match the filters |
-    | `get_link_info` | read | Retrieves a link by its ID, external ID, or domain and key |
+    | `list_links` | read | Lists the links in your workspace, with filters and search |
+    | `count_links` | read | Counts the links in your workspace that match the filters |
+    | `retrieve_link` | read | Retrieves a link by its ID, external ID, or domain and key |
     | `update_link` | write | Updates a link |
     | `delete_link` | destructive | Deletes a link |
     | `bulk_create_links` | write | Creates up to 100 links at once |
@@ -446,7 +446,7 @@ The **Access** column shows what each tool does to your data: **read** only look
     | Tool | Access | What it does |
     | --- | --- | --- |
     | `create_tag` | write | Creates a tag for organizing links |
-    | `get_tags` | read | Lists the tags in your workspace |
+    | `list_tags` | read | Lists the tags in your workspace |
     | `update_tag` | write | Renames a tag or changes its color |
     | `delete_tag` | destructive | Deletes a tag |
   </Accordion>
@@ -473,8 +473,8 @@ The **Access** column shows what each tool does to your data: **read** only look
   <Accordion title="Customers">
     | Tool | Access | What it does |
     | --- | --- | --- |
-    | `get_customers` | read | Lists the customers in your workspace |
-    | `get_customer` | read | Retrieves a customer by ID, or by external ID with an `ext_` prefix |
+    | `list_customers` | read | Lists the customers in your workspace |
+    | `retrieve_customer` | read | Retrieves a customer by ID, or by external ID with an `ext_` prefix |
     | `update_customer` | write | Updates a customer |
     | `delete_customer` | destructive | Deletes a customer |
   </Accordion>
@@ -485,10 +485,10 @@ The **Access** column shows what each tool does to your data: **read** only look
     | `create_partner` | write | Creates a partner and enrolls them in your program. Returns the existing enrollment if the email is already enrolled |
     | `list_partners` | read | Lists the partners in your program, with filters and sorting by performance |
     | `create_partner_link` | write | Creates a link for a partner enrolled in your program |
-    | `retrieve_partner_links` | read | Lists a partner's links, by partner ID or tenant ID |
+    | `list_partner_links` | read | Lists a partner's links, by partner ID or tenant ID |
     | `upsert_partner_link` | write | Returns the partner's link for a URL, updating it if anything changed, or creates one |
     | `search_network_partners` | read | Searches the [Dub Partner Network](/help/article/program-marketplace) for partners who are not in your program yet |
-    | `get_network_partner` | read | Retrieves a network partner's profile, audience, and rank in the programs where they earn commissions |
+    | `retrieve_network_partner` | read | Retrieves a network partner's profile, audience, and rank in the programs where they earn commissions |
     | `star_network_partner` | write | Stars or unstars a network partner, so your team can review them later in the dashboard |
     | `invite_network_partner` | write | Invites a network partner to your program |
     | `retrieve_partner_analytics` | read | Clicks, leads, and sales for a partner in your program |
@@ -506,7 +506,7 @@ The **Access** column shows what each tool does to your data: **read** only look
     | --- | --- | --- |
     | `list_groups` | read | Lists the partner groups in your program |
     | `create_group` | write | Creates a partner group |
-    | `get_group` | read | Retrieves a partner group with its rewards, discount, move rules, and bounties |
+    | `retrieve_group` | read | Retrieves a partner group with its rewards, discount, move rules, and bounties |
     | `update_group` | write | Updates a partner group |
     | `delete_group` | destructive | Deletes a partner group that has no partners |
   </Accordion>
@@ -515,7 +515,7 @@ The **Access** column shows what each tool does to your data: **read** only look
     | Tool | Access | What it does |
     | --- | --- | --- |
     | `list_rewards` | read | Lists the rewards in your program |
-    | `get_reward` | read | Retrieves a reward |
+    | `retrieve_reward` | read | Retrieves a reward |
     | `create_reward` | write | Creates a reward for a partner group |
     | `update_reward` | write | Updates a reward |
     | `delete_reward` | destructive | Deletes a reward |
@@ -525,7 +525,7 @@ The **Access** column shows what each tool does to your data: **read** only look
     | Tool | Access | What it does |
     | --- | --- | --- |
     | `list_risk_events` | read | Lists the risk events of your program from the Risk Center |
-    | `get_risk_events_count` | read | Counts the risk events that match the filters |
+    | `count_risk_events` | read | Counts the risk events that match the filters |
     | `list_risk_event_occurrences` | read | Lists each occurrence of a risk event, newest first, with the customer and the evidence |
     | `resolve_risk_event` | write | Marks a pending risk event as resolved after you confirm it is not fraud |
     | `bulk_resolve_risk_events` | write | Marks up to 100 risk events as resolved at once |
@@ -535,12 +535,12 @@ The **Access** column shows what each tool does to your data: **read** only look
     | Tool | Access | What it does |
     | --- | --- | --- |
     | `list_submitted_leads` | read | Lists the leads that partners submitted to your program, newest first |
-    | `get_submitted_leads_count` | read | Counts the submitted leads that match the filters |
+    | `count_submitted_leads` | read | Counts the submitted leads that match the filters |
     | `update_submitted_lead` | write | Corrects the details of a submitted lead |
     | `update_submitted_lead_status` | write | Moves a submitted lead to another stage of your sales pipeline |
     | `list_submitted_lead_comments` | read | Lists the comments on a submitted lead, newest first |
     | `create_submitted_lead_comment` | write | Adds a comment to a submitted lead as you |
-    | `get_submitted_lead_form` | read | Retrieves the lead form partners fill in, and who can submit leads |
+    | `retrieve_submitted_lead_form` | read | Retrieves the lead form partners fill in, and who can submit leads |
     | `update_submitted_lead_form` | write | Changes the lead form's custom fields and who can submit leads |
   </Accordion>
 
@@ -556,7 +556,7 @@ The **Access** column shows what each tool does to your data: **read** only look
     | Tool | Access | What it does |
     | --- | --- | --- |
     | `list_discounts` | read | Lists the discounts in your program |
-    | `get_discount` | read | Retrieves a discount |
+    | `retrieve_discount` | read | Retrieves a discount |
     | `create_discount` | write | Creates a discount for a partner group |
     | `update_discount` | write | Updates a discount |
     | `delete_discount` | destructive | Deletes a discount |
@@ -596,7 +596,7 @@ The **Access** column shows what each tool does to your data: **read** only look
     | --- | --- | --- |
     | `list_bounties` | read | Lists the bounties in your program, archived ones included |
     | `create_bounty` | write | Creates a bounty |
-    | `get_bounty` | read | Retrieves a bounty |
+    | `retrieve_bounty` | read | Retrieves a bounty |
     | `update_bounty` | write | Updates, archives, or restores a bounty |
     | `delete_bounty` | destructive | Deletes a bounty that has no submissions |
     | `list_bounty_submissions` | read | Lists the submissions for a bounty |
@@ -616,18 +616,18 @@ The **Access** column shows what each tool does to your data: **read** only look
     | --- | --- | --- |
     | `list_campaigns` | read | Lists the email campaigns in your program |
     | `create_campaign` | write | Creates a draft email campaign |
-    | `get_campaign` | read | Retrieves an email campaign |
+    | `retrieve_campaign` | read | Retrieves an email campaign |
     | `update_campaign` | write | Changes an email campaign's content, audience, schedule, or status |
     | `delete_campaign` | destructive | Deletes an email campaign |
     | `list_campaign_events` | read | Lists the partners an email campaign was delivered to, opened by, or bounced for |
-    | `get_campaign_summary` | read | Counts how many partners an email campaign was sent to, delivered to, opened by, and bounced for |
+    | `retrieve_campaign_summary` | read | Counts how many partners an email campaign was sent to, delivered to, opened by, and bounced for |
   </Accordion>
 
   <Accordion title="API Logs">
     | Tool | Access | What it does |
     | --- | --- | --- |
     | `list_api_logs` | read | Lists the API requests your workspace received, newest first |
-    | `get_api_log` | read | Retrieves one API request your workspace received |
+    | `retrieve_api_log` | read | Retrieves one API request your workspace received |
   </Accordion>
 </AccordionGroup>
 </div>
