@@ -53,11 +53,11 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
     | `response_type` | Expected response type. It should be `code`. |
     | `scope` | A space separated list of scopes that you want to request access to. Read more about scopes [here](#scopes). |
     | `state` | The state parameter to prevent against CSRF attacks. Read more about it [here](https://auth0.com/docs/protocols/state-parameters) |
-    | `code_challenge` | Required for PKCE. The code challenge generated from the `code_verifier`. |
-    | `code_challenge_method` | Required for PKCE. The method used to generate the code challenge. It should be `S256`. |
+    | `code_challenge` | The code challenge generated from the `code_verifier`. |
+    | `code_challenge_method` | The method used to generate the code challenge. It should be `S256`. |
 
     <Info>
-      PKCE (Proof Key for Code Exchange) is enabled by default and recommended for all applications. If you include `code_challenge` and `code_challenge_method` in the authorization request, you must also include the `code_verifier` when exchanging the code for an access token in Step 3.
+      PKCE (Proof Key for Code Exchange) is required for all OAuth applications. Send `code_challenge` and `code_challenge_method` in the authorization request, then send the `code_verifier` when you exchange the code for an access token in Step 3.
     </Info>
 
     An example URL would look like this:
@@ -88,70 +88,39 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
       The `Content-Type` header should be set to `application/x-www-form-urlencoded`.
     </Warning>
 
-    <Tabs>
-      <Tab title="With PKCE (recommended)">
-        We recommend using the [PKCE](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce) flow for all applications, especially native desktop or mobile applications and single-page apps (SPAs) where the `client_secret` cannot be hidden.
+    Dub uses the [PKCE](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce) flow for all applications. With PKCE, the `client_secret` is **never sent to the authorization server**, so it can't leak from your application.
 
-        With PKCE, the `client_secret` is **never sent to the authorization server**, preventing the `client_secret` from being leaked from the client application.
+    ```js
+    await fetch("https://api.dub.co/oauth/token", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        code: "YOUR_AUTHORIZATION_CODE",
+        client_id: "YOUR_CLIENT_ID",
+        code_verifier: "YOUR_CODE_VERIFIER",
+        redirect_uri: "YOUR_REDIRECT_URI",
+        grant_type: "authorization_code",
+      }),
+    });
+    ```
 
-        ```js
-        await fetch("https://api.dub.co/oauth/token", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-          body: new URLSearchParams({
-            code: "YOUR_AUTHORIZATION_CODE",
-            client_id: "YOUR_CLIENT_ID",
-            code_verifier: "YOUR_CODE_VERIFIER",
-            redirect_uri: "YOUR_REDIRECT_URI",
-            grant_type: "authorization_code",
-          }),
-        });
-        ```
+    Parameters:
 
-        Parameters:
+    | Property | Description                           |
+    | -------- | ------------------------------------- |
+    | `code` | The code you received when the user was redirected back to your application. |
+    | `client_id` | The client ID of your OAuth application. |
+    | `code_verifier` | The original code verifier used to generate the `code_challenge` in Step 2. |
+    | `redirect_uri` | The same redirect URI you used in the authorization URL. |
+    | `grant_type` | The grant type. It should be `authorization_code`. |
 
-        | Property | Description                           |
-        | -------- | ------------------------------------- |
-        | `code` | The code you received when the user was redirected back to your application. |
-        | `client_id` | The client ID of your OAuth application. |
-        | `code_verifier` | The original code verifier used to generate the `code_challenge` in Step 2. |
-        | `redirect_uri` | The same redirect URI you used in the authorization URL. |
-        | `grant_type` | The grant type. It should be `authorization_code`. |
+    <Warning>
+      Send `client_id` in the request body. Don't send your client credentials in an `Authorization: Basic` header.
+    </Warning>
 
-        For example, the [Dub Raycast extension](https://github.com/raycast/extensions/tree/main/extensions/dub) uses PKCE to authenticate users.
-      </Tab>
-      <Tab title="With client secret">
-        If you're building a server-side application where the `client_secret` can be securely stored, you can use the standard flow.
-
-        ```js
-        await fetch("https://api.dub.co/oauth/token", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-          body: new URLSearchParams({
-            code: "YOUR_AUTHORIZATION_CODE",
-            client_id: "YOUR_CLIENT_ID",
-            client_secret: "YOUR_CLIENT_SECRET",
-            redirect_uri: "YOUR_REDIRECT_URI",
-            grant_type: "authorization_code",
-          }),
-        });
-        ```
-
-        Parameters:
-
-        | Property | Description                           |
-        | -------- | ------------------------------------- |
-        | `code` | The code you received when the user was redirected back to your application. |
-        | `client_id` | The client ID of your OAuth application. |
-        | `client_secret` | The client secret of your OAuth application. |
-        | `redirect_uri` | The same redirect URI you used in the authorization URL. |
-        | `grant_type` | The grant type. It should be `authorization_code`. |
-      </Tab>
-    </Tabs>
+    For example, the [Dub Raycast extension](https://github.com/raycast/extensions/tree/main/extensions/dub) uses PKCE to authenticate users.
 
     Response:
 
@@ -250,7 +219,6 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
     | Property | Description                           |
     | -------- | ------------------------------------- |
     | `client_id` | The client ID of your OAuth application. |
-    | `client_secret` | The client secret of your OAuth application. |
     | `grant_type` | The grant type. It should be `refresh_token`. |
     | `refresh_token` | The refresh token you received when exchanging the code for an access token. |
 
@@ -272,6 +240,18 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
 
   </Step>
 </Steps>
+
+### Migrate an existing app to PKCE
+
+If your OAuth app uses a client secret without PKCE, move it to PKCE before **January 20, 2027**. Your client ID stays the same, and your users don't need to reconnect.
+
+1. In the authorization request, send `code_challenge` and `code_challenge_method=S256` ([Step 2](#set-up-oauth-2-0)).
+2. In the token request, send `code_verifier` ([Step 3](#set-up-oauth-2-0)).
+3. Send `client_id` in the request body of every token request. Don't send an `Authorization: Basic` header.
+4. Keep sending `client_secret` in the request body for now, so token requests keep working until the next step.
+5. Deploy these changes, then turn on **Allow PKCE** for your app in the [OAuth Apps tab](https://app.dub.co/settings/oauth-apps). After that, you can stop sending `client_secret`.
+
+Existing refresh tokens keep working after the move.
 
 ### Scopes
 
