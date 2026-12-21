@@ -94,47 +94,9 @@ When you connect, your client opens a browser window to log in to [Dub Partners]
   </Tab>
 </Tabs>
 
-### Use an API key instead of OAuth
-
-If your client runs somewhere a browser login isn't possible (a server, CI, or a headless agent), pass a [partner API key](/docs/partner-api-reference/authentication) as a Bearer token in the `Authorization` header instead of using OAuth.
-
-<Tabs>
-  <Tab title="Claude Code">
-    ```bash
-    claude mcp add --transport http dub-partners https://mcp.dub.co/p/mcp \
-      --header "Authorization: Bearer dpt_xxxxxx"
-    ```
-  </Tab>
-
-  <Tab title="JSON config">
-    For clients configured with JSON (Cursor and others), add an `Authorization` header:
-
-    ```json
-    {
-      "mcpServers": {
-        "dub-partners": {
-          "url": "https://mcp.dub.co/p/mcp",
-          "headers": {
-            "Authorization": "Bearer dpt_xxxxxx"
-          }
-        }
-      }
-    }
-    ```
-
-  </Tab>
-</Tabs>
-
-Each tool needs the same [scope](/docs/partner-api-reference/authentication#scopes) as the endpoint it calls. If a tool needs a scope your API key or connection doesn't have, the call fails with a `403` that names the missing scopes. Reconnect and allow them, or use an API key that has them.
+Each tool needs the same [scope](/docs/partner-api-reference/authentication#scopes) as the endpoint it calls. If a tool needs a scope your connection doesn't have, the call fails with a `403` that names the missing scopes. Reconnect and allow them.
 
 Tool calls count toward your partner profile's [rate limits](/docs/partner-api-reference/rate-limits).
-
-<Warning>
-  Your API key is stored in plain text in your client's config file. Don't
-  commit that file to a repository or share it. If a key leaks, [delete
-  it](/docs/partner-api-reference/authentication#manage-your-api-keys) and
-  create a new one.
-</Warning>
 
 ### Managing connections
 
@@ -144,12 +106,6 @@ To remove a connection, click **Disconnect**. The client loses access to your pa
 
 - **Owners** can disconnect any connection on the partner profile
 - **Other members** can only disconnect their own connections
-
-<Note>
-  The Integrations page only lists OAuth connections. If a client authenticates
-  with an API key, revoke its access by deleting the [API
-  key](/docs/partner-api-reference/authentication#manage-your-api-keys) instead.
-</Note>
 
 ## MCP Server tools
 
