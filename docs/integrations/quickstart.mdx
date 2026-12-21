@@ -88,39 +88,74 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
       The `Content-Type` header should be set to `application/x-www-form-urlencoded`.
     </Warning>
 
-    Dub uses the [PKCE](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce) flow for all applications. With PKCE, the `client_secret` is **never sent to the authorization server**, so it can't leak from your application.
+    Every app uses [PKCE](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce). Server-side apps that can keep a secret also authenticate with their client secret.
 
-    ```js
-    await fetch("https://api.dub.co/oauth/token", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: new URLSearchParams({
-        code: "YOUR_AUTHORIZATION_CODE",
-        client_id: "YOUR_CLIENT_ID",
-        code_verifier: "YOUR_CODE_VERIFIER",
-        redirect_uri: "YOUR_REDIRECT_URI",
-        grant_type: "authorization_code",
-      }),
-    });
-    ```
+    <Tabs>
+      <Tab title="Public app">
+        Use this for single-page, mobile, desktop and CLI apps, which can't keep a client secret. Turn on **Public client** for your app.
 
-    Parameters:
+        ```js
+        await fetch("https://api.dub.co/oauth/token", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: new URLSearchParams({
+            code: "YOUR_AUTHORIZATION_CODE",
+            client_id: "YOUR_CLIENT_ID",
+            code_verifier: "YOUR_CODE_VERIFIER",
+            redirect_uri: "YOUR_REDIRECT_URI",
+            grant_type: "authorization_code",
+          }),
+        });
+        ```
 
-    | Property | Description                           |
-    | -------- | ------------------------------------- |
-    | `code` | The code you received when the user was redirected back to your application. |
-    | `client_id` | The client ID of your OAuth application. |
-    | `code_verifier` | The original code verifier used to generate the `code_challenge` in Step 2. |
-    | `redirect_uri` | The same redirect URI you used in the authorization URL. |
-    | `grant_type` | The grant type. It should be `authorization_code`. |
+        Parameters:
 
-    <Warning>
-      Send `client_id` in the request body. Don't send your client credentials in an `Authorization: Basic` header.
-    </Warning>
+        | Property | Description                           |
+        | -------- | ------------------------------------- |
+        | `code` | The code you received when the user was redirected back to your application. |
+        | `client_id` | The client ID of your OAuth application. |
+        | `code_verifier` | The original code verifier used to generate the `code_challenge` in Step 2. |
+        | `redirect_uri` | The same redirect URI you used in the authorization URL. |
+        | `grant_type` | The grant type. It should be `authorization_code`. |
 
-    For example, the [Dub Raycast extension](https://github.com/raycast/extensions/tree/main/extensions/dub) uses PKCE to authenticate users.
+        <Warning>
+          Don't send a client secret or an `Authorization: Basic` header from a public app.
+        </Warning>
+
+        For example, the [Dub Raycast extension](https://github.com/raycast/extensions/tree/main/extensions/dub) uses PKCE to authenticate users.
+      </Tab>
+      <Tab title="Server-side app">
+        Use this when your server can keep the client secret. Send the client ID and secret in an `Authorization: Basic` header, and the `code_verifier` in the body.
+
+        ```js
+        await fetch("https://api.dub.co/oauth/token", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Authorization: `Basic ${btoa("YOUR_CLIENT_ID:YOUR_CLIENT_SECRET")}`,
+          },
+          body: new URLSearchParams({
+            code: "YOUR_AUTHORIZATION_CODE",
+            code_verifier: "YOUR_CODE_VERIFIER",
+            redirect_uri: "YOUR_REDIRECT_URI",
+            grant_type: "authorization_code",
+          }),
+        });
+        ```
+
+        Parameters:
+
+        | Property | Description                           |
+        | -------- | ------------------------------------- |
+        | `Authorization` | `Basic` followed by the Base64 encoding of `client_id:client_secret`. |
+        | `code` | The code you received when the user was redirected back to your application. |
+        | `code_verifier` | The original code verifier used to generate the `code_challenge` in Step 2. |
+        | `redirect_uri` | The same redirect URI you used in the authorization URL. |
+        | `grant_type` | The grant type. It should be `authorization_code`. |
+      </Tab>
+    </Tabs>
 
     Response:
 
@@ -218,7 +253,7 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
 
     | Property | Description                           |
     | -------- | ------------------------------------- |
-    | `client_id` | The client ID of your OAuth application. |
+    | `client_id` | The client ID of your OAuth application. A server-side app sends its client ID and secret in an `Authorization: Basic` header instead, as in Step 3. |
     | `grant_type` | The grant type. It should be `refresh_token`. |
     | `refresh_token` | The refresh token you received when exchanging the code for an access token. |
 
