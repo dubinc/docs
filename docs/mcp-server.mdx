@@ -4,7 +4,7 @@ description: "Use the Dub MCP server to manage your Dub resources with the AI ag
 sidebarTitle: "MCP Server"
 ---
 
-MCP is an open protocol that standardizes how applications provide context to LLMs. Among other benefits, it provides LLMs tools to act on your behalf. Dub offers both a [remote MCP server](#remote-mcp-server-recommended) and a [local MCP server](#local-mcp-server).
+MCP is an open protocol that standardizes how applications provide context to LLMs. Among other benefits, it provides LLMs tools to act on your behalf. Dub offers a [remote MCP server](#remote-mcp-server) that your AI agent connects to with OAuth.
 
 <Frame>
   <img src="/images/mcp-workspace.jpg" alt="MCP Server" />
@@ -17,7 +17,7 @@ MCP is an open protocol that standardizes how applications provide context to LL
   `https://mcp.dub.co/mcp` instead to get every tool below.
 </Note>
 
-## Remote MCP Server (recommended)
+## Remote MCP Server
 
 Dub's MCP server is hosted at:
 
@@ -151,38 +151,6 @@ When you connect, your client opens a browser window to log in to Dub and approv
   </Tab>
 </Tabs>
 
-### Use an API key instead of OAuth
-
-If your client runs somewhere a browser login isn't possible (a server, CI, or a headless agent), pass a [Dub API key](/docs/api-reference/authentication#api-keys) in the `Mcp-Dub-Token` header instead of using OAuth.
-
-<Tabs>
-  <Tab title="Claude Code">
-    ```bash
-    claude mcp add dub \
-      --transport http https://mcp.dub.co/mcp \
-      --header "Mcp-Dub-Token: dub_xxxxxx"
-    ```
-  </Tab>
-
-  <Tab title="JSON config">
-    For clients configured with JSON (Cursor and others), add a `Mcp-Dub-Token` header:
-
-    ```json
-    {
-      "mcpServers": {
-        "dub": {
-          "url": "https://mcp.dub.co/mcp",
-          "headers": {
-            "Mcp-Dub-Token": "dub_xxxxxx"
-          }
-        }
-      }
-    }
-    ```
-
-  </Tab>
-</Tabs>
-
 ### Managing connections
 
 Each MCP client that a member connects to your workspace using OAuth gets its own connection. You can review and revoke these connections from the Dub MCP integration page in your [workspace integration settings](https://app.dub.co/settings/integrations).
@@ -207,205 +175,6 @@ Who can revoke a connection depends on your workspace role:
 
 - **Owners** can revoke any connection in the workspace
 - **Members** can only revoke their own connections
-
-<Note>
-  The Connections table only lists OAuth connections. If a client authenticates
-  with the `Mcp-Dub-Token` header, revoke its access by deleting the [API
-  key](/docs/api-reference/authentication#api-keys) instead.
-</Note>
-
-## Local MCP Server
-
-Use the local server only if your MCP client can't connect to a remote HTTP endpoint. Most current clients can, so try the [remote server](#remote-mcp-server-recommended) first.
-
-The local server runs [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) through `npx`. It starts a process on your machine that forwards your client's requests to Dub's hosted server. You'll need [Node.js](https://nodejs.org) installed and a [Dub API key](/docs/api-reference/authentication#api-keys).
-
-Choose your client below. Replace `dub_xxxxxx` with your API key.
-
-<Note>
-  Keep the header argument as `Mcp-Dub-Token:${MCP_DUB_TOKEN}`, with no space
-  after the colon. `mcp-remote` fills in the key from the `MCP_DUB_TOKEN`
-  environment variable, and some clients (Cursor, Codex, and Claude Desktop on
-  Windows) break arguments that contain spaces.
-</Note>
-
-<Tabs>
-  <Tab title="Claude Code">
-    ```bash
-    claude mcp add dub \
-      --env MCP_DUB_TOKEN=dub_xxxxxx \
-      -- npx -y mcp-remote@0.1.25 https://mcp.dub.co/mcp \
-      --header "Mcp-Dub-Token:\${MCP_DUB_TOKEN}"
-    ```
-  </Tab>
-  <Tab title="Codex">
-    ```bash
-    codex mcp add dub \
-      --env MCP_DUB_TOKEN=dub_xxxxxx \
-      -- npx -y mcp-remote@0.1.25 https://mcp.dub.co/mcp \
-      --header "Mcp-Dub-Token:\${MCP_DUB_TOKEN}"
-    ```
-  </Tab>
-
-  <Tab title="Cursor">
-    Open the command palette and choose **Cursor Settings** → **MCP** → **Add new global MCP server**.
-
-    ```json
-    {
-      "mcpServers": {
-        "dub": {
-          "command": "npx",
-          "args": [
-            "-y",
-            "mcp-remote@0.1.25",
-            "https://mcp.dub.co/mcp",
-            "--header",
-            "Mcp-Dub-Token:${MCP_DUB_TOKEN}"
-          ],
-          "env": {
-            "MCP_DUB_TOKEN": "dub_xxxxxx"
-          }
-        }
-      }
-    }
-    ```
-
-  </Tab>
-
-  <Tab title="Claude Desktop">
-    Open **Claude Desktop** settings → **Developer** tab → **Edit Config** and add the following:
-
-    ```json
-    {
-      "mcpServers": {
-        "dub": {
-          "command": "npx",
-          "args": [
-            "-y",
-            "mcp-remote@0.1.25",
-            "https://mcp.dub.co/mcp",
-            "--header",
-            "Mcp-Dub-Token:${MCP_DUB_TOKEN}"
-          ],
-          "env": {
-            "MCP_DUB_TOKEN": "dub_xxxxxx"
-          }
-        }
-      }
-    }
-    ```
-
-  </Tab>
-
-  <Tab title="Copilot">
-    To use GitHub Copilot in VS Code, add the following to your `settings.json`:
-
-    ```json
-    {
-      "mcp": {
-        "servers": {
-          "dub": {
-            "command": "npx",
-            "args": [
-              "-y",
-              "mcp-remote@0.1.25",
-              "https://mcp.dub.co/mcp",
-              "--header",
-              "Mcp-Dub-Token:${MCP_DUB_TOKEN}"
-            ],
-            "env": {
-              "MCP_DUB_TOKEN": "dub_xxxxxx"
-            }
-          }
-        }
-      }
-    }
-    ```
-
-  </Tab>
-
-  <Tab title="Gemini CLI">
-    Add to your `~/.gemini/settings.json`:
-
-    ```json
-    {
-      "mcpServers": {
-        "dub": {
-          "command": "npx",
-          "args": [
-            "-y",
-            "mcp-remote@0.1.25",
-            "https://mcp.dub.co/mcp",
-            "--header",
-            "Mcp-Dub-Token:${MCP_DUB_TOKEN}"
-          ],
-          "env": {
-            "MCP_DUB_TOKEN": "dub_xxxxxx"
-          }
-        }
-      }
-    }
-    ```
-  </Tab>
-
-  <Tab title="OpenCode">
-    Add to your `opencode.json` config:
-
-    ```json
-    {
-      "$schema": "https://opencode.ai/config.json",
-      "mcp": {
-        "servers": {
-          "dub": {
-            "type": "local",
-            "command": [
-              "npx",
-              "-y",
-              "mcp-remote@0.1.25",
-              "https://mcp.dub.co/mcp",
-              "--header",
-              "Mcp-Dub-Token:${MCP_DUB_TOKEN}"
-            ],
-            "environment": {
-              "MCP_DUB_TOKEN": "dub_xxxxxx"
-            }
-          }
-        }
-      }
-    }
-    ```
-
-  </Tab>
-
-  <Tab title="Warp">
-    In Warp's Settings, navigate to **Agents** > **MCP servers**, and click **+ Add** to add a new server.
-
-    ```json
-    {
-      "dub": {
-        "command": "npx",
-        "args": [
-          "-y",
-          "mcp-remote@0.1.25",
-          "https://mcp.dub.co/mcp",
-          "--header",
-          "Mcp-Dub-Token:${MCP_DUB_TOKEN}"
-        ],
-        "env": {
-          "MCP_DUB_TOKEN": "dub_xxxxxx"
-        }
-      }
-    }
-    ```
-
-  </Tab>
-</Tabs>
-
-<Warning>
-  Your API key is stored in plain text in your client's config file. Don't
-  commit that file to a repository or share it. If a key leaks, [delete
-  it](/docs/api-reference/authentication#api-keys) and create a new one.
-</Warning>
 
 ## MCP Server tools
 
