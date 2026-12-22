@@ -376,10 +376,10 @@ Copy this prompt into your coding agent, such as Claude Code, Codex or Cursor. T
 >
 Migrate this codebase's Dub OAuth integration to PKCE, then test it.
 
-Read the guide first: https://dub.co/docs/integrations/quickstart
+Read the guide first: `https://dub.co/docs/integrations/quickstart`
 
 Find the code
-- Find every place that uses https://app.dub.co/oauth/authorize or https://api.dub.co/oauth/token, including OAuth library configuration, token refresh jobs and tests.
+- Find every place that uses `https://app.dub.co/oauth/authorize` or `https://api.dub.co/oauth/token`, including OAuth library configuration, token refresh jobs and tests.
 - Tell me which files you will change before you edit them.
 
 Change the authorization request
@@ -400,7 +400,7 @@ Test the change
 1. Add or update automated tests for: the code_challenge matches the code_verifier, each sign-in gets a new code_verifier, the token request sends code_verifier and client_id in the body, and no token request sends an Authorization: Basic header.
 2. Ask me to create a separate test app in Dub with the type "Browser, mobile, desktop or CLI app" and my local callback URL. This app requires PKCE and has no client secret.
 3. Run the integration locally with the test app's client ID and no client secret. Ask me to sign in to Dub and approve the app in the browser.
-4. Check that the code exchange returns an access token and a refresh token, that GET https://api.dub.co/oauth/userinfo returns 200 with the new access token, and that a refresh returns new tokens.
+4. Check that the code exchange returns an access token and a refresh token, that GET `https://api.dub.co/oauth/userinfo` returns 200 with the new access token, and that a refresh returns new tokens.
 
 Rules
 - Never print, log or commit the client secret, the tokens or the code_verifier.
@@ -408,9 +408,10 @@ Rules
 
 When you finish, list the files you changed, the test results and anything you could not test. Then remind me of these steps, in this order:
 1. Deploy the changes, and check that sign-in and refresh still work.
-2. Turn on "Allow PKCE" for the existing app at https://app.dub.co/settings/oauth-apps and save. This can't be turned off again, so deploy first.
+2. Turn on "Allow PKCE" for the existing app at `https://app.dub.co/settings/oauth-apps` and save. This can't be turned off again, so deploy first.
 3. Test sign-in and refresh again with the existing app.
-4. Stop sending client_secret, and delete the test app.
+4. Optional: remove client_secret from the token requests. Dub ignores it in the request body once PKCE is on.
+5. Delete the test app.
 </Prompt>
 
 ## Integrating via API keys (not recommended)
