@@ -1,5 +1,5 @@
-import LeadAttributes from "/snippets/lead-attributes.mdx";
-import SaleAttributes from "/snippets/sale-attributes.mdx";
+import LeadAttributes from "/snippets/lead-attributes-mobile.mdx";
+import SaleAttributes from "/snippets/sale-attributes-mobile.mdx";
 
 <Steps titleSize="h3">
 <Step title="Install the Dub React Native SDK">
@@ -126,6 +126,12 @@ export default function App() {
 
 To track lead events, call `trackLead` on the `dub` instance with your customer's external ID, name, and email.
 
+<Note>
+  Call [`trackOpen`](#track-open) before `trackLead`. The SDK stores the click ID
+  that `trackOpen` returns and attaches it to `trackLead` and `trackSale` for
+  you. If there is no stored click ID, `trackLead` throws an error.
+</Note>
+
 ```typescript React Native
 import dub from "@dub/react-native";
 
@@ -141,6 +147,14 @@ try {
 }
 ```
 
+To track conversions [from your backend](/docs/quickstart/server) instead, read the stored click ID and send it to your server. Read it before you call `trackLead`, because a successful `trackLead` call clears it.
+
+```typescript React Native
+import dub from "@dub/react-native";
+
+const clickId = await dub.clickId();
+```
+
 <Accordion title="Lead event attributes">
   <LeadAttributes />
 </Accordion>
@@ -150,6 +164,11 @@ try {
 <Step title="Track sale events (optional)">
 
 To track sale events, call `trackSale` on the `dub` instance with your customer's user ID and purchase information.
+
+<Note>
+  `trackSale` includes the stored click ID only if there is one. After a
+  successful `trackLead`, Dub attributes the sale with the `customerExternalId`.
+</Note>
 
 ```typescript React Native
 import dub from "@dub/react-native";

@@ -1,5 +1,5 @@
-import LeadAttributes from "/snippets/lead-attributes.mdx";
-import SaleAttributes from "/snippets/sale-attributes.mdx";
+import LeadAttributes from "/snippets/lead-attributes-mobile.mdx";
+import SaleAttributes from "/snippets/sale-attributes-mobile.mdx";
 
 <Steps titleSize="h3">
 <Step title="Install the Dub iOS SDK">
@@ -208,6 +208,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 To track lead events, call `trackLead` on the `dub` instance with your customer's external ID, name, and email.
 
+<Note>
+  Call [`trackOpen`](#track-open) before `trackLead`. The SDK stores the click ID
+  that `trackOpen` returns and attaches it to `trackLead` and `trackSale` for
+  you. If there is no stored click ID, `trackLead` throws an error.
+</Note>
+
 <CodeGroup>
 
 ```swift iOS (SwiftUI) expandable
@@ -271,6 +277,20 @@ class ViewController: UIViewController {
 
 </CodeGroup>
 
+To track conversions [from your backend](/docs/quickstart/server) instead, read the stored click ID and send it to your server. Read it before you call `trackLead`, because a successful `trackLead` call clears it.
+
+<CodeGroup>
+
+```swift iOS (SwiftUI)
+let clickId = await dub.clickId
+```
+
+```swift iOS (UIKit)
+let clickId = await Dub.shared.clickId
+```
+
+</CodeGroup>
+
 <Accordion title="Lead event attributes">
   <LeadAttributes />
 </Accordion>
@@ -280,6 +300,11 @@ class ViewController: UIViewController {
 <Step title="Track sale events (optional)">
   
 To track sale events, call `trackSale` on the `dub` instance with your customer's user ID and purchase information.
+
+<Note>
+  `trackSale` includes the stored click ID only if there is one. After a
+  successful `trackLead`, Dub attributes the sale with the `customerExternalId`.
+</Note>
 
 <CodeGroup>
 
