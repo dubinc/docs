@@ -170,6 +170,10 @@ To track sale events, call `trackSale` on the `dub` instance with your customer'
 <Note>
   `trackSale` includes the stored click ID only if there is one. After a
   successful `trackLead`, Dub attributes the sale with the `customerExternalId`.
+
+  If a sale can follow the lead right away, set `mode: "wait"` on `trackLead`.
+  With the default `async` mode, `trackSale` can fail because the lead is not
+  ready yet.
 </Note>
 
 ```typescript React Native
