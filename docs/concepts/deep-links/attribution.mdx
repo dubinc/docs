@@ -88,7 +88,7 @@ Call `trackOpen` on the `dub` instance to track deep link and deferred deep link
 <CodeGroup>
 
 ```typescript React Native expandable
-import { useState, useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { Linking } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import dub from "@dub/react-native";
@@ -100,23 +100,27 @@ export default function App() {
       domain: "<DUB_DOMAIN>",
     });
 
-    // Check if this is first launch
-    const isFirstLaunch = await AsyncStorage.getItem("is_first_launch");
+    const handleInitialOpen = async () => {
+      // Check if this is first launch
+      const isFirstLaunch = await AsyncStorage.getItem("is_first_launch");
 
-    if (isFirstLaunch === null) {
-      await handleFirstLaunch();
-      await AsyncStorage.setItem("is_first_launch", "false");
-    } else {
-      // Handle initial deep link url (Android only)
-      const url = await Linking.getInitialURL();
+      if (isFirstLaunch === null) {
+        await trackOpen();
+        await AsyncStorage.setItem("is_first_launch", "false");
+      } else {
+        // Handle initial deep link url (Android only)
+        const url = await Linking.getInitialURL();
 
-      if (url) {
-        await handleDeepLink(url);
+        if (url) {
+          await trackOpen(url);
+        }
       }
-    }
+    };
+
+    handleInitialOpen();
 
     const linkingListener = Linking.addEventListener("url", (event) => {
-      handleDeepLink(event.url);
+      trackOpen(event.url);
     });
 
     return () => {
@@ -124,9 +128,7 @@ export default function App() {
     };
   }, []);
 
-  const handleFirstLaunch = async (
-    deepLinkUrl?: string | null | undefined,
-  ): Promise<void> => {
+  const trackOpen = async (deepLinkUrl?: string): Promise<void> => {
     try {
       const response = await dub.trackOpen(deepLinkUrl);
 
@@ -268,7 +270,7 @@ You may track conversion events directly in your app with the `trackLead` and `t
 ```typescript React Native expandable
 import dub from "@dub/react-native";
 
-function trackLead(user: User) {
+async function trackLead(user: User) {
   try {
     await dub.trackLead({
       eventName: "User Sign Up",
@@ -281,7 +283,7 @@ function trackLead(user: User) {
   }
 }
 
-function trackSale(user: User, product: Product) {
+async function trackSale(user: User, product: Product) {
   try {
     await dub.trackSale({
       customerExternalId: user.id,
@@ -366,7 +368,14 @@ class ViewController: UIViewController {
     private func trackLead(customerExternalId: String, name: String, email: String) {
         Task {
             do {
-                let response = try await dub.trackLead(customerExternalId: customerExternalId, name: name, email: email)
+                let response = try await Dub.shared.trackLead(
+                    eventName: "Sign Up",
+                    customerExternalId: customerExternalId,
+                    customerName: name,
+                    customerEmail: email
+                )
+
+                print(response)
             } catch let error as DubError {
                 print(error.localizedDescription)
             }
@@ -376,7 +385,7 @@ class ViewController: UIViewController {
     private func trackSale(customerExternalId: String, amount: Int, currency: String = "usd", eventName: String? = "Purchase", customerName: String? = nil, customerEmail: String? = nil, customerAvatar: String? = nil) {
         Task {
             do {
-                let response = try await dub.trackSale(customerExternalId: customerExternalId, amount: amount, currency: currency, eventName: eventName, customerName: customerName, customerEmail: customerEmail, customerAvatar: customerAvatar)
+                let response = try await Dub.shared.trackSale(customerExternalId: customerExternalId, amount: amount, currency: currency, eventName: eventName, customerName: customerName, customerEmail: customerEmail, customerAvatar: customerAvatar)
             } catch let error as DubError {
                 print(error.localizedDescription)
             }
