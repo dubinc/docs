@@ -96,31 +96,41 @@ package main
 
 import (
     "context"
-    dub "github.com/dubinc/dub-go"
+    "log"
     "net/http"
+    "os"
+    "time"
+
+    dub "github.com/dubinc/dub-go"
+    "github.com/dubinc/dub-go/models/operations"
 )
 
-d := dub.New(
-    dub.WithSecurity(os.Getenv("DUB_API_KEY")),
-)
+func trackLead(w http.ResponseWriter, r *http.Request) {
+    d := dub.New(
+        dub.WithSecurity(os.Getenv("DUB_API_KEY")),
+    )
 
-dubId, err := r.Cookie("dub_id")
-if err == nil {
-    _, err = d.Track.Lead(context.Background(), &operations.TrackLeadRequest{
-        ClickId:         dubId.Value,
-        Mode:            "deferred",
-        EventName:       "Sign Up",
-        customerExternalId:      customer.ID,
-        CustomerName:    customer.Name,
-        CustomerEmail:   customer.Email,
-        CustomerAvatar:  customer.Avatar,
-    })
-    // delete the dub_id cookie
-    http.SetCookie(w, &http.Cookie{
-        Name:    "dub_id",
-        Value:   "",
-        Expires: time.Unix(0, 0),
-    })
+    dubId, err := r.Cookie("dub_id")
+    if err == nil {
+        _, err = d.Track.Lead(context.Background(), &operations.TrackLeadRequestBody{
+            ClickID:            dubId.Value,
+            Mode:               operations.ModeDeferred.ToPointer(),
+            EventName:          "Sign Up",
+            CustomerExternalID: customer.ID,
+            CustomerName:       dub.String(customer.Name),
+            CustomerEmail:      dub.String(customer.Email),
+            CustomerAvatar:     dub.String(customer.Avatar),
+        })
+        if err != nil {
+            log.Print(err)
+        }
+        // delete the dub_id cookie
+        http.SetCookie(w, &http.Cookie{
+            Name:    "dub_id",
+            Value:   "",
+            Expires: time.Unix(0, 0),
+        })
+    }
 }
 ```
 
@@ -162,14 +172,15 @@ $dub = Dub::builder()->setSecurity($_ENV["DUB_API_KEY"])->build();
 
 $dubId = $_COOKIE['dub_id'] ?? null;
 if ($dubId) {
-    $request = new Operations\TrackLeadRequest();
-    $request->clickId = $dubId;
-    $request->mode = 'deferred';
-    $request->eventName = 'Sign Up';
-    $request->customerExternalId = $customer->id;
-    $request->customerNasme = $customer->name;
-    $request->customerEmail = $customer->email;
-    $request->customerAvatar = $customer->avatar;
+    $request = new Operations\TrackLeadRequestBody(
+        clickId: $dubId,
+        mode: Operations\Mode::Deferred,
+        eventName: 'Sign Up',
+        customerExternalId: $customer->id,
+        customerName: $customer->name,
+        customerEmail: $customer->email,
+        customerAvatar: $customer->avatar,
+    );
 
     $dub->track->lead($request);
     // delete the dub_id cookie
@@ -221,22 +232,30 @@ package main
 
 import (
     "context"
+    "log"
+    "os"
+
     dub "github.com/dubinc/dub-go"
-    "net/http"
+    "github.com/dubinc/dub-go/models/operations"
 )
 
-d := dub.New(
-    dub.WithSecurity(os.Getenv("DUB_API_KEY")),
-)
+func main() {
+    d := dub.New(
+        dub.WithSecurity(os.Getenv("DUB_API_KEY")),
+    )
 
-d.Track.Lead(context.Background(), &operations.TrackLeadRequest{
-    ClickId:         "",
-    EventName:       "Sign Up",
-    customerExternalId:      customer.ID,
-    CustomerName:    customer.Name,
-    CustomerEmail:   customer.Email,
-    CustomerAvatar:  customer.Avatar,
-})
+    _, err := d.Track.Lead(context.Background(), &operations.TrackLeadRequestBody{
+        ClickID:            "",
+        EventName:          "Sign Up",
+        CustomerExternalID: customer.ID,
+        CustomerName:       dub.String(customer.Name),
+        CustomerEmail:      dub.String(customer.Email),
+        CustomerAvatar:     dub.String(customer.Avatar),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+}
 ```
 
 ```ruby Ruby
@@ -269,13 +288,14 @@ use Dub\Models\Operations;
 
 $dub = Dub::builder()->setSecurity($_ENV["DUB_API_KEY"])->build();
 
-$request = new Operations\TrackLeadRequest();
-$request->clickId = '';
-$request->eventName = 'Sign Up';
-$request->customerExternalId = $customer->id;
-$request->customerNasme = $customer->name;
-$request->customerEmail = $customer->email;
-$request->customerAvatar = $customer->avatar;
+$request = new Operations\TrackLeadRequestBody(
+    clickId: '',
+    eventName: 'Sign Up',
+    customerExternalId: $customer->id,
+    customerName: $customer->name,
+    customerEmail: $customer->email,
+    customerAvatar: $customer->avatar,
+);
 
 $dub->track->lead($request);
 ```

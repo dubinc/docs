@@ -309,27 +309,36 @@ package main
 
 import (
     "context"
+    "log"
+    "os"
+
     dub "github.com/dubinc/dub-go"
+    "github.com/dubinc/dub-go/models/operations"
 )
 
-d := dub.New(
-    dub.WithSecurity(os.Getenv("DUB_API_KEY")),
-)
+func main() {
+    d := dub.New(
+        dub.WithSecurity(os.Getenv("DUB_API_KEY")),
+    )
 
-_, err := d.Track.Sale(context.Background(), &operations.TrackSaleRequest{
-    CustomerExternalId: "cus_RBfbD57HDzPKpduI8elr5qHA",
-    Amount:             5000,
-    PaymentProcessor:   "stripe",
-    EventName:          "Purchase",
-    InvoiceId:          "in_1MtHbELkdIwH",
-    Currency:           "usd",
+    _, err := d.Track.Sale(context.Background(), &operations.TrackSaleRequestBody{
+        CustomerExternalID: "cus_RBfbD57HDzPKpduI8elr5qHA",
+        Amount:             5000,
+        PaymentProcessor:   operations.PaymentProcessorStripe.ToPointer(),
+        EventName:          dub.String("Purchase"),
+        InvoiceID:          dub.String("in_1MtHbELkdIwH"),
+        Currency:           dub.String("usd"),
 
-    // Required for direct sale tracking:
-    ClickId:         "cm3w...", // Pass the click ID from your frontend
-    CustomerName:    "John Doe",
-    CustomerEmail:   "john@example.com",
-    CustomerAvatar:  "https://example.com/avatar.jpg",
-})
+        // Required for direct sale tracking:
+        ClickID:        dub.String("cm3w..."), // Pass the click ID from your frontend
+        CustomerName:   dub.String("John Doe"),
+        CustomerEmail:  dub.String("john@example.com"),
+        CustomerAvatar: dub.String("https://example.com/avatar.jpg"),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+}
 ```
 
 ```ruby Ruby
@@ -369,19 +378,20 @@ use Dub\Models\Operations;
 
 $dub = Dub::builder()->setSecurity($_ENV["DUB_API_KEY"])->build();
 
-$request = new Operations\TrackSaleRequest();
-$request->customerExternalId = 'cus_RBfbD57HDzPKpduI8elr5qHA';
-$request->amount = 5000;
-$request->paymentProcessor = 'stripe';
-$request->eventName = 'Purchase';
-$request->invoiceId = 'in_1MtHbELkdIwH';
-$request->currency = 'usd';
+$request = new Operations\TrackSaleRequestBody(
+    customerExternalId: 'cus_RBfbD57HDzPKpduI8elr5qHA',
+    amount: 5000,
+    paymentProcessor: Operations\PaymentProcessor::Stripe,
+    eventName: 'Purchase',
+    invoiceId: 'in_1MtHbELkdIwH',
+    currency: 'usd',
 
-// Required for direct sale tracking:
-$request->clickId = 'cm3w...'; // Pass the click ID from your frontend
-$request->customerName = 'John Doe';
-$request->customerEmail = 'john@example.com';
-$request->customerAvatar = 'https://example.com/avatar.jpg';
+    // Required for direct sale tracking:
+    clickId: 'cm3w...', // Pass the click ID from your frontend
+    customerName: 'John Doe',
+    customerEmail: 'john@example.com',
+    customerAvatar: 'https://example.com/avatar.jpg',
+);
 
 $dub->track->sale($request);
 ```
