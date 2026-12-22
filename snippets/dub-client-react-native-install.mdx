@@ -32,7 +32,7 @@ export default function App() {
       publishableKey="<DUB_PUBLISHABLE_KEY>"
       domain="<DUB_DOMAIN>"
     >
-      // Your app content...
+      {/* Your app content... */}
     </DubProvider>
   );
 }
@@ -41,6 +41,7 @@ export default function App() {
 **Option 2**: Manually initialize the Dub SDK
 
 ```typescript
+import { useEffect } from "react";
 import dub from "@dub/react-native";
 
 export default function App() {
