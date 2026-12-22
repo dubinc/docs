@@ -180,7 +180,7 @@ Follow our installation guide for [Swift](/docs/sdks/client-side-mobile/installa
 <CodeGroup>
 
 ```typescript React Native expandable
-import { useState, useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { Linking } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import dub from "@dub/react-native";
@@ -192,23 +192,27 @@ export default function App() {
       domain: "<DUB_DOMAIN>",
     });
 
-    // Check if this is first launch
-    const isFirstLaunch = await AsyncStorage.getItem("is_first_launch");
+    const handleInitialOpen = async () => {
+      // Check if this is first launch
+      const isFirstLaunch = await AsyncStorage.getItem("is_first_launch");
 
-    if (isFirstLaunch === null) {
-      await handleFirstLaunch();
-      await AsyncStorage.setItem("is_first_launch", "false");
-    } else {
-      // Handle initial deep link url (Android only)
-      const url = await Linking.getInitialURL();
+      if (isFirstLaunch === null) {
+        await trackOpen();
+        await AsyncStorage.setItem("is_first_launch", "false");
+      } else {
+        // Handle initial deep link url (Android only)
+        const url = await Linking.getInitialURL();
 
-      if (url) {
-        await handleDeepLink(url);
+        if (url) {
+          await trackOpen(url);
+        }
       }
-    }
+    };
+
+    handleInitialOpen();
 
     const linkingListener = Linking.addEventListener("url", (event) => {
-      handleDeepLink(event.url);
+      trackOpen(event.url);
     });
 
     return () => {
@@ -216,9 +220,7 @@ export default function App() {
     };
   }, []);
 
-  const handleFirstLaunch = async (
-    deepLinkUrl?: string | null | undefined,
-  ): Promise<void> => {
+  const trackOpen = async (deepLinkUrl?: string): Promise<void> => {
     try {
       const response = await dub.trackOpen(deepLinkUrl);
 
