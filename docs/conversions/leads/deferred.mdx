@@ -127,25 +127,24 @@ if err == nil {
 ```ruby Ruby
 require 'dub'
 
-dub = ::OpenApiSDK::Dub.new
-dub.config_security(
-  ::OpenApiSDK::Shared::Security.new(
+dub = ::OpenApiSDK::Dub.new(
+  security: ::OpenApiSDK::Models::Shared::Security.new(
     token: ENV['DUB_API_KEY']
   )
 )
 
 dub_id = cookies[:dub_id]
 if dub_id
-  req = ::OpenApiSDK::Operations::TrackLeadRequest.new(
+  req = ::OpenApiSDK::Models::Operations::TrackLeadRequestBody.new(
     click_id: dub_id,
-    mode: 'deferred',
+    mode: ::OpenApiSDK::Models::Operations::Mode::DEFERRED,
     event_name: 'Sign Up',
-    external_id: customer.id,
+    customer_external_id: customer.id,
     customer_name: customer.name,
     customer_email: customer.email,
     customer_avatar: customer.avatar
   )
-  dub.track.lead(req)
+  dub.track.lead(request: req)
   # delete the dub_id cookie
   cookies.delete(:dub_id)
 end
@@ -243,22 +242,21 @@ d.Track.Lead(context.Background(), &operations.TrackLeadRequest{
 ```ruby Ruby
 require 'dub'
 
-dub = ::OpenApiSDK::Dub.new
-dub.config_security(
-  ::OpenApiSDK::Shared::Security.new(
+dub = ::OpenApiSDK::Dub.new(
+  security: ::OpenApiSDK::Models::Shared::Security.new(
     token: ENV['DUB_API_KEY']
   )
 )
 
-req = ::OpenApiSDK::Operations::TrackLeadRequest.new(
+req = ::OpenApiSDK::Models::Operations::TrackLeadRequestBody.new(
     click_id: '',
     event_name: 'Sign Up',
-    external_id: customer.id,
+    customer_external_id: customer.id,
     customer_name: customer.name,
     customer_email: customer.email,
     customer_avatar: customer.avatar
 )
-dub.track.lead(req)
+dub.track.lead(request: req)
 ```
 
 ```php PHP

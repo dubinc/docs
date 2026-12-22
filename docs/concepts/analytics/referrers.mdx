@@ -59,10 +59,10 @@ $sdk = Dub\Dub::builder()
     ->build();
 
 $request = new Operations\RetrieveAnalyticsRequest(
-    event: 'clicks',
-    groupBy: 'referers',
+    event: Operations\Event::Clicks,
+    groupBy: Operations\QueryParamGroupBy::Referers,
     linkId: 'clux0rgak00011...',
-    interval: '30d',
+    interval: Operations\Interval::Thirtyd,
 );
 
 $response = $sdk->analytics->retrieve(
@@ -92,10 +92,10 @@ func main() {
     )
 
     res, err := s.Analytics.Retrieve(ctx, operations.RetrieveAnalyticsRequest{
-        Event: dubgo.String("clicks"),
-        GroupBy: dubgo.String("referers"),
+        Event: operations.EventClicks.ToPointer(),
+        GroupBy: operations.QueryParamGroupByReferers.ToPointer(),
         LinkID: dubgo.String("clux0rgak00011..."),
-        Interval: dubgo.String("30d"),
+        Interval: operations.IntervalThirtyd.ToPointer(),
     })
     if err != nil {
         log.Fatal(err)
@@ -109,22 +109,24 @@ func main() {
 ```ruby Ruby
 require 'dub'
 
+Models = ::OpenApiSDK::Models
+
 s = ::OpenApiSDK::Dub.new(
-      security: ::OpenApiSDK::Shared::Security.new(
+      security: Models::Shared::Security.new(
         token: "DUB_API_KEY",
       ),
     )
 
-req = ::OpenApiSDK::Operations::RetrieveAnalyticsRequest.new(
-  event: "clicks",
-  groupBy: "referers",
-  linkId: "clux0rgak00011...",
-  interval: "30d",
+req = Models::Operations::RetrieveAnalyticsRequest.new(
+  event: Models::Operations::Event::CLICKS,
+  group_by: Models::Operations::QueryParamGroupBy::REFERERS,
+  link_id: "clux0rgak00011...",
+  interval: Models::Operations::Interval::THIRTYD,
 )
 
-res = s.analytics.retrieve(req)
+res = s.analytics.retrieve(request: req)
 
-if ! res.one_of.nil?
+unless res.nil?
   # handle response
 end
 ```
@@ -180,10 +182,10 @@ $sdk = Dub\Dub::builder()
     ->build();
 
 $request = new Operations\RetrieveAnalyticsRequest(
-    event: 'clicks',
-    groupBy: 'referer_urls',
+    event: Operations\Event::Clicks,
+    groupBy: Operations\QueryParamGroupBy::RefererUrls,
     linkId: 'clux0rgak00011...',
-    interval: '30d',
+    interval: Operations\Interval::Thirtyd,
 );
 
 $response = $sdk->analytics->retrieve(
@@ -213,10 +215,10 @@ func main() {
     )
 
     res, err := s.Analytics.Retrieve(ctx, operations.RetrieveAnalyticsRequest{
-        Event: dubgo.String("clicks"),
-        GroupBy: dubgo.String("referer_urls"),
+        Event: operations.EventClicks.ToPointer(),
+        GroupBy: operations.QueryParamGroupByRefererUrls.ToPointer(),
         LinkID: dubgo.String("clux0rgak00011..."),
-        Interval: dubgo.String("30d"),
+        Interval: operations.IntervalThirtyd.ToPointer(),
     })
     if err != nil {
         log.Fatal(err)
@@ -230,22 +232,24 @@ func main() {
 ```ruby Ruby
 require 'dub'
 
+Models = ::OpenApiSDK::Models
+
 s = ::OpenApiSDK::Dub.new(
-      security: ::OpenApiSDK::Shared::Security.new(
+      security: Models::Shared::Security.new(
         token: "DUB_API_KEY",
       ),
     )
 
-req = ::OpenApiSDK::Operations::RetrieveAnalyticsRequest.new(
-  event: "clicks",
-  groupBy: "referer_urls",
-  linkId: "clux0rgak00011...",
-  interval: "30d",
+req = Models::Operations::RetrieveAnalyticsRequest.new(
+  event: Models::Operations::Event::CLICKS,
+  group_by: Models::Operations::QueryParamGroupBy::REFERER_URLS,
+  link_id: "clux0rgak00011...",
+  interval: Models::Operations::Interval::THIRTYD,
 )
 
-res = s.analytics.retrieve(req)
+res = s.analytics.retrieve(request: req)
 
-if ! res.one_of.nil?
+unless res.nil?
   # handle response
 end
 ```

@@ -335,17 +335,16 @@ _, err := d.Track.Sale(context.Background(), &operations.TrackSaleRequest{
 ```ruby Ruby
 require 'dub'
 
-dub = ::OpenApiSDK::Dub.new
-dub.config_security(
-  ::OpenApiSDK::Shared::Security.new(
+dub = ::OpenApiSDK::Dub.new(
+  security: ::OpenApiSDK::Models::Shared::Security.new(
     token: ENV['DUB_API_KEY']
   )
 )
 
-req = ::OpenApiSDK::Operations::TrackSaleRequest.new(
-  external_id: 'cus_RBfbD57HDzPKpduI8elr5qHA',
+req = ::OpenApiSDK::Models::Operations::TrackSaleRequestBody.new(
+  customer_external_id: 'cus_RBfbD57HDzPKpduI8elr5qHA',
   amount: 5000,
-  payment_processor: 'stripe',
+  payment_processor: ::OpenApiSDK::Models::Operations::PaymentProcessor::STRIPE,
   event_name: 'Purchase',
   invoice_id: 'in_1MtHbELkdIwH',
   currency: 'usd',
@@ -357,7 +356,7 @@ req = ::OpenApiSDK::Operations::TrackSaleRequest.new(
   customer_avatar: 'https://example.com/avatar.jpg'
 )
 
-dub.track.sale(req)
+dub.track.sale(request: req)
 ```
 
 ```php PHP
