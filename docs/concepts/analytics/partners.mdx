@@ -61,10 +61,10 @@ $sdk = Dub\Dub::builder()
     ->build();
 
 $request = new Operations\RetrieveAnalyticsRequest(
-    event: 'sales',
-    groupBy: 'top_partners',
-    interval: '30d',
-    // saleType: 'new', // Optional: filter by new or recurring sales
+    event: Operations\Event::Sales,
+    groupBy: Operations\QueryParamGroupBy::TopPartners,
+    interval: Operations\Interval::Thirtyd,
+    // saleType: Operations\SaleType::New, // Optional: filter by new or recurring sales
 );
 
 $response = $sdk->analytics->retrieve(
@@ -94,10 +94,10 @@ func main() {
     )
 
     res, err := s.Analytics.Retrieve(ctx, operations.RetrieveAnalyticsRequest{
-        Event: dubgo.String("sales"),
-        GroupBy: dubgo.String("top_partners"),
-        Interval: dubgo.String("30d"),
-        // SaleType: dubgo.String("new"), // Optional: filter by new or recurring sales
+        Event: operations.EventSales.ToPointer(),
+        GroupBy: operations.QueryParamGroupByTopPartners.ToPointer(),
+        Interval: operations.IntervalThirtyd.ToPointer(),
+        // SaleType: operations.SaleTypeNew.ToPointer(), // Optional: filter by new or recurring sales
     })
     if err != nil {
         log.Fatal(err)
@@ -111,22 +111,24 @@ func main() {
 ```ruby Ruby
 require 'dub'
 
+Models = ::OpenApiSDK::Models
+
 s = ::OpenApiSDK::Dub.new(
-      security: ::OpenApiSDK::Shared::Security.new(
+      security: Models::Shared::Security.new(
         token: "DUB_API_KEY",
       ),
     )
 
-req = ::OpenApiSDK::Operations::RetrieveAnalyticsRequest.new(
-  event: "sales",
-  groupBy: "top_partners",
-  interval: "30d",
-  # saleType: "new", # Optional: filter by new or recurring sales
+req = Models::Operations::RetrieveAnalyticsRequest.new(
+  event: Models::Operations::Event::SALES,
+  group_by: Models::Operations::QueryParamGroupBy::TOP_PARTNERS,
+  interval: Models::Operations::Interval::THIRTYD,
+  # sale_type: Models::Operations::SaleType::NEW, # Optional: filter by new or recurring sales
 )
 
-res = s.analytics.retrieve(req)
+res = s.analytics.retrieve(request: req)
 
-if ! res.one_of.nil?
+unless res.nil?
   # handle response
 end
 ```
@@ -182,11 +184,11 @@ $sdk = Dub\Dub::builder()
     ->build();
 
 $request = new Operations\RetrieveAnalyticsRequest(
-    event: 'sales',
-    groupBy: 'top_links',
+    event: Operations\Event::Sales,
+    groupBy: Operations\QueryParamGroupBy::TopLinks,
     partnerId: 'pn_123',
-    interval: '30d',
-    // saleType: 'new', // Optional: filter by new or recurring sales
+    interval: Operations\Interval::Thirtyd,
+    // saleType: Operations\SaleType::New, // Optional: filter by new or recurring sales
 );
 
 $response = $sdk->analytics->retrieve(
@@ -216,11 +218,11 @@ func main() {
     )
 
     res, err := s.Analytics.Retrieve(ctx, operations.RetrieveAnalyticsRequest{
-        Event: dubgo.String("sales"),
-        GroupBy: dubgo.String("top_links"),
+        Event: operations.EventSales.ToPointer(),
+        GroupBy: operations.QueryParamGroupByTopLinks.ToPointer(),
         PartnerID: dubgo.String("pn_123"),
-        Interval: dubgo.String("30d"),
-        // SaleType: dubgo.String("new"), // Optional: filter by new or recurring sales
+        Interval: operations.IntervalThirtyd.ToPointer(),
+        // SaleType: operations.SaleTypeNew.ToPointer(), // Optional: filter by new or recurring sales
     })
     if err != nil {
         log.Fatal(err)
@@ -234,23 +236,25 @@ func main() {
 ```ruby Ruby
 require 'dub'
 
+Models = ::OpenApiSDK::Models
+
 s = ::OpenApiSDK::Dub.new(
-      security: ::OpenApiSDK::Shared::Security.new(
+      security: Models::Shared::Security.new(
         token: "DUB_API_KEY",
       ),
     )
 
-req = ::OpenApiSDK::Operations::RetrieveAnalyticsRequest.new(
-  event: "sales",
-  groupBy: "top_links",
-  partnerId: "pn_123",
-  interval: "30d",
-  # saleType: "new", # Optional: filter by new or recurring sales
+req = Models::Operations::RetrieveAnalyticsRequest.new(
+  event: Models::Operations::Event::SALES,
+  group_by: Models::Operations::QueryParamGroupBy::TOP_LINKS,
+  partner_id: "pn_123",
+  interval: Models::Operations::Interval::THIRTYD,
+  # sale_type: Models::Operations::SaleType::NEW, # Optional: filter by new or recurring sales
 )
 
-res = s.analytics.retrieve(req)
+res = s.analytics.retrieve(request: req)
 
-if ! res.one_of.nil?
+unless res.nil?
   # handle response
 end
 ```
@@ -306,10 +310,10 @@ $sdk = Dub\Dub::builder()
     ->build();
 
 $request = new Operations\RetrieveAnalyticsRequest(
-    event: 'sales',
-    groupBy: 'top_groups',
-    interval: '30d',
-    // saleType: 'new', // Optional: filter by new or recurring sales
+    event: Operations\Event::Sales,
+    groupBy: Operations\QueryParamGroupBy::TopGroups,
+    interval: Operations\Interval::Thirtyd,
+    // saleType: Operations\SaleType::New, // Optional: filter by new or recurring sales
 );
 
 $response = $sdk->analytics->retrieve(
@@ -339,10 +343,10 @@ func main() {
     )
 
     res, err := s.Analytics.Retrieve(ctx, operations.RetrieveAnalyticsRequest{
-        Event: dubgo.String("sales"),
-        GroupBy: dubgo.String("top_groups"),
-        Interval: dubgo.String("30d"),
-        // SaleType: dubgo.String("new"), // Optional: filter by new or recurring sales
+        Event: operations.EventSales.ToPointer(),
+        GroupBy: operations.QueryParamGroupByTopGroups.ToPointer(),
+        Interval: operations.IntervalThirtyd.ToPointer(),
+        // SaleType: operations.SaleTypeNew.ToPointer(), // Optional: filter by new or recurring sales
     })
     if err != nil {
         log.Fatal(err)
@@ -356,22 +360,24 @@ func main() {
 ```ruby Ruby
 require 'dub'
 
+Models = ::OpenApiSDK::Models
+
 s = ::OpenApiSDK::Dub.new(
-      security: ::OpenApiSDK::Shared::Security.new(
+      security: Models::Shared::Security.new(
         token: "DUB_API_KEY",
       ),
     )
 
-req = ::OpenApiSDK::Operations::RetrieveAnalyticsRequest.new(
-  event: "sales",
-  groupBy: "top_groups",
-  interval: "30d",
-  # saleType: "new", # Optional: filter by new or recurring sales
+req = Models::Operations::RetrieveAnalyticsRequest.new(
+  event: Models::Operations::Event::SALES,
+  group_by: Models::Operations::QueryParamGroupBy::TOP_GROUPS,
+  interval: Models::Operations::Interval::THIRTYD,
+  # sale_type: Models::Operations::SaleType::NEW, # Optional: filter by new or recurring sales
 )
 
-res = s.analytics.retrieve(req)
+res = s.analytics.retrieve(request: req)
 
-if ! res.one_of.nil?
+unless res.nil?
   # handle response
 end
 ```
@@ -427,11 +433,11 @@ $sdk = Dub\Dub::builder()
     ->build();
 
 $request = new Operations\RetrieveAnalyticsRequest(
-    event: 'sales',
-    groupBy: 'top_partners',
+    event: Operations\Event::Sales,
+    groupBy: Operations\QueryParamGroupBy::TopPartners,
     groupId: 'grp_123',
-    interval: '30d',
-    // saleType: 'new', // Optional: filter by new or recurring sales
+    interval: Operations\Interval::Thirtyd,
+    // saleType: Operations\SaleType::New, // Optional: filter by new or recurring sales
 );
 
 $response = $sdk->analytics->retrieve(
@@ -461,11 +467,11 @@ func main() {
     )
 
     res, err := s.Analytics.Retrieve(ctx, operations.RetrieveAnalyticsRequest{
-        Event: dubgo.String("sales"),
-        GroupBy: dubgo.String("top_partners"),
+        Event: operations.EventSales.ToPointer(),
+        GroupBy: operations.QueryParamGroupByTopPartners.ToPointer(),
         GroupID: dubgo.String("grp_123"),
-        Interval: dubgo.String("30d"),
-        // SaleType: dubgo.String("new"), // Optional: filter by new or recurring sales
+        Interval: operations.IntervalThirtyd.ToPointer(),
+        // SaleType: operations.SaleTypeNew.ToPointer(), // Optional: filter by new or recurring sales
     })
     if err != nil {
         log.Fatal(err)
@@ -479,23 +485,25 @@ func main() {
 ```ruby Ruby
 require 'dub'
 
+Models = ::OpenApiSDK::Models
+
 s = ::OpenApiSDK::Dub.new(
-      security: ::OpenApiSDK::Shared::Security.new(
+      security: Models::Shared::Security.new(
         token: "DUB_API_KEY",
       ),
     )
 
-req = ::OpenApiSDK::Operations::RetrieveAnalyticsRequest.new(
-  event: "sales",
-  groupBy: "top_partners",
-  groupId: "grp_123",
-  interval: "30d",
-  # saleType: "new", # Optional: filter by new or recurring sales
+req = Models::Operations::RetrieveAnalyticsRequest.new(
+  event: Models::Operations::Event::SALES,
+  group_by: Models::Operations::QueryParamGroupBy::TOP_PARTNERS,
+  group_id: "grp_123",
+  interval: Models::Operations::Interval::THIRTYD,
+  # sale_type: Models::Operations::SaleType::NEW, # Optional: filter by new or recurring sales
 )
 
-res = s.analytics.retrieve(req)
+res = s.analytics.retrieve(request: req)
 
-if ! res.one_of.nil?
+unless res.nil?
   # handle response
 end
 ```
@@ -551,10 +559,10 @@ $sdk = Dub\Dub::builder()
     ->build();
 
 $request = new Operations\RetrieveAnalyticsRequest(
-    event: 'sales',
-    groupBy: 'top_partner_tags',
-    interval: '30d',
-    // saleType: 'new', // Optional: filter by new or recurring sales
+    event: Operations\Event::Sales,
+    groupBy: Operations\QueryParamGroupBy::TopPartnerTags,
+    interval: Operations\Interval::Thirtyd,
+    // saleType: Operations\SaleType::New, // Optional: filter by new or recurring sales
 );
 
 $response = $sdk->analytics->retrieve(
@@ -584,10 +592,10 @@ func main() {
     )
 
     res, err := s.Analytics.Retrieve(ctx, operations.RetrieveAnalyticsRequest{
-        Event: dubgo.String("sales"),
-        GroupBy: dubgo.String("top_partner_tags"),
-        Interval: dubgo.String("30d"),
-        // SaleType: dubgo.String("new"), // Optional: filter by new or recurring sales
+        Event: operations.EventSales.ToPointer(),
+        GroupBy: operations.QueryParamGroupByTopPartnerTags.ToPointer(),
+        Interval: operations.IntervalThirtyd.ToPointer(),
+        // SaleType: operations.SaleTypeNew.ToPointer(), // Optional: filter by new or recurring sales
     })
     if err != nil {
         log.Fatal(err)
@@ -601,22 +609,24 @@ func main() {
 ```ruby Ruby
 require 'dub'
 
+Models = ::OpenApiSDK::Models
+
 s = ::OpenApiSDK::Dub.new(
-      security: ::OpenApiSDK::Shared::Security.new(
+      security: Models::Shared::Security.new(
         token: "DUB_API_KEY",
       ),
     )
 
-req = ::OpenApiSDK::Operations::RetrieveAnalyticsRequest.new(
-  event: "sales",
-  groupBy: "top_partner_tags",
-  interval: "30d",
-  # saleType: "new", # Optional: filter by new or recurring sales
+req = Models::Operations::RetrieveAnalyticsRequest.new(
+  event: Models::Operations::Event::SALES,
+  group_by: Models::Operations::QueryParamGroupBy::TOP_PARTNER_TAGS,
+  interval: Models::Operations::Interval::THIRTYD,
+  # sale_type: Models::Operations::SaleType::NEW, # Optional: filter by new or recurring sales
 )
 
-res = s.analytics.retrieve(req)
+res = s.analytics.retrieve(request: req)
 
-if ! res.one_of.nil?
+unless res.nil?
   # handle response
 end
 ```
@@ -672,11 +682,11 @@ $sdk = Dub\Dub::builder()
     ->build();
 
 $request = new Operations\RetrieveAnalyticsRequest(
-    event: 'sales',
-    groupBy: 'top_partners',
+    event: Operations\Event::Sales,
+    groupBy: Operations\QueryParamGroupBy::TopPartners,
     partnerTagId: 'ptag_123',
-    interval: '30d',
-    // saleType: 'new', // Optional: filter by new or recurring sales
+    interval: Operations\Interval::Thirtyd,
+    // saleType: Operations\SaleType::New, // Optional: filter by new or recurring sales
 );
 
 $response = $sdk->analytics->retrieve(
@@ -706,11 +716,11 @@ func main() {
     )
 
     res, err := s.Analytics.Retrieve(ctx, operations.RetrieveAnalyticsRequest{
-        Event: dubgo.String("sales"),
-        GroupBy: dubgo.String("top_partners"),
+        Event: operations.EventSales.ToPointer(),
+        GroupBy: operations.QueryParamGroupByTopPartners.ToPointer(),
         PartnerTagID: dubgo.String("ptag_123"),
-        Interval: dubgo.String("30d"),
-        // SaleType: dubgo.String("new"), // Optional: filter by new or recurring sales
+        Interval: operations.IntervalThirtyd.ToPointer(),
+        // SaleType: operations.SaleTypeNew.ToPointer(), // Optional: filter by new or recurring sales
     })
     if err != nil {
         log.Fatal(err)
@@ -724,23 +734,25 @@ func main() {
 ```ruby Ruby
 require 'dub'
 
+Models = ::OpenApiSDK::Models
+
 s = ::OpenApiSDK::Dub.new(
-      security: ::OpenApiSDK::Shared::Security.new(
+      security: Models::Shared::Security.new(
         token: "DUB_API_KEY",
       ),
     )
 
-req = ::OpenApiSDK::Operations::RetrieveAnalyticsRequest.new(
-  event: "sales",
-  groupBy: "top_partners",
-  partnerTagId: "ptag_123",
-  interval: "30d",
-  # saleType: "new", # Optional: filter by new or recurring sales
+req = Models::Operations::RetrieveAnalyticsRequest.new(
+  event: Models::Operations::Event::SALES,
+  group_by: Models::Operations::QueryParamGroupBy::TOP_PARTNERS,
+  partner_tag_id: "ptag_123",
+  interval: Models::Operations::Interval::THIRTYD,
+  # sale_type: Models::Operations::SaleType::NEW, # Optional: filter by new or recurring sales
 )
 
-res = s.analytics.retrieve(req)
+res = s.analytics.retrieve(request: req)
 
-if ! res.one_of.nil?
+unless res.nil?
   # handle response
 end
 ```
