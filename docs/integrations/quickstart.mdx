@@ -34,7 +34,11 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
   <Step title="Create an OAuth2 application in Dub">
     - Go to the [OAuth Apps tab](https://app.dub.co/settings/oauth-apps) in your workspace.
     - Click on **Create OAuth App**.
+    - Select the app type. You can't change it after you create the app.
+      - **Server-side app**: runs on a server that can keep a secret. It uses a client secret and PKCE.
+      - **Browser, mobile, desktop or CLI app**: runs on the user's device and can't keep a secret. It uses PKCE only.
     - Fill in the required fields to create an OAuth2 application.
+    - For a server-side app, copy the client secret and store it somewhere safe. Dub shows it only once.
   </Step>
 
   <Step title="Redirect users to authorization URL">
@@ -53,11 +57,11 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
     | `response_type` | Expected response type. It should be `code`. |
     | `scope` | A space separated list of scopes that you want to request access to. Read more about scopes [here](#scopes). |
     | `state` | The state parameter to prevent against CSRF attacks. Read more about it [here](https://auth0.com/docs/protocols/state-parameters) |
-    | `code_challenge` | Required for PKCE. The code challenge generated from the `code_verifier`. |
-    | `code_challenge_method` | Required for PKCE. The method used to generate the code challenge. It should be `S256`. |
+    | `code_challenge` | The code challenge generated from the `code_verifier`. |
+    | `code_challenge_method` | The method used to generate the code challenge. It should be `S256`. |
 
     <Info>
-      PKCE (Proof Key for Code Exchange) is enabled by default and recommended for all applications. If you include `code_challenge` and `code_challenge_method` in the authorization request, you must also include the `code_verifier` when exchanging the code for an access token in Step 3.
+      PKCE (Proof Key for Code Exchange) is required for all OAuth applications. Send `code_challenge` and `code_challenge_method` in the authorization request, then send the `code_verifier` when you exchange the code for an access token in Step 3.
     </Info>
 
     An example URL would look like this:
@@ -88,11 +92,46 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
       The `Content-Type` header should be set to `application/x-www-form-urlencoded`.
     </Warning>
 
-    <Tabs>
-      <Tab title="With PKCE (recommended)">
-        We recommend using the [PKCE](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce) flow for all applications, especially native desktop or mobile applications and single-page apps (SPAs) where the `client_secret` cannot be hidden.
+    Every app uses [PKCE](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce). Server-side apps also send their client secret.
 
-        With PKCE, the `client_secret` is **never sent to the authorization server**, preventing the `client_secret` from being leaked from the client application.
+    <Tabs>
+      <Tab title="Server-side app">
+        Send the client ID and client secret in an `Authorization: Basic` header, and the `code_verifier` in the body.
+
+        ```js
+        await fetch("https://api.dub.co/oauth/token", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Authorization: `Basic ${btoa("YOUR_CLIENT_ID:YOUR_CLIENT_SECRET")}`,
+          },
+          body: new URLSearchParams({
+            code: "YOUR_AUTHORIZATION_CODE",
+            code_verifier: "YOUR_CODE_VERIFIER",
+            redirect_uri: "YOUR_REDIRECT_URI",
+            grant_type: "authorization_code",
+          }),
+        });
+        ```
+
+        Parameters:
+
+        | Property | Description                           |
+        | -------- | ------------------------------------- |
+        | `Authorization` | Header. `Basic` followed by the Base64 encoding of `client_id:client_secret`. |
+        | `code` | The code you received when the user was redirected back to your application. |
+        | `code_verifier` | The original code verifier used to generate the `code_challenge` in Step 2. |
+        | `redirect_uri` | The same redirect URI you used in the authorization URL. |
+        | `grant_type` | The grant type. It should be `authorization_code`. |
+
+        If your OAuth library can't send the header, send `client_id` and `client_secret` in the request body instead.
+
+        <Warning>
+          Keep the client secret on your server. Never include it in browser, mobile, desktop or CLI code.
+        </Warning>
+      </Tab>
+      <Tab title="Browser, mobile, desktop or CLI app">
+        Send `client_id` and `code_verifier` in the body. These apps don't have a client secret.
 
         ```js
         await fetch("https://api.dub.co/oauth/token", {
@@ -120,36 +159,11 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
         | `redirect_uri` | The same redirect URI you used in the authorization URL. |
         | `grant_type` | The grant type. It should be `authorization_code`. |
 
+        <Warning>
+          Don't send an `Authorization: Basic` header from these apps.
+        </Warning>
+
         For example, the [Dub Raycast extension](https://github.com/raycast/extensions/tree/main/extensions/dub) uses PKCE to authenticate users.
-      </Tab>
-      <Tab title="With client secret">
-        If you're building a server-side application where the `client_secret` can be securely stored, you can use the standard flow.
-
-        ```js
-        await fetch("https://api.dub.co/oauth/token", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-          body: new URLSearchParams({
-            code: "YOUR_AUTHORIZATION_CODE",
-            client_id: "YOUR_CLIENT_ID",
-            client_secret: "YOUR_CLIENT_SECRET",
-            redirect_uri: "YOUR_REDIRECT_URI",
-            grant_type: "authorization_code",
-          }),
-        });
-        ```
-
-        Parameters:
-
-        | Property | Description                           |
-        | -------- | ------------------------------------- |
-        | `code` | The code you received when the user was redirected back to your application. |
-        | `client_id` | The client ID of your OAuth application. |
-        | `client_secret` | The client secret of your OAuth application. |
-        | `redirect_uri` | The same redirect URI you used in the authorization URL. |
-        | `grant_type` | The grant type. It should be `authorization_code`. |
       </Tab>
     </Tabs>
 
@@ -162,7 +176,7 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
       "access_token": "dub_access_token_ae8ebf6f97e6200d886ef48a5...",
       "refresh_token": "7f5acfbe14bca0a20fe6e430ddb7bb494eed160bd...",
       "token_type": "Bearer",
-      "expires_in": 7200,
+      "expires_in": 3600,
       "scope": "links.write tags.write domains.read"
     }
     ```
@@ -233,7 +247,7 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
   </Step>
 
   <Step title="Refresh the access token">
-    Dub access tokens are short-lived, depending on the `expires_in` value (the default value is **7,200 seconds**, or **2 hours**). Dub will respond with `401 Unauthorized` if you try to use an expired access token.
+    Dub access tokens are short-lived, depending on the `expires_in` value (the default value is **3,600 seconds**, or **1 hour**). Dub will respond with `401 Unauthorized` if you try to use an expired access token.
 
     To refresh the access token, you need to make a POST request to the Dub OAuth token URL with the `refresh_token` you obtained when exchanging the code for an `access_token`.
 
@@ -249,8 +263,7 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
 
     | Property | Description                           |
     | -------- | ------------------------------------- |
-    | `client_id` | The client ID of your OAuth application. |
-    | `client_secret` | The client secret of your OAuth application. |
+    | `client_id` | The client ID of your OAuth application. Server-side apps send the client ID and client secret in an `Authorization: Basic` header instead, as in Step 3. |
     | `grant_type` | The grant type. It should be `refresh_token`. |
     | `refresh_token` | The refresh token you received when exchanging the code for an access token. |
 
@@ -263,7 +276,7 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
       "access_token": "dub_access_token_ae8ebf6f97e6200d886ef48a5...",
       "refresh_token": "7f5acfbe14bca0a20fe6e430ddb7bb494eed160bd...",
       "token_type": "Bearer",
-      "expires_in": 7200,
+      "expires_in": 3600,
       "scope": "links.write tags.write domains.read"
     }
     ```
@@ -335,6 +348,79 @@ Dub supports the following scopes for OAuth 2.0:
     See the full example on GitHub.
   </Card>
 </CardGroup>
+
+## Migrate an existing app to PKCE
+
+<Prompt
+  icon="sparkles"
+  description="Migrate my existing Dub OAuth app to PKCE."
+  actions={["copy", "cursor"]}
+>
+Migrate this codebase's Dub OAuth integration to PKCE, then tell me how to test it.
+
+Read the guide first: `https://dub.co/docs/integrations/quickstart`
+
+Find the code
+- Find every place that uses `https://app.dub.co/oauth/authorize` or `https://api.dub.co/oauth/token`, including OAuth library configuration, token refresh jobs and tests.
+- Tell me which files you will change before you edit them.
+
+Change the authorization request
+- For each sign-in, create a new random code_verifier of 43 to 128 characters.
+- Store it where only this sign-in can read it, such as the server-side session or an encrypted, HTTP-only cookie. Store it the same way as state.
+- Send code_challenge (the base64url-encoded SHA-256 hash of code_verifier, without padding) and code_challenge_method=S256.
+- Keep checking state in the callback.
+
+Change the token requests
+- When you exchange the code, send code_verifier in the request body. Delete the stored code_verifier after use.
+- Send client_id in the request body of every token request, including refresh requests.
+- Don't send an Authorization: Basic header. If the OAuth library sends one by default, set its client authentication method to client_secret_post.
+- Keep sending client_secret in the request body when it is configured. Make it optional, so that requests also work without it.
+- Keep the Content-Type header as application/x-www-form-urlencoded.
+- Don't change the client ID, the redirect URIs, the scopes or the stored tokens.
+
+Check the change
+- Add or update automated tests for: the code_challenge matches the code_verifier, each sign-in gets a new code_verifier, the token request sends code_verifier and client_id in the body, and no token request sends an Authorization: Basic header.
+- Run the tests. Don't open a browser or sign in to Dub. I will test the sign-in myself.
+
+Rules
+- Never print, log or commit the client secret, the tokens or the code_verifier.
+- Don't deploy, and don't change settings in Dub. I will do both.
+
+When you finish, list the files you changed, the test results and anything you could not test. Then give me the steps below, in this order. Add the exact commands, environment variables and URLs for this codebase.
+
+Test locally
+1. Create a test app at `https://app.dub.co/settings/oauth-apps` with the type "Browser, mobile, desktop or CLI app" and my local callback URL. This app requires PKCE and has no client secret.
+2. Run the integration with the test app's client ID and no client secret.
+3. Sign in to Dub, approve the test app, and check that the integration connects and can call the Dub API.
+4. Refresh the access token, and check that the integration still works.
+
+Go live
+1. Deploy the changes, and check that sign-in and refresh still work.
+2. Open the existing app at `https://app.dub.co/settings/oauth-apps`, turn on "Allow PKCE", click "Save changes", then click "Turn on PKCE" in the dialog. This can't be turned off again, so deploy first.
+3. Test sign-in and refresh again with the existing app.
+4. Optional: remove client_secret from the token requests. Dub ignores it in the request body once PKCE is on.
+5. Delete the test app.
+</Prompt>
+
+If your OAuth app uses a client secret without PKCE, move it to PKCE before **January 20, 2027**. Your client ID stays the same, and your users don't need to reconnect.
+
+<Warning>
+  On **January 31, 2027**, apps that don't use PKCE stop working. New users can't connect, and your app can't refresh access tokens for existing users.
+</Warning>
+
+1. In the authorization request, send `code_challenge` and `code_challenge_method=S256` ([Step 2](#set-up-oauth-2-0)).
+2. In the token request, send `code_verifier` ([Step 3](#set-up-oauth-2-0)).
+3. Send `client_id` in the request body of every token request. Don't send an `Authorization: Basic` header.
+4. Keep sending `client_secret` in the request body for now, so token requests keep working until you turn on PKCE.
+5. Deploy your changes, and check that users can still sign in.
+6. Turn on PKCE for your app:
+   1. Open your app in the [OAuth Apps tab](https://app.dub.co/settings/oauth-apps).
+   2. Turn on **Allow PKCE** and click **Save changes**.
+   3. In the dialog, click **Turn on PKCE**. You can't turn it off again.
+
+After you turn on PKCE, you can stop sending `client_secret`.
+
+Existing refresh tokens keep working after the move.
 
 ## Integrating via API keys (not recommended)
 
