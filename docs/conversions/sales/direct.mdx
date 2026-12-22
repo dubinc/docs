@@ -288,8 +288,8 @@ import os
 
 dub = Dub(token=os.environ['DUB_API_KEY'])
 
-dub.track.sale({
-    'external_id': 'cus_RBfbD57HDzPKpduI8elr5qHA',
+dub.track.sale(request={
+    'customer_external_id': 'cus_RBfbD57HDzPKpduI8elr5qHA',
     'amount': 5000,
     'payment_processor': 'stripe',
     'event_name': 'Purchase',

@@ -78,11 +78,11 @@ dub = Dub(token=os.environ['DUB_API_KEY'])
 
 dub_id = request.cookies.get('dub_id')
 if dub_id:
-    dub.track.lead({
+    dub.track.lead(request={
         'click_id': dub_id,
         'mode': 'deferred',
         'event_name': 'Sign Up',
-        'external_id': customer.id,
+        'customer_external_id': customer.id,
         'customer_name': customer.name,
         'customer_email': customer.email,
         'customer_avatar': customer.avatar
@@ -207,10 +207,10 @@ import os
 
 dub = Dub(token=os.environ['DUB_API_KEY'])
 
-dub.track.lead({
+dub.track.lead(request={
     'click_id': '',
     'event_name': 'Sign Up',
-    'external_id': customer.id,
+    'customer_external_id': customer.id,
     'customer_name': customer.name,
     'customer_email': customer.email,
     'customer_avatar': customer.avatar

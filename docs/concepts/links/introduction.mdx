@@ -201,8 +201,8 @@ d = dub.Dub(
   token=os.environ['DUB_API_KEY'],
 )
 
-res = dub.links.update(link_id="link_1KJ1H3PZGE081A22TC6PTQYJP", request_body={
-  "url": "https://www.google.uk", // new URL
+res = d.links.update(link_id="link_1KJ1H3PZGE081A22TC6PTQYJP", request_body={
+  "url": "https://www.google.uk",  # new URL
 })
 ```
 

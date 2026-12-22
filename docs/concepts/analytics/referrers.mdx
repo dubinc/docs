@@ -25,7 +25,7 @@ export const dub = new Dub({
 
 const result = await dub.analytics.retrieve({
   event: "clicks",
-  groupBy: "referrers",
+  groupBy: "referers",
   linkId: "clux0rgak00011...",
   interval: "30d",
 });
@@ -39,7 +39,7 @@ with Dub(
 ) as d_client:
     res = d_client.analytics.retrieve(request={
         "event": "clicks",
-        "groupBy": "referrers",
+        "groupBy": "referers",
         "linkId": "clux0rgak00011...",
         "interval": "30d",
     })
@@ -60,7 +60,7 @@ $sdk = Dub\Dub::builder()
 
 $request = new Operations\RetrieveAnalyticsRequest(
     event: 'clicks',
-    groupBy: 'referrers',
+    groupBy: 'referers',
     linkId: 'clux0rgak00011...',
     interval: '30d',
 );
@@ -93,7 +93,7 @@ func main() {
 
     res, err := s.Analytics.Retrieve(ctx, operations.RetrieveAnalyticsRequest{
         Event: dubgo.String("clicks"),
-        GroupBy: dubgo.String("referrers"),
+        GroupBy: dubgo.String("referers"),
         LinkID: dubgo.String("clux0rgak00011..."),
         Interval: dubgo.String("30d"),
     })
@@ -117,7 +117,7 @@ s = ::OpenApiSDK::Dub.new(
 
 req = ::OpenApiSDK::Operations::RetrieveAnalyticsRequest.new(
   event: "clicks",
-  groupBy: "referrers",
+  groupBy: "referers",
   linkId: "clux0rgak00011...",
   interval: "30d",
 )

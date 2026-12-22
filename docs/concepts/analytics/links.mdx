@@ -622,7 +622,7 @@ end
 
 </CodeGroup>
 
-You can also filter analytics by one or more tags by passing the `tagIds` parameter. It supports advanced filtering: single value, multiple values, or exclusion (prefix with `-`).
+You can also filter analytics by one or more tags by passing the `tagId` parameter. It supports advanced filtering: single value, multiple values, or exclusion (prefix with `-`).
 
 <CodeGroup>
 
@@ -636,7 +636,7 @@ export const dub = new Dub({
 const result = await dub.analytics.retrieve({
   event: "sales",
   groupBy: "top_links",
-  tagId: ["tag_12345", "-tag_67890"],
+  tagId: "tag_12345,tag_67890",
   interval: "30d",
   // saleType: "new" // Optional: filter by new or recurring sales
 });
@@ -651,7 +651,7 @@ with Dub(
     res = d_client.analytics.retrieve(request={
         "event": "sales",
         "groupBy": "top_links",
-        "tagIds": ["tag_12345", "-tag_67890"],
+        "tagId": "tag_12345,tag_67890",
         "interval": "30d",
         # "saleType": "new",  # Optional: filter by new or recurring sales
     })
@@ -673,7 +673,7 @@ $sdk = Dub\Dub::builder()
 $request = new Operations\RetrieveAnalyticsRequest(
     event: 'sales',
     groupBy: 'top_links',
-    tagId: ['tag_12345', '-tag_67890'],
+    tagId: 'tag_12345,tag_67890',
     interval: '30d',
     // saleType: 'new', // Optional: filter by new or recurring sales
 );
@@ -707,7 +707,7 @@ func main() {
     res, err := s.Analytics.Retrieve(ctx, operations.RetrieveAnalyticsRequest{
         Event: dubgo.String("sales"),
         GroupBy: dubgo.String("top_links"),
-        TagID: []string{"tag_12345", "-tag_67890"},
+        TagID: dubgo.String("tag_12345,tag_67890"),
         Interval: dubgo.String("30d"),
         // SaleType: dubgo.String("new"), // Optional: filter by new or recurring sales
     })
@@ -732,7 +732,7 @@ s = ::OpenApiSDK::Dub.new(
 req = ::OpenApiSDK::Operations::RetrieveAnalyticsRequest.new(
   event: "sales",
   groupBy: "top_links",
-  tagId: ["tag_12345", "-tag_67890"],
+  tagId: "tag_12345,tag_67890",
   interval: "30d",
   # saleType: "new", # Optional: filter by new or recurring sales
 )

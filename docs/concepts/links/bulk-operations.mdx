@@ -183,8 +183,8 @@ export const dub = new Dub({
 const result = await dub.links.updateMany({
   linkIds: ["clux0rgak00011...", "clux0rgak00022..."],
   data: {
-    utm_source: "facebook",
-    utm_medium: "cpc",
+    utmSource: "facebook",
+    utmMedium: "cpc",
   },
 });
 ```
@@ -302,7 +302,7 @@ curl --request PATCH \
   --url https://api.dub.co/links/bulk \
   --header 'Authorization: Bearer <token>' \
   --header 'Content-Type: application/json' \
-  --data '{"link_ids": ["clux0rgak00011...", "clux0rgak00022..."], "data": {"utm_source": "facebook", "utm_medium": "cpc"}}'
+  --data '{"linkIds": ["clux0rgak00011...", "clux0rgak00022..."], "data": {"utm_source": "facebook", "utm_medium": "cpc"}}'
 ```
 
 </CodeGroup>
