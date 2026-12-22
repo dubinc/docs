@@ -88,10 +88,10 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
       The `Content-Type` header should be set to `application/x-www-form-urlencoded`.
     </Warning>
 
-    Every app uses [PKCE](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce). Server-side apps that can keep a secret also authenticate with their client secret.
+    Every app uses [PKCE](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce). Confidential clients also authenticate with their client secret.
 
     <Tabs>
-      <Tab title="Public app">
+      <Tab title="Public client (SPA, mobile, CLI)">
         Use this for single-page, mobile, desktop and CLI apps, which can't keep a client secret.
 
         ```js
@@ -121,13 +121,13 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
         | `grant_type` | The grant type. It should be `authorization_code`. |
 
         <Warning>
-          Don't send a client secret or an `Authorization: Basic` header from a public app.
+          Don't send a client secret or an `Authorization: Basic` header from a public client.
         </Warning>
 
         For example, the [Dub Raycast extension](https://github.com/raycast/extensions/tree/main/extensions/dub) uses PKCE to authenticate users.
       </Tab>
-      <Tab title="Server-side app">
-        Use this when your server can keep the client secret. Send the client ID and secret in an `Authorization: Basic` header, and the `code_verifier` in the body.
+      <Tab title="Confidential client (server-side)">
+        Use this when your server can keep the client secret private. Send the client ID and secret in an `Authorization: Basic` header, and the `code_verifier` in the body.
 
         ```js
         await fetch("https://api.dub.co/oauth/token", {
@@ -253,7 +253,7 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
 
     | Property | Description                           |
     | -------- | ------------------------------------- |
-    | `client_id` | The client ID of your OAuth application. A server-side app sends its client ID and secret in an `Authorization: Basic` header instead, as in Step 3. |
+    | `client_id` | The client ID of your OAuth application. A confidential client sends its client ID and secret in an `Authorization: Basic` header instead, as in Step 3. |
     | `grant_type` | The grant type. It should be `refresh_token`. |
     | `refresh_token` | The refresh token you received when exchanging the code for an access token. |
 
@@ -279,6 +279,10 @@ Here is a step-by-step guide on how to set up OAuth 2.0 authentication with Dub.
 ### Migrate an existing app to PKCE
 
 If your OAuth app uses a client secret without PKCE, move it to PKCE before **January 20, 2027**. Your client ID stays the same, and your users don't need to reconnect.
+
+<Warning>
+  On **January 31, 2027**, apps that don't use PKCE stop working. New users can't connect, and your app can't refresh access tokens for existing users.
+</Warning>
 
 1. In the authorization request, send `code_challenge` and `code_challenge_method=S256` ([Step 2](#set-up-oauth-2-0)).
 2. In the token request, send `code_verifier` ([Step 3](#set-up-oauth-2-0)).
