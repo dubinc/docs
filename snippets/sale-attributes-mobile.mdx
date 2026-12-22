@@ -1,0 +1,15 @@
+Here are the properties you can include when sending a sale event:
+
+| Property             | Required | Description                                                                                                                                                   |
+| :------------------- | :------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `customerExternalId` | **Yes**  | The unique ID of the customer in your system. Will be used to identify and attribute all future events to this customer.                                      |
+| `amount`             | **Yes**  | The amount of the sale in cents.                                                                                                                              |
+| `paymentProcessor`   | No       | The payment processor that processed the sale (e.g. [Stripe](/docs/integrations/stripe), [Shopify](/docs/integrations/shopify)). Defaults to "custom".        |
+| `eventName`          | No       | The name of the event. Defaults to "Purchase".                                                                                                                |
+| `invoiceId`          | No       | The invoice ID of the sale. Can be used as an idempotency key – only one sale event can be recorded for a given invoice ID.                                   |
+| `currency`           | No       | The currency of the sale. Defaults to "usd".                                                                                                                  |
+| `metadata`           | No       | An object containing additional information about the sale.                                                                                                   |
+| `leadEventName`      | No       | The name of the lead event that occurred before the sale (case-sensitive). Use it to associate the sale with a specific lead event instead of the latest one. |
+| `customerName`       | No       | **[For direct sale tracking]**: The name of the customer. If not passed, a random name will be generated.                                                     |
+| `customerEmail`      | No       | **[For direct sale tracking]**: The email address of the customer.                                                                                            |
+| `customerAvatar`     | No       | **[For direct sale tracking]**: The avatar URL of the customer.                                                                                               |
