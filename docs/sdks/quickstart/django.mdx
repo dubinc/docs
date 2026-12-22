@@ -115,7 +115,7 @@ def update_link(request):
 
 # Update a link by its externalId
 def update_link(request):
-  res = d.links.update(external_id="ext_12345", request_body={
+  res = d.links.update(link_id="ext_12345", request_body={
     "url": "https://google.uk",
   })
 
