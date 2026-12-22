@@ -314,9 +314,7 @@ const App = () => {
     tracker.trackInstallReferrer();
   }, []);
 
-  return (
-    // Your app components
-  );
+  // Return your app...
 };
 
 export default App;
@@ -505,9 +503,7 @@ export default function App() {
     trackOpen();
   }, []);
 
-  return (
-    // Your app components
-  );
+  // Return your app...
 }
 
 // Make request to /track/open endpoint
@@ -542,12 +538,9 @@ async function trackOpen() {
 
     if (response.ok) {
       const data = await response.json();
-      const destinationURL = data.link?.url;
 
-      if (destinationURL) {
-        // Navigate to the destination URL
-        console.log('Navigating to:', destinationURL);
-      }
+      // Return the destination URL to navigate to
+      return data.link?.url;
     }
   } catch (error) {
     console.error('Error tracking open:', error);
@@ -563,7 +556,9 @@ struct MyApp: App {
   var body: some Scene {
     WindowGroup {
       ContentView().onAppear {
-        trackOpen()
+        trackOpen { destinationURL in
+          // Navigate to the destination URL
+        }
       }
     }
   }
