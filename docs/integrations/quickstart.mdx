@@ -360,8 +360,14 @@ If your OAuth app uses a client secret without PKCE, move it to PKCE before **Ja
 1. In the authorization request, send `code_challenge` and `code_challenge_method=S256` ([Step 2](#set-up-oauth-2-0)).
 2. In the token request, send `code_verifier` ([Step 3](#set-up-oauth-2-0)).
 3. Send `client_id` in the request body of every token request. Don't send an `Authorization: Basic` header.
-4. Keep sending `client_secret` in the request body for now, so token requests keep working until the next step.
-5. Deploy these changes, then turn on **Allow PKCE** for your app in the [OAuth Apps tab](https://app.dub.co/settings/oauth-apps) and save the changes. You can't turn it off again. After that, you can stop sending `client_secret`.
+4. Keep sending `client_secret` in the request body for now, so token requests keep working until you turn on PKCE.
+5. Deploy your changes, and check that users can still sign in.
+6. Turn on PKCE for your app:
+   1. Open your app in the [OAuth Apps tab](https://app.dub.co/settings/oauth-apps).
+   2. Turn on **Allow PKCE** and click **Save changes**.
+   3. In the dialog, click **Turn on PKCE**. You can't turn it off again.
+
+After you turn on PKCE, you can stop sending `client_secret`.
 
 Existing refresh tokens keep working after the move.
 
@@ -408,7 +414,7 @@ Rules
 
 When you finish, list the files you changed, the test results and anything you could not test. Then remind me of these steps, in this order:
 1. Deploy the changes, and check that sign-in and refresh still work.
-2. Turn on "Allow PKCE" for the existing app at `https://app.dub.co/settings/oauth-apps` and save. This can't be turned off again, so deploy first.
+2. Open the existing app at `https://app.dub.co/settings/oauth-apps`, turn on "Allow PKCE", click "Save changes", then click "Turn on PKCE" in the dialog. This can't be turned off again, so deploy first.
 3. Test sign-in and refresh again with the existing app.
 4. Optional: remove client_secret from the token requests. Dub ignores it in the request body once PKCE is on.
 5. Delete the test app.
