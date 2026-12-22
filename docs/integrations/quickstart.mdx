@@ -373,14 +373,14 @@ Existing refresh tokens keep working after the move.
 
 ### Migrate with an AI agent
 
-Copy this prompt into your coding agent, such as Claude Code, Codex or Cursor. The agent updates your code and tests it. You deploy the changes and turn on **Allow PKCE** yourself.
+Copy this prompt into your coding agent, such as Claude Code, Codex or Cursor. The agent updates your code, runs your automated tests and gives you steps to test the sign-in yourself. You deploy the changes and turn on **Allow PKCE**.
 
 <Prompt
   icon="sparkles"
-  description="Migrate my existing Dub OAuth app to PKCE, then test it."
+  description="Migrate my existing Dub OAuth app to PKCE."
   actions={["copy", "cursor"]}
 >
-Migrate this codebase's Dub OAuth integration to PKCE, then test it.
+Migrate this codebase's Dub OAuth integration to PKCE, then tell me how to test it.
 
 Read the guide first: `https://dub.co/docs/integrations/quickstart`
 
@@ -402,17 +402,23 @@ Change the token requests
 - Keep the Content-Type header as application/x-www-form-urlencoded.
 - Don't change the client ID, the redirect URIs, the scopes or the stored tokens.
 
-Test the change
-1. Add or update automated tests for: the code_challenge matches the code_verifier, each sign-in gets a new code_verifier, the token request sends code_verifier and client_id in the body, and no token request sends an Authorization: Basic header.
-2. Ask me to create a separate test app in Dub with the type "Browser, mobile, desktop or CLI app" and my local callback URL. This app requires PKCE and has no client secret.
-3. Run the integration locally with the test app's client ID and no client secret. Ask me to sign in to Dub and approve the app in the browser.
-4. Check that the code exchange returns an access token and a refresh token, that GET `https://api.dub.co/oauth/userinfo` returns 200 with the new access token, and that a refresh returns new tokens.
+Check the change
+- Add or update automated tests for: the code_challenge matches the code_verifier, each sign-in gets a new code_verifier, the token request sends code_verifier and client_id in the body, and no token request sends an Authorization: Basic header.
+- Run the tests. Don't open a browser or sign in to Dub. I will test the sign-in myself.
 
 Rules
 - Never print, log or commit the client secret, the tokens or the code_verifier.
 - Don't deploy, and don't change settings in Dub. I will do both.
 
-When you finish, list the files you changed, the test results and anything you could not test. Then remind me of these steps, in this order:
+When you finish, list the files you changed, the test results and anything you could not test. Then give me the steps below, in this order. Add the exact commands, environment variables and URLs for this codebase.
+
+Test locally
+1. Create a test app at `https://app.dub.co/settings/oauth-apps` with the type "Browser, mobile, desktop or CLI app" and my local callback URL. This app requires PKCE and has no client secret.
+2. Run the integration with the test app's client ID and no client secret.
+3. Sign in to Dub, approve the test app, and check that the integration connects and can call the Dub API.
+4. Refresh the access token, and check that the integration still works.
+
+Go live
 1. Deploy the changes, and check that sign-in and refresh still work.
 2. Open the existing app at `https://app.dub.co/settings/oauth-apps`, turn on "Allow PKCE", click "Save changes", then click "Turn on PKCE" in the dialog. This can't be turned off again, so deploy first.
 3. Test sign-in and refresh again with the existing app.
