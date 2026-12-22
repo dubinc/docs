@@ -148,7 +148,7 @@ export const dub = new Dub({
 const result = await dub.analytics.retrieve({
   event: "sales",
   groupBy: "top_links",
-  linkId: "-fold_xxx...",
+  linkId: "-link_xxx...",
   interval: "30d",
   // saleType: "new" // Optional: filter by new or recurring sales
 });
@@ -163,7 +163,7 @@ with Dub(
     res = d_client.analytics.retrieve(request={
         "event": "sales",
         "groupBy": "top_links",
-        "linkId": "-fold_xxx...",
+        "linkId": "-link_xxx...",
         "interval": "30d",
         # "saleType": "new",  # Optional: filter by new or recurring sales
     })
@@ -185,7 +185,7 @@ $sdk = Dub\Dub::builder()
 $request = new Operations\RetrieveAnalyticsRequest(
     event: Operations\Event::Sales,
     groupBy: Operations\QueryParamGroupBy::TopLinks,
-    linkId: '-fold_xxx...',
+    linkId: '-link_xxx...',
     interval: Operations\Interval::Thirtyd,
     // saleType: Operations\SaleType::New, // Optional: filter by new or recurring sales
 );
@@ -219,7 +219,7 @@ func main() {
     res, err := s.Analytics.Retrieve(ctx, operations.RetrieveAnalyticsRequest{
         Event: operations.EventSales.ToPointer(),
         GroupBy: operations.QueryParamGroupByTopLinks.ToPointer(),
-        LinkID: dubgo.String("-fold_xxx..."),
+        LinkID: dubgo.String("-link_xxx..."),
         Interval: operations.IntervalThirtyd.ToPointer(),
         // SaleType: operations.SaleTypeNew.ToPointer(), // Optional: filter by new or recurring sales
     })
@@ -246,7 +246,7 @@ s = ::OpenApiSDK::Dub.new(
 req = Models::Operations::RetrieveAnalyticsRequest.new(
   event: Models::Operations::Event::SALES,
   group_by: Models::Operations::QueryParamGroupBy::TOP_LINKS,
-  link_id: "-fold_xxx...",
+  link_id: "-link_xxx...",
   interval: Models::Operations::Interval::THIRTYD,
   # sale_type: Models::Operations::SaleType::NEW, # Optional: filter by new or recurring sales
 )
