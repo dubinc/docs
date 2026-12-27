@@ -54,14 +54,16 @@ export const auth0 = new Auth0Client({
       const clickId = cookieStore.get("dub_id")?.value;
       if (clickId) {
         // send lead event to Dub
-        await dub.track.lead({
-          clickId,
-          eventName: "Sign Up",
-          customerExternalId: user.sub,
-          customerName: user.name,
-          customerEmail: user.email,
-          customerAvatar: user.picture,
-        });
+        await dub.track
+          .lead({
+            clickId,
+            eventName: "Sign Up",
+            customerExternalId: user.sub,
+            customerName: user.name,
+            customerEmail: user.email,
+            customerAvatar: user.picture,
+          })
+          .catch(console.error); // a tracking error shouldn't block the sign in
         // delete the dub_id cookie
         response.cookies.set("dub_id", "", {
           expires: new Date(0),
@@ -74,7 +76,7 @@ export const auth0 = new Auth0Client({
 });
 ```
 
-Then, run the Auth0 client in your `proxy.ts` file (`middleware.ts` on Next.js 15) so that it can handle the sign in and callback routes:
+Then, run the Auth0 client in your `proxy.ts` file so that it can handle the sign in and callback routes. On Next.js 15, name the file `middleware.ts` and the function `middleware` instead:
 
 ```typescript proxy.ts
 import { auth0 } from "@/lib/auth0";
@@ -89,6 +91,8 @@ export const config = {
   ],
 };
 ```
+
+Finally, add your app's callback URL (e.g. `http://localhost:3000/auth/callback`) to the **Allowed Callback URLs** in your Auth0 application settings. Before v4 of `@auth0/nextjs-auth0`, this path was `/api/auth/callback`.
 
 <LeadAttributes />
 
