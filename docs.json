@@ -763,6 +763,10 @@
   },
   "redirects": [
     {
+      "source": "/docs/api-reference/endpoint/retrieve-a-qr-code",
+      "destination": "/help/article/custom-qr-codes"
+    },
+    {
       "source": "/docs/introduction",
       "destination": "/docs"
     },
