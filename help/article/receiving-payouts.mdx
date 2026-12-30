@@ -212,6 +212,20 @@ Here's the full list of countries that we support sending payouts to, along with
 
 <PayoutSupportedCountries />
 
+{/* Static copy of https://app.dub.co/api/supported-countries for AI agents, which can't read the component above. Update it when the supported countries change. */}
+
+<Visibility for="agents">
+  Supported payout countries, grouped by available payout method:
+
+  - **Stablecoin and bank account**: Angola, Antigua and Barbuda, Argentina, Armenia, Australia, Austria, Azerbaijan, Bahamas, Bahrain, Belgium, Benin, Bhutan, Bosnia and Herzegovina, Botswana, Brunei Darussalam, Bulgaria, Cambodia, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czech Republic, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hong Kong, Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Ivory Coast, Jamaica, Japan, Jordan, Kazakhstan, Kenya, Kuwait, Laos, Latvia, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Moldova, Monaco, Mongolia, Morocco, Mozambique, Namibia, Netherlands, New Zealand, Nigeria, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Tanzania, Thailand, Trinidad and Tobago, Turkey, United Arab Emirates, United Kingdom, Uruguay, Uzbekistan, Vietnam
+  - **Stablecoin only**: Barbados, Belize, Cameroon, Cape Verde, Comoros, Djibouti, Dominica, Equatorial Guinea, Eswatini, Fiji, Guernsey, Guinea, Guinea-Bissau, Haiti, Isle of Man, Jersey, Kiribati, Kyrgyzstan, Liberia, Malawi, Maldives, Mauritania, Micronesia, Montenegro, Nauru, Palau, Papua New Guinea, Saint Kitts and Nevis, Saint Vincent and the Grenadines, Samoa, Sao Tome and Principe, Seychelles, Sierra Leone, Solomon Islands, Suriname, Tajikistan, Timor-Leste, Togo, Tonga, Turkmenistan, Tuvalu, Uganda, Vanuatu, Vatican City, Zambia
+  - **Bank account only**: Albania, Algeria, Bangladesh, Bolivia, Ethiopia, Macao, Macedonia, Niger, Pakistan, Taiwan, Tunisia, United States
+  - **Stablecoin and PayPal**: Andorra, Brazil, Cayman Islands, Georgia, Gibraltar, Honduras, Lesotho
+  - **PayPal only**: Bermuda, China, Faroe Islands, Greenland, Nicaragua, Reunion, Venezuela
+
+  Countries that aren't listed here are not supported.
+</Visibility>
+
 ## FAQs
 
 ### Why does my payout method say "Restricted"?
