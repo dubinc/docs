@@ -21,46 +21,78 @@ Next, configure Auth0 to track lead conversion events.
 
 Here's how it works in a nutshell:
 
-1. In the sign in `afterCallback` function, check if the user is a new sign up.
+1. In the [`onCallback` hook](https://github.com/auth0/nextjs-auth0/blob/main/EXAMPLES.md#oncallback), check if the user is a new sign up.
 2. If the user is a new sign up, check if the `dub_id` cookie is present.
 3. If the `dub_id` cookie is present, send a lead event to Dub using `dub.track.lead`
 4. Delete the `dub_id` cookie.
 
-```typescript app/api/auth/[auth0]/route.js
-import { handleAuth, handleCallback, type Session } from "@auth0/nextjs-auth0";
+```typescript lib/auth0.ts
+import { Auth0Client } from "@auth0/nextjs-auth0/server";
 import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 import { dub } from "@/lib/dub";
 
-const afterCallback = async (req: Request, session: Session) => {
-  const userExists = await getUser(session.user.email);
-
-  if (!userExists) {
-    createUser(session.user);
-    // check if dub_id cookie is present
-    const clickId = cookies().get("dub_id")?.value;
-    if (clickId) {
-      // send lead event to Dub
-      await dub.track.lead({
-        clickId,
-        eventName: "Sign Up",
-        customerExternalId: session.user.id,
-        customerName: session.user.name,
-        customerEmail: session.user.email,
-        customerAvatar: session.user.image,
-      });
-      // delete the dub_id cookie
-      cookies().set("dub_id", "", {
-        expires: new Date(0),
+export const auth0 = new Auth0Client({
+  async onCallback(error, context, session) {
+    if (error || !session) {
+      return new NextResponse(error?.message ?? "Sign in failed", {
+        status: 500,
       });
     }
-    return session;
-  }
-};
 
-export default handleAuth({
-  callback: handleCallback({ afterCallback }),
+    const { user } = session;
+    const response = NextResponse.redirect(
+      new URL(context.returnTo || "/", context.appBaseUrl),
+    );
+
+    const userExists = await getUser(user.email);
+
+    if (!userExists) {
+      await createUser(user);
+      // check if dub_id cookie is present
+      const cookieStore = await cookies();
+      const clickId = cookieStore.get("dub_id")?.value;
+      if (clickId) {
+        // send lead event to Dub
+        await dub.track
+          .lead({
+            clickId,
+            eventName: "Sign Up",
+            customerExternalId: user.sub,
+            customerName: user.name,
+            customerEmail: user.email,
+            customerAvatar: user.picture,
+          })
+          .catch(console.error); // a tracking error shouldn't block the sign in
+        // delete the dub_id cookie
+        response.cookies.set("dub_id", "", {
+          expires: new Date(0),
+        });
+      }
+    }
+
+    return response;
+  },
 });
 ```
+
+Then, run the Auth0 client in your `proxy.ts` file so that it can handle the sign in and callback routes. On Next.js 15, name the file `middleware.ts` and the function `middleware` instead:
+
+```typescript proxy.ts
+import { auth0 } from "@/lib/auth0";
+
+export async function proxy(request: Request) {
+  return await auth0.middleware(request);
+}
+
+export const config = {
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)",
+  ],
+};
+```
+
+Finally, add your app's callback URL (e.g. `http://localhost:3000/auth/callback`) to the **Allowed Callback URLs** in your Auth0 application settings. Before v4 of `@auth0/nextjs-auth0`, this path was `/api/auth/callback`.
 
 <LeadAttributes />
 
