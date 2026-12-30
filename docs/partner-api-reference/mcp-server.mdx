@@ -92,6 +92,22 @@ When you connect, your client opens a browser window to log in to [Dub Partners]
     ```
 
   </Tab>
+
+  <Tab title="Grok Bot">
+    Add the server as a custom connector in Grok Bot from **Connect Apps** > **Add custom connector**:
+
+    ```
+    https://mcp.dub.co/p/mcp
+    ```
+
+    <Frame>
+      <img
+        src="/images/mcp-grokbot-partner.png"
+        alt="The Add a custom connector form in Grok Bot, filled in with the Partner MCP server URL"
+      />
+    </Frame>
+
+  </Tab>
 </Tabs>
 
 Each tool needs the same [scope](/docs/partner-api-reference/authentication#scopes) as the endpoint it calls. If a tool needs a scope your connection doesn't have, the call fails with a `403` that names the missing scopes. Reconnect and allow them.
