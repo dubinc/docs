@@ -233,7 +233,9 @@ We generally recommend using ACH for partner payouts as it is the most cost-effe
 
 ### 2. Notify your affiliates about the platform change
 
-Next, you'd want to reach out to your existing partners and let them know about the platform change. To do that, you can send them an email with the following example verbiage:
+The import doesn't send your affiliates an email or invitation, so you'll need to tell them about the move yourself.
+
+Once you've reviewed the [import log](#reviewing-the-import-log) and checked your rewards, partner links and [minimum payout amount](/help/article/partner-payouts#minimum-payout-amount), let your affiliates know that everything is ready. You can send them an email with the following example verbiage:
 
 > Hey,
 >
@@ -241,11 +243,52 @@ Next, you'd want to reach out to your existing partners and let them know about 
 >
 > To get started, follow these steps:
 >
-> 1. Sign up for a Dub Partners account here: `partners.dub.co/{your_program_slug}/register`
+> 1. Sign up for a Dub Partners account here: `partners.dub.co/{your_program_slug}/register`. Use the same email address as your PartnerStack account, so you can see your existing links and commissions.
 > 2. [Connect a payout method](https://partners.dub.co/settings/payouts) to receive your commissions.
 > 3. Start sharing your shiny new referral link with your audience 🚀
 >
 > Let us know if you have any questions!
+
+A few things to keep in mind:
+
+- **Use your own email tool**: [email campaigns](/help/article/email-campaigns) on Dub only reach partners who already have a Dub account, so they'll miss anyone who hasn't signed up yet.
+- **Emails from Dub**: after the import, partners with unpaid earnings of \$10 or more may get reminders to connect a payout method, even if they haven't signed up to Dub yet. Partners who already have a Dub account can also get commission notifications. We recommend emailing your affiliates soon after the import, so these don't come as a surprise.
+
+## FAQs
+
+### Will my affiliates see the program on Dub straight away?
+
+Imported affiliates are approved in your program immediately. If they already have a Dub partner account with the same email address, they'll see your program straight away. Otherwise, they'll see it once they sign up with that email address.
+
+### Can I undo an import?
+
+No, an import can't be undone. If you need to clean up afterwards:
+
+- **Partners**: you can only [permanently delete](/help/article/managing-program-partners#deleting-partners) partners with no clicks, leads, sales or commissions. For everyone else, deactivate them instead.
+- **Groups**: [move the partners to another group](/help/article/partner-groups#moving-partners-between-groups) first, as you can only delete empty groups.
+
+### Does running the import again update paid commissions?
+
+No. Commissions that were already imported are skipped, so if you mark one as paid in PartnerStack afterwards, it won't change on Dub. We recommend finishing any outstanding PartnerStack payouts before you import.
+
+Running the import again will:
+
+- Import any new partners, customers and commissions.
+- Set deactivated partners back to approved, if they're included in the import. Banned partners stay banned.
+
+### Are renewals tracked without the Dub tracking script?
+
+Yes, for imported customers that were matched to a Stripe customer, as long as your [Stripe account is connected to Dub](/docs/integrations/stripe). The import looks up each customer in Stripe using their email address, so you don't need the tracking script for these.
+
+Connect Stripe before you start the import. If you connect it afterwards, run the import again to match your customers.
+
+You'll still need to [set up conversion tracking](/docs/quickstart/server) to track new customers.
+
+### Can I mark commissions as paid if I pay affiliates outside Dub?
+
+No, you can't manually mark commissions as paid in the dashboard or with the API. They're marked as `Paid` when the payout they belong to is sent.
+
+To pay affiliates through your own system, you can use [external payouts](/docs/partners/external-payouts), which requires an [Enterprise plan](https://dub.co/enterprise) and a webhook.
 
 ## Take your affiliate program to the next level with Dub
 
