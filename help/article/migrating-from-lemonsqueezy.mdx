@@ -184,6 +184,12 @@ Lemon Squeezy's order/invoice status maps to Dub commission statuses as follows:
 | `void`, `failed`             | `Canceled` |
 | `fraudulent`                 | `Fraud`    |
 
+<Warning>
+  These statuses show whether the customer paid, not whether you've paid the
+  affiliate. Commissions imported as `Paid` aren't included in your Dub payouts,
+  so pay any outstanding commissions for those orders outside Dub.
+</Warning>
+
 We use `subtotal_usd` for the sale amount where available, falling back to a currency conversion of `subtotal` otherwise.
 
 Additionally, Dub also supports 2 extra commission states that aren't set by the importer, but that you can use going forward:
@@ -283,10 +289,9 @@ Running the import again will:
 
 ### Are renewals tracked without the Dub tracking script?
 
-No, Lemon Squeezy renewals aren't tracked automatically after the import. To record them, you can either:
+No, Lemon Squeezy renewals aren't tracked automatically after the import. To record them, send each renewal to Dub with the [track sale API](/docs/api-reference/track/sale), using the Lemon Squeezy customer ID as the `customerExternalId` and `ls_invoice_{id}` as the `invoiceId`.
 
-- Send each renewal to Dub with the [track sale API](/docs/api-reference/track/sale), using the Lemon Squeezy customer ID as the `customerExternalId`.
-- Run the import again to bring in any new orders and renewals.
+We don't recommend running the import again to record renewals. Renewals your customers have paid are imported as `Paid`, so they won't be included in your Dub payouts.
 
 ### Can I mark commissions as paid if I pay affiliates outside Dub?
 

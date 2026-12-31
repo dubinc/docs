@@ -180,6 +180,12 @@ We also import all commissions associated with any customers that were imported 
 | `approved: true`            | `Paid`    |
 | `approved: false` or `null` | `Pending` |
 
+<Warning>
+  Approved commissions are imported as `Paid`, even if you haven't paid the
+  affiliate yet. Dub doesn't include `Paid` commissions in payouts, so pay any
+  approved commissions you still owe outside Dub.
+</Warning>
+
 Commissions in other currencies are converted to USD.
 
 Additionally, Dub also supports 4 additional commission states:
@@ -274,7 +280,7 @@ No, an import can't be undone. If you need to clean up afterwards:
 
 ### Does running the import again update paid commissions?
 
-No. Commissions that were already imported are skipped, so if you approve one in Tapfiliate afterwards, it won't change from `Pending` to `Paid` on Dub. We recommend reviewing any pending commissions in Tapfiliate before you import.
+No. Commissions that were already imported are skipped, so if you approve one in Tapfiliate afterwards, it won't change from `Pending` to `Paid` on Dub. We recommend paying out any approved commissions in Tapfiliate before you import. Commissions imported as `Pending` can be paid through Dub, so don't pay those in Tapfiliate as well.
 
 Running the import again will:
 
